@@ -7,9 +7,9 @@ categories: ["Classics","Fiction"]
 authors: ["Émile Zola"]
 image: "/img/cezanne-zola.png"
 imageMobile: "/img/cezanne-zola.png"
-imageFit: ""
+imageFit: "contain"
 imageHero: "/img/cezanne-zola.png"
-imagePosition: "Top 10%"
+imagePosition: ""
 imageAlt: "Self-portrait of middle-aged Paul Cézanne at work and a portrait of Émile Zola in his twenties, also by Cézanne."
 photoCredit: 'Image credits: <a href="https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne,_c.1890,_Portrait_de_l%27artiste_%C3%A0_la_palette,_oil_on_canvas,_92_x_73_cm,_Foundation_E.G._B%C3%BChrle.jpg">Paul Cézanne </a>self-portrait, 1890;<a href="https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_portrait_d%27Emile_Zola.jpg">Émile Zola</a> portrait by Paul Cézanne, 1862-64, both Public domain via Wikimedia Commons'
 book:  
