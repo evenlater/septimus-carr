@@ -34,7 +34,8 @@ sources:
   - cohen_artist's_model
   - green_song_for_my_parents
   - maneglier_paris_imperial
-  - niess_zola_cezanne_and_manet  
+  - niess_zola_cezanne_and_manet 
+  - the_met_cezanne"  
   - tutter_a_veritable_murder
   - zola_Édouard_Manet
   - zola_the_masterpiece
