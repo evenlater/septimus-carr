@@ -33,9 +33,9 @@ sources:
   - chedeville_cezanne_and_zola_the_end_of_a_friendship
   - cohen_artist's_model
   - green_song_for_my_parents
+  - harrison_wood_art_in_theory
   - maneglier_paris_imperial
-  - niess_zola_cezanne_and_manet 
-  - the_met_cezanne"  
+  - niess_zola_cezanne_and_manet
   - tutter_a_veritable_murder
   - zola_Édouard_Manet
   - zola_the_masterpiece
@@ -108,9 +108,9 @@ Zola was twelve, poor, and lonely when he met Cézanne, then a strapping 13-year
 
 At 18, Zola moved to Paris, and the boys became pen pals. Cézanne tried his hand at poetry, but found his own words "soporific." Zola acknowledged that "my verse is perhaps purer than yours," and proposed an alternative vocation for his friend: "Give me a great painter, I beseech you."  In the spring of his 20th year, the poet awoke from a dream with a vision of shared glory. "I had written a beautiful book, a magnificent book for which you had done beautiful, magnificent engravings." Zola foretold a "brotherhood of genius." A year later, they reunited in Paris. "I’ve seen Paul!!!" Zola wrote a friend. "I’ve seen Paul, do you understand that, you; do you understand the full melody of those three words?" (Tutter 67-77)
 
-In Paris, the young men began to diverge. A fledgling journalist, Zola was acquiring a taste for wealth that was neither possible for nor attractive to Cézanne. "Poor Zola!" the painter wrote to dealer Ambroise Vollard in 1871, describing a "big cheese" his friend had entertained. "I couldn’t help saying, if all the imbeciles were gone, you’d be forced to eat the rest of your casserole at home, tête-à-tête with your bourgeois!" Zola was not pleased with the "little joke." (Tutter 83)
+In Paris, the young men began to diverge. A fledgling journalist, Zola was acquiring a taste for wealth that was neither possible for nor attractive to Cézanne. "Poor Zola!" the painter wrote to dealer Ambroise Vollard, describing a "big cheese" his friend had entertained. "I couldn’t help saying, if all the imbeciles were gone, you’d be forced to eat the rest of your casserole at home, tête-à-tête with your bourgeois!" Zola was not pleased with the "little joke." (Tutter 83)
 
-Cézanne developed the petulant temper that Zola dramatized in Claude Lantier. Both character and inspiration were known to tear their paintings in fits of self-loathing. "Paul may have the genius of a great painter," declared Zola in 1861, losing faith in the brotherhood of genius; "<i>he will never have the genius to become one.</i> The slightest obstacle sends him into despair." (Tutter 79-89)
+Cézanne developed the petulant temper that Zola dramatized in Claude Lantier. Both character and inspiration were known to tear their paintings in fits of self-loathing. "Paul may have the genius of a great painter," declared Zola, losing faith in the brotherhood of genius; "<i>he will never have the genius to become one.</i> The slightest obstacle sends him into despair." (Tutter 79-89)
 
 That’s the side of Paul Cézanne that makes it into his best friend’s novel. 
 
@@ -126,26 +126,26 @@ In <i>L’Œuvre</i>, Claude Lantier’s <i>Plein Air</i> creates a stir at the 
 >In the foreground, two young men are seated across from a second woman who has just exited the water and who dries her naked skin in the open air. This nude woman has scandalized the public, who see only her in the canvas. My God! What indecency: a woman without the slightest covering between two clothed men! That has never been seen. And this belief is a gross error, for in the Louvre there are more than fifty paintings in which are found mixes of persons clothed and nude. But no one goes to the Louvre to be scandalized.
 <cite>Émile Zola, <em>Édouard Manet</em></cite>
 
-Painters like Manet were offering art a way to survive a technology that threatened art then like artificial intelligence threatens art today. I refer, of course, to the photograph. "If photography is allowed to supplement art in some of its functions," wrote Charles Baudelaire in 1859, "it will soon have supplanted or corrupted it altogether, thanks to the stupidity of the mulititude which is its natural ally. It is time, then, for it to return to its true duty, which is to be the servant of the sciences and arts." (Baudelaire 154) It was one thing, Baudelaire suggested, to utilize photography in the pursuit of art. On a rainy day, a painter could work on his landscape from a photograph rather than soaking his canvas. The Impressionists themsleves were not hostile to such uses of the technology. 
+Painters like Manet were offering art a way to survive a technology that threatened art then like artificial intelligence threatens art today. I refer, of course, to the photograph. "If photography is allowed to supplement art in some of its functions," wrote Charles Baudelaire in 1859, "it will soon have supplanted or corrupted it altogether, thanks to the stupidity of the multitude which is its natural ally. It is time, then, for it to return to its true duty, which is to be the servant of the sciences and arts." (Baudelaire 154) It was one thing, Baudelaire suggested, to utilize photography in the pursuit of art. On a rainy day, a painter could work on his landscape from a photograph rather than soaking his canvas. The Impressionists themsleves were not hostile to such uses of the technology. 
 
 But if Rembrandt's gift was the exacting reconstruction on canvas of a model’s objective presence in a room, of what use was Rembrandt in 1860? The camera could do that. Just as ChatGPT can jot a perfunctory parking ticket appeal as effectively as Percival Everett. But Everett was not put on earth to appeal parking tickets; he is here to leverage his singularly sardonic voice and his penetrating eye for the absurdity of oppression into comprehensively informed revelations of the Black American experience. ChatGPT will never replace Percival Everett because it will never possess his perspective. The Impressionists effectively ended the threat that the photograph posed to the artist by rendering on canvas a fundamentally human experience of reality.
 
-I think Zola would have a better story to tell if leveraged the story of Impressionism> He should know; he played a role in that story as a promoter and, later, as a soft antagnoist of the Impressionist School. Cézanne also played a role in that story, at first as a secondary participant in the movement and later as a friendly challenger who wanted to expand on its success.
+I think Zola would have a better story to tell if he leveraged the story of Impressionism. He should know; he played a role in that story as a promoter and, later, as a soft antagnoist of the Impressionist School. Cézanne also played a role in that story, at first as a secondary participant in the movement and later as a friendly challenger who wanted to expand on its success.
 
-That begs a question. Neither Zola nor Cézanne are Impressionists in a clear, uncomplicated way. What about Zola’s character, as written? Is Claude Lantier an Impressionist? 
+Neither Zola nor Cézanne is a Impressionist in a clear, uncomplicated way. But what about Zola’s character, as written? Is Claude Lantier an Impressionist? 
 
 Writing in 1961, Australian scholar Patrick Brady didn’t think so. "That is Claude Lantier’s tragedy," he writes. "They begin by accusing him of being an Impressionist, which is not accurate, and then they reproach him for not painting impressionist pictures." (Niess 236-237)
 
 Robert J. Niess, author of  <i>Zola, Cézanne, and Manet: A Study of L’Œuvre</i> (1968), conducts an exhaustive search for real Impressionist models for the Lantier paintings described by Zola and can’t conclude anything much stronger than: "These paintings certainly seem to have some relationship with the general type of painting which Cézanne did ... but there is not enough of the treatment of the matter, style, perspective, and arrangement to allow any certain identification." (Niess 104)
 
-By the time Zola started writing <i>L’Œuvre</i> in 1885, the term Impressionism was already in vogue. Louis Leroy coined it in 1872 in derisive summation of a Claude Monet painting. But Zola never adopts the word. He more or less pretends that movement does not exist in his fictional Paris and has nothing to do with the school of painting that the more successful painter Chambouvard claims Claude Lantier led. This is what Zola says about Lantier’s technique:
+By the time Zola started writing <i>L’Œuvre</i> in 1885, the term Impressionism was already in vogue. Louis Leroy coined it in 1872 in derisive summation of a Claude Monet painting. But Zola never adopts the word. He more or less pretends that movement does not exist in his fictional Paris. Fellow artist Chambouvard credits Lantier with leading the "Open Air" (<i>Plein Air</i>) school of painting, but there is no reason to believe that school is Impressionism as we know it. This is what Zola says about Lantier’s technique:
 
 >In an opening in a forest, with thick walls of greenery, fell a downpour of light; to the left, only a shaded lane stretched into the background, with a distant spot of light on it. There, on the grass, amidst the June verdure, a nude woman was lying, eyelids closed, in the rain of light that bathed her.
 <cite>Émile Zola, <em>L’Œuvre</em></cite> (Niess 103)
 
 The closest Zola gets to evoking Impressionism in his descriptions of Lantier’s work are the references to brushwork that succeeds by "accentuating blues, yellows, reds where no one was accustomed to seeing them." He mentions pedestrians "eaten up by the too vivid light." (Niess 106) But vivid colors and light are not necessarily suggestive of subjective expression. 
 
-In the 1860s, he was an advocate for the movement in general and for Manet in particular. Manet’s exclusion from the Salon de Paris was a "veritable murder—an official assassination," he wrote. "My aim is not only to have one man accepted, but to have all art accepted." (Tutter 91)
+In the 1860s, Zola was an advocate for the Impressionist movement in general and for Manet in particular. Manet’s exclusion from the Salon de Paris was a "veritable murder—an official assassination," he wrote. "My aim is not only to have one man accepted, but to have all art accepted." (Tutter 91)
 
 As for Impressionism, perhaps the reason its core concepts do not appear in Zola’s novel is that the author was convinced their ideas were the same as his. 
 
@@ -156,7 +156,7 @@ It is not that Impressionism and Naturalism have nothing in common. They both sh
 
 By 1880, Zola was becoming increasingly caustic about the Impressionists, arguing in <i>Le Voltaire</i> that they "remain inferior to the attempted work, they stammer and cannot find the right words … They can be criticized for their personal impotence."
 
-Surely every hipster art fan dreams of planting his personal flag in the pristine soil of early discovery. "Yeah yeah," Zola is uniquely entitled to utter with impeccable cool, the kind that projects exasperation at the arduous task of declaring itself to rubes, "Monet’s <i>Meules</i> was auctioned off for $110.7 million in 1990. It’s so bourgeois <i>now</i>. But I sipped tea six feet from him as he painted it in silk pajamas." He’d have slipped by the bouncers at the gates of Authenticity every Friday night of his life, merely by flashing <i>L’Œuvre</i> as eternal proof of his lifetime membership.
+Surely every hipster art fan dreams of planting his personal flag in the pristine soil of early discovery. "Yeah yeah," Zola is uniquely entitled to utter with impeccable cool, the kind that projects exasperation at the arduous task of declaring itself to rubes, "Monet’s <i>Meules</i> was auctioned off for $110.7 million in 2019. It’s so bourgeois <i>now</i>. But I sipped tea six feet from him as he painted it in silk pajamas." He’d have slipped by the bouncers at the gates of Authenticity every Friday night of his life, merely by flashing <i>L’Œuvre</i> as eternal proof of his lifetime membership.
 
 Instead, we get a reductionist account of his friend’s abilities, rendered in stultifying grays. In three decades as a public art commentator, he never took up his pen in full-throated defense or advocacy of the only boy who had deigned to speak to him on the playground.
 
@@ -177,7 +177,12 @@ But the timeline is striking. He first conceives of a novel about art in 1860, t
 
 Zola’s blindness is the artistic equivalent of Jesus’s claim in Luke 4:24: "No prophet is accepted in his own country." In "Song to My Parents," the Christian songwriter Keith Green framed this in language more relevant to Zola and Cézanne: "What? He must be kidding / Thinks he’s a prophet / Well, prophets don’t grow up from little boys." 
 
-It is not until his Vollard exhibition in 1895 that the 56-year-old Paul Cézanne mature period is fully acknowledged by the art world. At then on, he was universally recognized as having realized the ambition that Claude Lantier surrendered in self-annihilation in 1877. But as far back as 1878, Cézanne was writing letters to Zola from Mont Sainte-Victoire, the scene of 80 paintings that are regarded as his masterpieces. Rich, austere, geometrical, his landscapes were intended "to make of Impressionism something solid and durable, like the art of museums." (The Met) Salon de Paris, meet Salon des Refusés!
+It is not until his Vollard exhibition in 1895 that the 56-year-old Paul Cézanne’s mature period is fully acknowledged by the art world. From then on, he was widely recognized as having realized the ambition that Claude Lantier surrendered in self-annihilation in 1877. But as far back as 1878, Cézanne was writing letters to Zola from Mont Sainte-Victoire, the scene of 80 paintings that are regarded as his masterpieces. 
+
+>Impressionism was synthetic in its tendencies, since its aim was to translate a sensation, to realize a mood; but its methods were analytic, since colour for it resulted from an infinity of contrasts. ... Now there is in a fine Cézanne as much simplicity, austerity and grandeur as Manet, and the gradations retain the freshness and lustre which give their flower-like brilliance to the canvases of Renoir. Some months before his death Cézanne said: 'What I wanted was to make of Impressionism something solid and durable, like the art of the museums.'"
+<cite>Maurice Denis, "‘Cézanne’ 1907" (Harrison 42-43)</cite>
+
+Hm. Cézanne wanted to make Impressionism into something one could display in a museum. Salon de Paris, meet Salon des Refusés!
 
 Yet in 1896, Zola is still talking like Lantier and Cézanne share the same diagnosis of artistic inadequacy: "I had grown up almost in the same cradle with my friend, my brother, Paul Cézanne, in whom only today can the brilliant talents of a great aborted painter be discovered." (Tutter 95)
 
@@ -196,7 +201,7 @@ Instead, I found <i>L’Œuvre</i> to be a fitfully entertaining, often tediousl
 
 But too much of the novel feels relentless in its melodramatic darkness, devoid of real historical insight. Zola reduces Impressionism’s refulgent revelations to a stolid manifestation of his own obsession with holding a smudgy mirror up to gritty reality. For a novel about the creative life, <i>L’Œuvre</i> feels remarkably constrained, claustrophobic. Even Lantier’s Salon showing seems oppressively grim; he is there to show a painting of his dead son. Worst of all, Zola ignores the timeless achievements of his grade-school boo, casting a celebrated visionary as a tragic hack overwhelmed by the stress of creation.
 
-It is worth noting, however, that recent historical discoveries suggest that the Brotherhood of Genius may have been more resilient than anyone assumed. The Pearson quotation at the beginning of this essay, first published in 1993, states the longstanding consensus assumption: "Zola’s childhood friend of over thirty years’ standing, wrote briefly to thank him for his complimentary copy and never spoke to him again." But in a Sotheby’s auction in 2013, a new <a href="https://www.societe-cezanne.fr/2016/07/09/cezanne-et-zola-la-fin-dune-amitie/" target="_blank">letter</a> from Cézanne to Zola changed hands. It is dated November 28, 1887. A year after the painter supposedly permanently ghosted the author. 
+It is worth noting, however, that recent historical discoveries suggest that the Brotherhood of Genius may have been more resilient than anyone assumed. The Pearson quotation at the beginning of this essay, first published in 1993, states the longstanding consensus assumption: "Zola’s childhood friend of over thirty years’ standing, wrote briefly to thank him for his complimentary copy and never spoke to him again." But in a Sotheby’s auction in 2013, a new <a href="https://www.societe-cezanne.fr/2016/07/09/cezanne-et-zola-la-fin-dune-amitie/" target="_blank">letter</a> from Cézanne to Zola surfaced. It is dated November 28, 1887. A year after the painter supposedly permanently ghosted the author. 
 
 <blockquote>My dear Émile,<br> 
 <br>
