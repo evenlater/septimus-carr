@@ -217,7 +217,7 @@ If this seems perfunctory or inconclusive, let your eyes rest upon the letter’
 
 ## Epilogue
 
-After my savage beating at the hands of the Zola Mob, I felt as if I’d never again be able to show my avatar on r/TrueLit. I contemplated a year-long sabbatical from Reddit. I imagined myself as Claude Lantier, slowly twisting from the aimless rotation of an obstinately taut rope, my face turned toward my elevated laptop lid. The desolating beauty of the DNF Sirens pressed up against the laptop glass, gaping in shocked admiration like Henrik Ibsen’s Judge Brack. "People don’t do such things!"  
+After my savage beating at the hands of the Zola Mob, I felt as if I’d never again be able to show my avatar on r/TrueLit. I contemplated a year-long sabbatical from Reddit. I imagined myself as Claude Lantier, slowly twisting from the aimless rotation of an obstinately taut rope, my face turned toward my elevated laptop lid. The desolating beauty of the DNF Sirens pressed up against the laptop glass, gaping in shocked admiration like Henrik Ibsen’s Judge Brack. <i>"People don’t do such things!"</i>  
 
 Then, a thought occurred to me. Perhaps the book community was less receptive to a flippant deconstruction of a beloved classic than they were to a laudatory assessment of a popular new work by a revered living author. I pulled up my <a href="https://septimuscarr.com/posts/2026-02-19-what-we-can-know/" target="_blank">thumbs-up review</a> of Ian McEwan’s 2025 exposé of generational callousness, <i>What We Can Know.</i> Instead of swinging with Claude or belittling Paul, I’d toast McEwan’s ode to the flickering candle of ephemeral time. 
 
