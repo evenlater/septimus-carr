@@ -108,7 +108,7 @@ Zola was twelve, poor, and lonely when he met Cézanne, then a strapping 13-year
 
 At 18, Zola moved to Paris, and the boys became pen pals. Cézanne tried his hand at poetry, but found his own words "soporific." Zola acknowledged that "my verse is perhaps purer than yours," and proposed an alternative vocation for his friend: "Give me a great painter, I beseech you."  In the spring of his 20th year, the poet awoke from a dream with a vision of shared glory. "I had written a beautiful book, a magnificent book for which you had done beautiful, magnificent engravings." Zola foretold a "brotherhood of genius." A year later, they reunited in Paris. "I’ve seen Paul!!!" Zola wrote a friend. "I’ve seen Paul, do you understand that, you; do you understand the full melody of those three words?" (Tutter 67-77)
 
-In Paris, the young men began to diverge. A fledgling journalist, Zola was acquiring a taste for wealth that was neither possible for nor attractive to Cézanne. "Poor Zola!" the painter wrote to dealer Ambroise Vollard, describing a "big cheese" his friend had entertained. "I couldn’t help saying, if all the imbeciles were gone, you’d be forced to eat the rest of your casserole at home, tête-à-tête with your bourgeois!" Zola was not pleased with the "little joke." (Tutter 83)
+In Paris, the young men began to diverge. A fledgling journalist, Zola was acquiring a taste for wealth that was neither possible for nor attractive to Cézanne. "Poor Zola!" the painter said to dealer Ambroise Vollard, describing a "big cheese" his friend had entertained. "I couldn’t help saying, if all the imbeciles were gone, you’d be forced to eat the rest of your casserole at home, tête-à-tête with your bourgeois!" Zola was not pleased with the "little joke." (Tutter 83)
 
 Cézanne developed the petulant temper that Zola dramatized in Claude Lantier. Both character and inspiration were known to tear their paintings in fits of self-loathing. "Paul may have the genius of a great painter," declared Zola, losing faith in the brotherhood of genius; "<i>he will never have the genius to become one.</i> The slightest obstacle sends him into despair." (Tutter 79-89)
 
@@ -201,13 +201,13 @@ Instead, I found <i>L’Œuvre</i> to be a fitfully entertaining, often tediousl
 
 But too much of the novel feels relentless in its melodramatic darkness, devoid of real historical insight. Zola reduces Impressionism’s refulgent revelations to a stolid manifestation of his own obsession with holding a smudgy mirror up to gritty reality. For a novel about the creative life, <i>L’Œuvre</i> feels remarkably constrained, claustrophobic. Even Lantier’s Salon showing seems oppressively grim; he is there to show a painting of his dead son. Worst of all, Zola ignores the timeless achievements of his grade-school boo, casting a celebrated visionary as a tragic hack overwhelmed by the stress of creation.
 
-It is worth noting, however, that recent historical discoveries suggest that the Brotherhood of Genius may have been more resilient than anyone assumed. The Pearson quotation at the beginning of this essay, first published in 1993, states the longstanding consensus assumption: "Zola’s childhood friend of over thirty years’ standing, wrote briefly to thank him for his complimentary copy and never spoke to him again." But in a Sotheby’s auction in 2013, a new <a href="https://www.societe-cezanne.fr/2016/07/09/cezanne-et-zola-la-fin-dune-amitie/" target="_blank">letter</a> from Cézanne to Zola surfaced. It is dated November 28, 1887. A year after the painter supposedly permanently ghosted the author. 
+It is worth noting, however, that recent historical discoveries suggest that the Brotherhood of Genius may have been more resilient than anyone assumed. The Pearson quotation at the beginning of this essay, first published in 1993, states the longstanding consensus assumption: "Zola’s childhood friend of over thirty years’ standing, wrote briefly to thank him for his complimentary copy and never spoke to him again." But in a Sotheby’s auction in 2013, a new <a href="https://www.societe-cezanne.fr/2016/07/09/cezanne-et-zola-la-fin-dune-amitie/" target="_blank">letter</a> from Cézanne to Zola surfaced. It is dated November 28, 1887. A year after the painter supposedly permanently ghosted the author. It is so new that the mighty World Wide Web does not contain an English translation. Mine was provided by Reddit user serviceslingomnia_nb, who has my thanks.
 
-<blockquote>My dear Émile,<br> 
+<blockquote>Dear Émile,<br> 
 <br>
-Upon returning from Aix, I just received the volume La Terre, which you were kind enough to send me. I thank you for sending this new branch sprouted on the family tree of the Rougon-Macquart.<br> 
+Upon my return from Aix, I just received La Terre, which you had wanted to send to me. Thank you for the delivery of this new branch growing out of the Rougon-Macquart family tree.<br> 
 <br>
-Thank you for accepting my thanks and sincerest regards.<br>
+With kind regards and my most sincere gratitude,<br>
 <br>
 Paul Cézanne<br></blockquote>
 
