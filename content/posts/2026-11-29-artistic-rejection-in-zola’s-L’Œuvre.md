@@ -130,7 +130,7 @@ Painters like Manet were offering art a way to survive a technology that threate
 
 So is Claude Lantier an Impressionist? 
 
-Writing in 1961, Australian scholar Patrick Brady didn’t think so. "That is Claude Lantier’s tragedy," he writes. "They begin by accusing him of being an Impressionist, which is not accurate, and then they reproach him for not painting impressionist pictures." 
+Writing in 1961, Australian scholar Patrick Brady didn’t think so. "That is Claude Lantier’s tragedy," he writes. "They begin by accusing him of being an Impressionist, which is not accurate, and then they reproach him for not painting impressionist pictures." (Niess 236-237)
 
 Robert J. Niess, author of  <i>Zola, Cézanne, and Manet: A Study of L’Œuvre</i> (1968), conducts an exhaustive search for real Impressionist models for the Lantier paintings described by Zola and can’t conclude anything much stronger than "These paintings certainly seem to la enough of the treatment of the matter, style, perspective, and arrangement to allow any certain identification." (Niess 104)
 
@@ -143,10 +143,12 @@ The closest Zola gets to evoking Impressionism in his descriptions of Lantier’
 
 In the 1860s, he was an advocate for the movement in general and for Manet in particular. Manet’s exclusion from the Salon de Paris was a "veritable murder—an official assassination," he wrote. "My aim is not only to have one man accepted, but to have all art accepted." (Tuttor 91)
 
-As for Impressionism, perhaps the reason its core concepts do not appear in Zola’s novel is that the author was convinced their ideas were the same as his:
+As for Impressionism, perhaps the reason its core concepts do not appear in Zola’s novel is that the author was convinced their ideas were the same as his. 
 
 >[Brady] argues that Claude is a naturalist, an observer of reality and hence not an Impressionist, but it is undeniable, as Brady must have known for Zola naturalism and Impressionism were one and the same thing. Again and again in his Salons Zola called the Impressionists realists or naturalists, making it clear that he thought little of the term Impressionist and that he regarded the painters of the new school as workers in his own vineyard of exact observation and direct rendition of reality. Occasionally, he is specific: "For me, the group of artists in question (he has been speaking of the Impressionists) is simply a group of naturalistic artists, that is of conscientious artists who have returned to the direct study of nature."
 <cite>Robert J. Niess, <em>Zola, Cézanne, and Manet: A Study of L’Œuvre</em> (236-237)</cite>
+
+It is not that Impressionism and Naturalism have nothing in common. They both shifted the artistic conversation aways from royalty, mythology, and scripture to the glorious mundanity of Degas’s ballet practice room, Monet’s immutable lily pond, and, yes, Zola’s starving artist. But shared subject matter is only the starting point. The two methodologies are Paris and Poughkeepsie. They are worlds apart. 
 
 By 1880, Zola was becoming increasingly caustic about the Impressionists, arguing in <i>Le Voltaire</i> that they "remain inferior to the attempted work, they stammer and cannot find the right words … They can be criticized for their personal impotence."
 
@@ -160,14 +162,14 @@ The storyline that frames the book is the love affair between Claude Lantier and
 
 In the end, that’s just what he does. "Claude had hanged himself from the big ladder in front of his unfinished, unfinishable masterpiece."  Lantier’s longsuffering art widow has now been doubly widowed: "Christine stood terror-stricken, as grief and fear and wrath surged up within her, filling her whole body and finding expression in one long, uninterrupted howl. Turning to the picture, she lifted both her arms and cried as she shook her fists: ‘Oh, Claude! Oh, Claude! … She took you back! She killed you, the bitch! She killed you, killed you, killed you!’" (Zola 352)
 
-It is an extravagant narrative move by Zola and an iconic image of artistic defeat. And it reveals where his interests have aligned from the very beginning of the project: he doesn’t give a hoot about Impressionism, about the battle between old and new, between establishment and insurgency. "In Claude Lantier," wrote the novelist as he was preparing to write the book, "I want to depict the artist’s struggle with reality, the sheer effort of creation which goes into every work of art, the blood and tears involved in giving of one’s flesh, in trying to make something that lives." (Zola ix)
+It is an extravagant narrative move by Zola and an iconic image of artistic defeat. And it reveals where his interests have aligned from the very beginning of the project: he doesn’t give a hoot about Impressionism, about the battle between old and new, between establishment and insurgency. "In Claude Lantier," wrote the novelist as he was preparing to write the book, "I want to depict the artist’s struggle with reality, the sheer effort of creation which goes into every work of art, the blood and tears involved in giving of one’s flesh, in trying to make something that lives." (Pearson ix)
 
-Just as Zola’s understanding of Impressionism is contaminated by his obsession with Naturalism, so his depiction of Lantier’s agonizing wrestling match between life and art is to a significant extent a grotesque reflection of Zola’s own struggle for mastery of his sprawling 20-novel treatise on inheritance: "In a word, I shall tell the intimate story of my own efforts to produce, this endless, painful process of giving birth." (Zola ix)
+Just as Zola’s understanding of Impressionism is contaminated by his obsession with Naturalism, so his depiction of Lantier’s agonizing wrestling match between life and art is to a significant extent a grotesque reflection of Zola’s own struggle for mastery of his sprawling 20-novel treatise on inheritance: "In a word, I shall tell the intimate story of my own efforts to produce, this endless, painful process of giving birth." (Pearson ix)
 
 But the timeline is striking. He first conceives of a novel about art in 1860, thinking of it as an occasion for partnership with a soul brother. Back then, they are both daydreamy youths. But by the time Zola settles down to finally write the thing in 1885, he has become the universally acclaimed author of the labor strife novel <i>Germinal.</i> Cézanne still works in the shadow of the best-known Impressionists. Zola doesn’t know that his chum has yet to hit his stride as an artist. 
 
 >While Cézanne is now considered a key pioneer in the development of modern art, he was not so considered in 1885, least of all by Zola. Perhaps the odds against one’s best friend at school turning out to be an original and influential genius are so heavily stacked that he may be forgiven for rejecting the notion on the grounds of probability alone. But even if a complete stranger had painted like Cézanne, Zola’s taste in art was simply not sophisticated or knowledgeable enough for him to have seen his friend as the potential founder of a school of painting.
-<cite>Roger Pearson, Introduction to <em>The Masterpiece</em>, Oxford World’s Classics Edition (Zola vii).</cite>
+<cite>Roger Pearson, Introduction to <em>The Masterpiece</em>, Oxford World’s Classics Edition (vii).</cite>
 
 Zola’s blindness is the artistic equivalent of Jesus’s claim in Luke 4:24: "No prophet is accepted in his own country." In "Song to My Parents," the Christian songwriter Keith Green framed this in language more relevant to Zola and Cézanne: "What? He must be kidding / Thinks he’s a prophet / Well, prophets don’t grow up from little boys." 
 
