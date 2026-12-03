@@ -132,7 +132,7 @@ So is Claude Lantier an Impressionist?
 
 Writing in 1961, Australian scholar Patrick Brady didn’t think so. "That is Claude Lantier’s tragedy," he writes. "They begin by accusing him of being an Impressionist, which is not accurate, and then they reproach him for not painting impressionist pictures." (Niess 236-237)
 
-Robert J. Niess, author of  <i>Zola, Cézanne, and Manet: A Study of L’Œuvre</i> (1968), conducts an exhaustive search for real Impressionist models for the Lantier paintings described by Zola and can’t conclude anything much stronger than "These paintings certainly seem to la enough of the treatment of the matter, style, perspective, and arrangement to allow any certain identification." (Niess 104)
+Robert J. Niess, author of  <i>Zola, Cézanne, and Manet: A Study of L’Œuvre</i> (1968), conducts an exhaustive search for real Impressionist models for the Lantier paintings described by Zola and can’t conclude anything much stronger than "These paintings certainly seem to have some relationship with the general type of painting which Cézanne did ... after his final departure for thie Midi enough of the treatment of the matter, style, perspective, and arrangement to allow any certain identification." (Niess 104)
 
 By the time Zola started writing <i>L’Œuvre</i> in 1885, the term Impressionism was already in vogue, having been coined by Louis Leroy in derisive summation of a Claude Monet painting. But Zola never adopts the word. This is what he says about Lantier’s technique:
 
