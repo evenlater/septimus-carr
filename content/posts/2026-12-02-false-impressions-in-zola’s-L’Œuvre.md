@@ -64,7 +64,7 @@ The last time I wrote about Émile Zola, I learned a valuable lesson about creat
 
 To paraphrase Vanilla Ice, the kids don’t play. 
 
-Last spring, I wrote "Émile Zola Survives the Allure of the DNF Sirens," an essay about Zola’s <i>The Fortune of the Rougons</i> that praised his ripped-from-nineteenth-century-headlines political satire but denigrated his elaborate family exposition as perilously boring. I hit the POST button on Reddit in vainglorious self-satisfaction. The literature community was going to be sooooooooooo impressed with my comic conflation of a BookTok cliché and Homer's tantalizingly fatal beauties.
+Last spring, I wrote <a href="https://septimuscarr.com/posts/2026-04-27-rougons/" target="_blank">"Émile Zola Survives the Allure of the DNF Sirens,"</a> an essay about Zola’s <i>The Fortune of the Rougons</i> that praised his ripped-from-nineteenth-century-headlines political satire but denigrated his elaborate family exposition as perilously boring. I hit the POST button on Reddit in vainglorious self-satisfaction. The literature community was going to be sooooooooooo impressed with my comic conflation of a BookTok cliché and Homer's tantalizingly fatal beauties.
 
 The record on my Reddit profile reads like a police blotter.
 
@@ -219,7 +219,7 @@ If this seems perfunctory or inconclusive, let your eyes rest upon the letter’
 
 After my savage beating at the hands of the Zola Mob, I felt as if I’d never again be able to show my avatar on r/TrueLit. I contemplated a year-long sabbatical from Reddit. I imagined myself as Claude Lantier, slowly twisting from the aimless rotation of an obstinately taut rope, my face turned toward my elevated laptop lid. The desolating beauty of the DNF Sirens pressed up against the laptop glass, gaping in shocked admiration like Henrik Ibsen’s Judge Brack. "People don’t do such things!"  
 
-Then, a thought occurred to me. Perhaps the book community was less receptive to a flippant deconstruction of a beloved classic than they were to a laudatory assessment of a popular new work by a revered living author. I pulled up my thumbs-up review of Ian McEwan’s 2025 exposé of generational callousness, <i>What We Can Know.</i> Instead of swinging with Claude or belittling Paul, I’d toast McEwan’s ode to the flickering candle of ephemeral time. 
+Then, a thought occurred to me. Perhaps the book community was less receptive to a flippant deconstruction of a beloved classic than they were to a laudatory assessment of a popular new work by a revered living author. I pulled up my <a href="https://septimuscarr.com/posts/2026-02-19-what-we-can-know/" target="_blank">thumbs-up review</a> of Ian McEwan’s 2025 exposé of generational callousness, <i>What We Can Know.</i> Instead of swinging with Claude or belittling Paul, I’d toast McEwan’s ode to the flickering candle of ephemeral time. 
 
 My McEwan post swiftly turned into a pulsating all-night house party where carloads of way-cooler-than-me strangers stopped by with six-packs and Solo cups. They marched in, jubilantly forked over the cover price (upvotes!), thrust out hasty house-gift compliments <i>("Good review," "Loved this thoughtful analysis," "Was surprised to see such expanded, intelligent commentary here"),</i> and practically sprinted to the dance floor to get down to McEwan’s greatest hits. <i>"What a book, right???" "Ian McEwan’s writing style is so cozy!" "I read this book a few months ago and I keep thinking about it."</i>
 
@@ -229,4 +229,4 @@ These are the opportunities a Claude Lantier denies himself.
 
 As recently as November, followers keep trickling onto my platform profiles citing <i>What We Can Know</i> as the review that prompted them to sign on. I shake my head in bemused gratitude, but in a candid moment I’ll glance over my shoulder cautiously and confess it. 
 
-I still prefer "Émile Zola Survives the Allure of the DNF Sirens."
+I still prefer <a href="https://septimuscarr.com/posts/2026-04-27-rougons/" target="_blank">"Émile Zola Survives the Allure of the DNF Sirens."</a>
