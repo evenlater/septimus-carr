@@ -19,8 +19,8 @@ book:
   isbn: "9780199536917"
   cover: "/img/the-masterpiece-cover.jpg"
 links:
-  substack: ""
-  goodreads: ""
+  substack: "https://septimuscarr.substack.com/p/false-impressions-in-emile-zolas"
+  goodreads: "https://www.goodreads.com/review/show/8179772455?book_show_action=false"
   reddit: ""
   medium: ""
 readDates:
@@ -132,7 +132,7 @@ But if Raphael's gift was the exacting reconstruction on canvas of a model’s o
 
 I think Zola would have a better story to tell if he leveraged the story of Impressionism. He should know; he played a role in that story as a promoter and, later, as a soft antagonist of the Impressionist School. Cézanne also played a role in that story, at first as a secondary participant in the movement and later as a friendly challenger who wanted to expand on its success.
 
-Neither Zola nor Cézanne is a Impressionist in a clear, uncomplicated way. But what about Zola’s character, as written? Is Claude Lantier an Impressionist? 
+Neither Zola nor Cézanne is an Impressionist in a clear, uncomplicated way. But what about Zola’s character, as written? Is Claude Lantier an Impressionist? 
 
 Writing in 1961, Australian scholar Patrick Brady didn’t think so. "That is Claude Lantier’s tragedy," he writes. "They begin by accusing him of being an Impressionist, which is not accurate, and then they reproach him for not painting impressionist pictures." (Niess 236-237)
 
