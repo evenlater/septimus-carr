@@ -245,9 +245,9 @@ Using antitheses and parallelism to frame a thesis, using the â€œand honestly?â€
 
 Most hilariously, it accuses me of using the phrase "and honestly?" when the post it flags does no such thing. I'm not going to rebut the rest of those claims, <b>and honestly?</b> I haven't really given them any thought. They sound like garbage to me as evidence of anything. 
 
-I can't prove a negative, of course. All I can do is tell the truth. AI has never written a sentence for me. I will add that I started writing the Madame Bovary essay at around 5am on a Sunday and worked on it steadily until around 4am the next morning. This was a very high-effort post. I have removed it from r/TrueLit. Too much negativity. The essay he flagged above remains on r/TrueLit, and I hope the enormously constructive comments on that essay by users there speak for themselves.
+I can't prove a negative, of course. All I can do is tell the truth. AI has never written a sentence for me. I will add that I started writing the Madame Bovary essay at around 5am on a Sunday and worked on it steadily until around 4am the next morning. If you doubt my claim about the hours put in, I can provide a Substack post on November 30 that said the same thing in a completely different context.
 
-If you doubt my claim about the hours put in, I can provide a Substack post on November 30 that said the same thing in a completely different context.
+The Zola essay too was a very high-effort post. I have removed it from r/TrueLit. Too much negativity. The Bovary essay remains on r/TrueLit, and I hope the enormously constructive comments on that essay by users there speak for themselves.
 
 I was exceedingly civil to this user in our lengthy exchange about literature and art history. I have preserved all of it, and can provide evidence of such if desired.
 

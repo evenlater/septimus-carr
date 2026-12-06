@@ -183,7 +183,7 @@ I’m still waiting for *that* movie.
 
 <b>NOTE - AI ACCUSATION CONCERNING THIS POST:</b>
 
-<i>A Reddit user accused me of creating my "L'Oeuvre" review with AI, without evidence. I denied the accusation. The user blocked me and THEN edited their comment (receipts available upon request). The revised comment, which is invisible to my main account account, says this about the post above this one:</i>
+<i>A Reddit user accused me of creating my "L'Oeuvre" review with AI, without evidence. I denied the accusation. The user blocked me and THEN edited their comment (receipts available upon request). The revised comment, which is invisible to my main account account, says this about this "Madame Bovary" essay:</i>
 
 Also - this post of yours is AI : <a href="https://www.reddit.com/r/classicliterature/s/XYdkJKVhXE">https://www.reddit.com/r/classicliterature/s/XYdkJKVhXE</a>
 
@@ -193,9 +193,9 @@ Using antitheses and parallelism to frame a thesis, using the “and honestly?�
 
 Most hilariously, it accuses me of using the phrase "and honestly?" when the post it flags does no such thing. I'm not going to rebut the rest of those claims, <b>and honestly?</b> I haven't really given them any thought. They sound like garbage to me as evidence of anything. 
 
-I can't prove a negative, of course. All I can do is tell the truth. AI has never written a sentence for me. I will add that I started writing this essay at around 5am on a Sunday and worked on it steadily until around 4am the next morning. This was a very high-effort post. I have removed the Zola post from r/TrueLit. Too much negativity. This essay remains there, and I hope the enormously constructive comments on this essay by users there speak for themselves.
+I can't prove a negative, of course. All I can do is tell the truth. AI has never written a sentence for me. I will add that I started writing this Madame Bovary essay at around 5am on a Sunday and worked on it steadily until around 4am the next morning. This was a very high-effort post. If you doubt my claim about the hours put in, I can provide a Substack post on November 30 that said the same thing in a completely different context.
 
-If you doubt my claim about the hours put in, I can provide a Substack post on November 30 that said the same thing in a completely different context.
+I have removed the Zola post from r/TrueLit. Too much negativity. The Bovary essay remains there, and I hope the enormously constructive comments on this essay by users there speak for themselves.
 
 I was exceedingly civil to this user in our lengthy exchange about literature and art history. I have preserved all of it, and can provide evidence of such if desired.
 
