@@ -3,6 +3,7 @@ title: "Rebuttal to AI accusations"
 date: "2026-12-08"
 draft: false
 categories: ["Notes"]
+comments: false
 subtitle: ""
 ---
 
@@ -10,11 +11,11 @@ On December 6 2026, a Reddit user accused me, without evidence of using AI to ge
 
 >Also - this post of yours is AI : <a href="https://www.reddit.com/r/classicliterature/s/XYdkJKVhXE">https://www.reddit.com/r/classicliterature/s/XYdkJKVhXE</a> Using antitheses and parallelism to frame a thesis, using the “and honestly?” question and self-answering structure, using the double-pronged question to foreclose possible answers while giving the impression of openness, using the standard AI linkedIn titles of “X does this. we should do Y”. “X wanted us to; here’s we why shouldn’t” etc etc
 
-<img src="/img/this_post_of_yours.png" alt="Unsubstantiated allegation" width="300" style="display: block; margin: 0 auto;">
+<img src="/img/this_post_of_yours.png" alt="Unsubstantiated allegation" style="display: block; margin: 1.5em auto; width: 100%; max-width: 720px; height: auto;">
 
 I can't prove a negative, of course. All I can do is tell the truth. AI has never written a sentence for me. I will add that I started writing the Flaubert essay at around 5am on a Sunday and worked on it steadily until around 4am the next morning. If you doubt this, here is a Substack post on November 30 that said the same thing in a completely different context:
 
-<img src="/img/substack_on_labor.png" alt="Substack comment stating I spent 20 hours on an essay" width="300" style="display: block; margin: 0 auto;">
+<img src="/img/substack_on_labor.png" alt="Substack comment stating I spent 20 hours on an essay" style="display: block; margin: 1.5em auto; width: 100%; max-width: 720px; height: auto;">
 
 The Zola essay too was a very high-effort post. I have removed it from r/TrueLit. Too much negativity adjacent to work that is meant to amuse. 
 
@@ -36,7 +37,7 @@ Please see the AI Policy on my <a href="https://septimuscarr.com/about/" target=
 
 I’ll begin by pointing out that anyone on Substack can read both essays and run them though an AI detector that declares it is 100% human content. The embedded Substack detector has, in fact, made that determination about all of my posts.
 
-<img src="/img/human_written.png" alt="Substack AI Detector verdict that Flaubert essay is 100% human written." width="300" style="display: block; margin: 0 auto;">
+<img src="/img/human_written.png" alt="Substack AI Detector verdict that Flaubert essay is 100% human written." style="display: block; margin: 1.5em auto; width: 100%; max-width: 720px; height: auto;">
 
 ## Point-by-point rebuttal
 
@@ -332,7 +333,7 @@ I'll throw out an example. Just one. Turning a Reddit exchange into a house part
 
 As you say, peace be unto you. Don't return evil for evil. The Word of the Lord.
 
-<img src="/img/this_comment_has_been_deleted.png" alt="Screenshot from Reddit.com" width="300" style="display: block; margin: 0 auto;">
+<img src="/img/this_comment_has_been_deleted.png" alt="Screenshot from Reddit.com" style="display: block; margin: 1.5em auto; width: 100%; max-width: 720px; height: auto;">
 
 
 

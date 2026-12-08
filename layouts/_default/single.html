@@ -130,6 +130,7 @@
 </div>
 
 {{/* ── COMMENTS (Hyvor Talk) ── */}}
+{{ if ne .Params.comments false }}
 {{ with .Site.Params.hyvorID }}
 <div class="art-comments">
   <div class="rel-head">
@@ -146,6 +147,7 @@
     colors="light"
     loading="lazy"></hyvor-talk-comments>
 </div>
+{{ end }}
 {{ end }}
 
 {{/* ── RELATED ESSAYS ── */}}
