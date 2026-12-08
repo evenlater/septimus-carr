@@ -28,3 +28,4 @@
 # twice (literal œ and percent-encoded %C5%93) so it matches however the request arrives.
 /posts/2026-11-29-artistic-rejection-in-zolas-lœuvre/              /posts/2026-12-02-false-impressions-in-zolas-l%C5%93uvre/  301
 /posts/2026-11-29-artistic-rejection-in-zolas-l%C5%93uvre/         /posts/2026-12-02-false-impressions-in-zolas-l%C5%93uvre/  301
+/posts/defense/													   /posts/2026-12-08-defense/ 301

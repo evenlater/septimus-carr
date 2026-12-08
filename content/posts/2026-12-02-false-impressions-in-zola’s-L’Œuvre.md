@@ -231,5 +231,5 @@ As recently as November, followers keep trickling onto my platform profiles citi
 
 I still prefer <a href="https://septimuscarr.com/posts/2026-04-27-rougons/" target="_blank">"Émile Zola Survives the Allure of the DNF Sirens."</a>
 
-<span class="gloss">A Reddit post alleges this post was made with AI. I am not allowed to defend it there, so my defense is <a href="https://septimuscarr.com/posts/defense/" target="_blank">here.</a></span>
+<span class="gloss">A Reddit post alleges this post was made with AI. I am not allowed to defend it there, so my defense is <a href="https://septimuscarr.com/posts/2026-12-08-defense/" target="_blank">here.</a></span>
 
