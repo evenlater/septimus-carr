@@ -181,4 +181,4 @@ Perhaps—just *perhaps*—Guarded Gustave desired the immolation of his masterp
 
 I’m still waiting for *that* movie.   
 
-<span class="gloss">A Reddit post alleges this post was made with AI. I am not allowed to defend it there, so my defense is <a href="https://septimuscarr.com/posts/defense.md" target="_blank">here.</a></span>    
+<span class="gloss">A Reddit post alleges this post was made with AI. I am not allowed to defend it there, so my defense is <a href="https://septimuscarr.com/posts/defense/" target="_blank">here.</a></span>    
