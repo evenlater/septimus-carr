@@ -69,7 +69,7 @@ How definitive is <i>The Disappearers</i>? There is hardly a feature of gay life
 "<em>If It Die</em> or <em>The Counterfeiters</em>?"<br>
 <cite>Marlon James, <em>The Disappearers</em></cite></blockquote>
 
-If Marlon James had this conversation after 2026, they would have to discuss Marlon James.
+If Marlon James's characters had this conversation after 2026, they would have to discuss Marlon James.
 
 ## The Voice as Survival Skill
 
