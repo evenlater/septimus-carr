@@ -51,7 +51,7 @@ If Leicester were the overachieving Blenkinsop sisters, the Cubs were Chekhov’
 
 Never seen that kind of Jacobean noir anywhere else on a sporting green, eh, Sophie?
 
-<img src="/img/rizzo.jpg" alt="The Cubs’ Anthony Rizzo at third base after a game-winning double in the 10th inning of game seven." width="800" style="display: block; margin: 0 auto;"><br><br>
+<img src="/img/rizzo.jpg" alt="The Cubs’ Anthony Rizzo at third base after a game-winning double in the 10th inning of game seven." width="800" style="display: block; margin: 0 auto;"><br>
 <span class="gloss">The Cubs’ Anthony Rizzo at third base after a game-winning double in the 10th inning of game seven. Photo of Septimus Carr’s television courtesy the infinitely benevolent FOX Sports.</span>
 
 My vanishingly rare panoramic view from the pinnacle of competitive sport makes me eminently qualified to evaluate Hornby’s Shakespearean rendering of Leicester’s (I do not use this adjective lightly) Cub-like near-overnight transformation from under- to top- dog.
@@ -77,7 +77,7 @@ If that seems like a shallow person’s reason to root for the underdogs, you’
 
 I never felt more shallow than I did in 1998 after a late-September binge on steroid-fueled Sammy Sosa cotton candy homeruns. It never felt quite right, and I suppose we deserved what we got. 
 
-<img src="/img/septimus-sosa.jpg" alt="Septimus Carr looks out on masses of fans hoping to catch a phony homerun in 1998. Photographer unknown and likely just as spiritually empty." width="800" style="display: block; margin: 0 auto;"><br><br>
+<img src="/img/septimus-sosa.jpg" alt="Septimus Carr looks out on masses of fans hoping to catch a phony homerun in 1998. Photographer unknown and likely just as spiritually empty." width="800" style="display: block; margin: 0 auto;"><br>
 <span class="gloss">Septimus Carr looks out on masses of fans hoping to catch a phony homerun in 1998. Photographer unknown and likely just as spiritually empty.</span>
 
 The Cubs were swept in the first round of the playoffs that year, one of four times that happened in the 32 wait-til-next-years between the Ponderosa fugue and the Cub resurgence of 2015 and 2016. Only once in that span did the Cubs again come within a game of the Fall Classic, in 2003, when I was 30. That campaign ended with starting pitcher Kerry Wood telling the press, "You’ve got to understand, about 30 minutes ago, I choked out there."
@@ -134,7 +134,7 @@ By contrast, Leicester’s Foxes don’t even have a title-clinching game. Hornb
 
 Okay, Hornby, sure. You tell yourself you don’t want what I had. Over 1,000 fellow sufferers, mostly male, overwhelmingly gay, staring at enormous video screens in pensive horror as diminutive Rajai Davis swats a game-tying laser into the rightfield stands off Chapman’s deciduous right arm. Clearly I look authoritative in my pinstriped jersey because my neighbor in sardine quarters keeps asking me what’s happening. Apart from an hour-long dinner break, my brother and I stood shoulder to shoulder from 7:02pm until 12:01am, when I carefully preserved the experience of celebrating a lifelong aspiration.
 
-<img src="/img/sidetrack.jpg" alt="It’s past eleven thirty and the club is jumpin’ jumpin’." width="500" style="display: block; margin: 0 auto;"><br><br>
+<img src="/img/sidetrack.jpg" alt="It’s past eleven thirty and the club is jumpin’ jumpin’." width="500" style="display: block; margin: 0 auto;"><br>
 <span class="gloss">Photo of Sidetrack the Video Bar by Septimus Carr.</span>
 
 Shut up. It’s hard to be Ansel Adams when you’re jumping up and down.
@@ -146,5 +146,5 @@ From Hornby’s description, Sophie’s experience sounds just like mine. But I 
 
 Touché, Hornby.
 
-<img src="/img/red-line-home.jpg" alt="A crowd of backs in Cubs gear on an elevated train." width="1200" style="display: block; margin: 0 auto;"><br><br>
+<img src="/img/red-line-home.jpg" alt="A crowd of backs in Cubs gear on an elevated train." width="800" style="display: block; margin: 0 auto;"><br>
 <span class="gloss">The Chicago Transit Authority’s Red Line at 12:55 AM, Thursday November 3, 2016. Photo by Septimus Carr.</span>
