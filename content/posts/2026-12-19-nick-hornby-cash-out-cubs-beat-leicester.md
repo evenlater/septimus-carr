@@ -56,7 +56,7 @@ Never seen that kind of Jacobean noir anywhere else on a sporting green, eh, Sop
 
 My vanishingly rare panoramic view from the pinnacle of competitive sport makes me eminently qualified to evaluate Hornby’s Shakespearean rendering of Leicester’s (I do not use this adjective lightly) Cub-like near-overnight transformation from under- to top-dog.
 
-<i>Fever Pitch</i> told my story. The story of the rabid lifelong enthusiast finally cashing in on years of investment. Here, the secret sauce is Sophie. By endowing the Cinderella waltz to the throne with the thoughtful self-awareness of a newcomer, <i>Cash Out</i> captures the grandiose ephemerality of the dance. The book is strewn with clear-eyed wisdom about the utterly silly solemnity of occasions like these, the way they simultaneously straddle the looming importance of lifelong aspiration and the take-it-or-leave-it triviality of a video game.dd
+<i>Fever Pitch</i> told my story. The story of the rabid lifelong enthusiast finally cashing in on years of investment. Here, the secret sauce is Sophie. By endowing the Cinderella waltz to the throne with the thoughtful self-awareness of a newcomer, <i>Cash Out</i> captures the grandiose ephemerality of the dance. The book is strewn with clear-eyed wisdom about the utterly silly solemnity of occasions like these, the way they simultaneously straddle the looming importance of lifelong aspiration and the take-it-or-leave-it triviality of a video game.
 
 ## Exposition: Lovable Losers
 
