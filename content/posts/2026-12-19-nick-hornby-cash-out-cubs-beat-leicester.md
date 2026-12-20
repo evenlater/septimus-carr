@@ -150,7 +150,7 @@ From Hornby’s description, Sophie’s experience sounds just like mine. But I 
 <blockquote>Maybe it wasn’t so bad, winning by maths rather than by playing a game. On the TV screen, the Leicester players, all gathered in Jamie Vardy’s house to watch, were doing exactly the same as their fans: jumping up and down, throwing drink around, embracing each other. For those few minutes, the fans and the team were indistinguishable.<br>
 <cite>Sophie in Nick Hornby’s <em>Cash Out</em></cite></blockquote>
 
-Touché, Hornby.
+<a href="https://septimuscarr.com/posts/2026-06-09-hornby-frayn/#:~:text=Lad%20Deepens%20narrative.-,Touch%C3%A9%2C%20Hornby.,-This%20essay%20is" target="_blank">Touché, Hornby.</a>
 
 <img src="/img/red-line-home.jpg" alt="A crowd of backs in Cubs gear on an elevated train." width="800" style="display: block; margin: 0 auto;"><br>
 <span class="gloss">The Chicago Transit Authority’s Red Line at 12:55 AM, Thursday November 3, 2016. Photo by Septimus Carr.</span>
