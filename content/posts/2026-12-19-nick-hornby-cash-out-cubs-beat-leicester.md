@@ -146,5 +146,5 @@ From Hornby’s description, Sophie’s experience sounds just like mine. But I 
 
 Touché, Hornby.
 
-<img src="/img/red-line-home.png" alt="A crowd of backs in Cubs gear on an elevated train." width="1200" style="display: block; margin: 0 auto;"><br><br>
+<img src="/img/red-line-home.jpg" alt="A crowd of backs in Cubs gear on an elevated train." width="1200" style="display: block; margin: 0 auto;"><br><br>
 <span class="gloss">The Chicago Transit Authority’s Red Line at 12:55 AM, Thursday November 3, 2016. Photo by Septimus Carr.</span>
