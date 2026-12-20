@@ -21,7 +21,7 @@ book:
   cover: "/img/cash-out-cover.jpg"
 links:
   substack: ""
-  goodreads: ""
+  goodreads: "https://www.goodreads.com/review/show/9098842347"
   reddit: ""
   medium: ""  
 ---
