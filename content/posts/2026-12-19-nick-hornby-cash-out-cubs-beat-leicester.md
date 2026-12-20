@@ -9,7 +9,7 @@ image: "/img/leicester-cubs-parades.png"
 imageMobile: "/img/leicester-cubs-parades.png"
 imageHero: "/img/leicester-cubs-parades.png"
 imageFit: ""
-imagePosition: "Center"
+imagePosition: "Top 5%"
 imageAlt: "Left: Leicester City parade in Bangkok, May 19, 2016. Right: Cubs parade on the Magnificent Mile, November 4, 2016."
 photoCredit: 'Left: Leicester City parade in Bangkok, May 19, 2016. ID <a href="https://www.dreamstime.com/editorial-stock-photo-bangkok-thailand-may-leicester-city-arrive-bangkok-to-heroes-sukhumvit-road-may-bangkok-thailand-welcome-s-premier-league-image71684743">71684743</a> | <a href="https://www.dreamstime.com/photos-images/football.html">Football</a> © 
 <a href="https://www.dreamstime.com/wittayayut_info">Wittayayut Seethong</a> | <a href="https://www.dreamstime.com/">Dreamstime.com</a> Right: Cubs parade on the Magnificent Mile, November 4, 2016. <a href="https://commons.wikimedia.org/wiki/File:Cubs_World_Series_Victory_Parade_(30477618310).jpg">Chris J</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons'

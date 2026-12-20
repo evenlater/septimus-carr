@@ -87,7 +87,6 @@ However, Chekhov was more than a compassionate observer; he put his convictions 
  
 ## Chekhov the Grandson of a Serf
 
-
 <img src="/img/4-serf.jpg" alt="Photograph. A young Chekhov, circa 1880s." width="375" style="display: block; margin: 0 auto;">
 
 Chekhov once confessed that he strove to “squeeze the serf out of myself.” The novelist Elif Batuman observes that Chekhov, whose grandfather was a forced laborer, never understood the Tolstoyan demand that the intelligentsia embrace poverty. Rather, Chekhov wished to encourage the peasants to embrace education. Chekhov expresses this view in a remarkable passage from “The House with the Mezzanine: An Artist’s Story” that shows his vision of a more equitable society:
