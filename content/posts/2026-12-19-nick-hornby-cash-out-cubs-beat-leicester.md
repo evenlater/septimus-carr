@@ -82,7 +82,7 @@ I never felt more shallow than I did in 1998 after a late-September binge on ste
 <img src="/img/septimus-sosa.jpg" alt="Septimus Carr looks out on masses of fans hoping to catch a phony home run in 1998. Photographer unknown and likely just as spiritually empty." width="800" style="display: block; margin: 0 auto;"><br>
 <span class="gloss">Septimus Carr looks out on masses of fans hoping to catch a phony home run in 1998. Photographer unknown and likely just as spiritually empty.</span>
 
-The Cubs were swept in the first round of the playoffs that year, one of four times the Cubs mustered zero to one wins in the postseason during the 32 wait-til-next-years between the Ponderosa fugue and the Cub resurgence of 2015 and 2016. Only once in that span did the Cubs again come within a game of the Fall Classic, in 2003, when I was 30. That campaign ended with starting pitcher Kerry Wood telling the press, "You’ve got to understand, about 30 minutes ago, I choked out there."
+The Cubs were swept in the first round of the playoffs that year, one of four times the Cubs mustered zero to one wins in the postseason during the 32 wait-til-next-years between the Ponderosa fugue and the Cub resurgence of 2015 and 2016. Only once in that span did the Cubs again come within a game of the Fall Classic, in 2003, when I was 30. That campaign ended with starting pitcher Kerry Wood telling the press, "You’ve got to understand. About 30 minutes ago, I choked out there."
 
 ## Rising Action: The Dark Side of the Fairy Tale Season
 
