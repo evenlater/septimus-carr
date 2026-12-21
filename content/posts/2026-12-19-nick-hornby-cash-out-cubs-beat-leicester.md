@@ -20,10 +20,13 @@ book:
   isbn: "9798217436095"
   cover: "/img/cash-out-cover.jpg"
 links:
-  substack: ""
+  substack: "https://septimuscarr.substack.com/p/sorry-hornby-cash-out-does-not-tell"
   goodreads: "https://www.goodreads.com/review/show/9098842347"
   reddit: ""
   medium: ""  
+readDates:
+  start: "2026-11-10"
+  end: "2026-12-12"
 historicalEvents:
   - date: "2016-05-02"
     label: "Leicester City wins Premier League title"
