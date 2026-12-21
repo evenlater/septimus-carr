@@ -1,5 +1,5 @@
 ---
-title: "Nick Hornby’s \"Cash Out\" captures the grandiose ephemerality of the championship experience" 
+title: "Hornby’s \"Cash Out\" Captures the Grandiose Ephemerality of Championships" 
 subtitle: "In 2016, the Leicester City Foxes were unbeatable. Except by the Chicago Cubs. I review Nick Hornby’s memorable new sports novel."
 date: 2026-12-19
 draft: false
@@ -24,6 +24,11 @@ links:
   goodreads: "https://www.goodreads.com/review/show/9098842347"
   reddit: ""
   medium: ""  
+historicalEvents:
+  - date: "2016-05-02"
+    label: "Leicester City wins Premier League title"
+  - date: "2016-11-02"
+    label: "Chicago Cubs win World Series"
 ---
 <br>
 <div class="gloss"><b>I received an advance copy of <em>Cash Out</em> from Penguin Random House via NetGalley.</b></div>
