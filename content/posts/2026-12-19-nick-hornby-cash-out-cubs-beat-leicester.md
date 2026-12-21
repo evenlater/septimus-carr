@@ -1,5 +1,5 @@
 ---
-title: "Sorry, Hornby. \"Cash Out\" does not tell \"the greatest sports story.\" I do." 
+title: "Nick Hornby’s \"Cash Out\" captures the grand ephemerality of the championship experience" 
 subtitle: "In 2016, the Leicester City Foxes were unbeatable. Except by the Chicago Cubs. I review Nick Hornby’s memorable new sports novel."
 date: 2026-12-19
 draft: false
