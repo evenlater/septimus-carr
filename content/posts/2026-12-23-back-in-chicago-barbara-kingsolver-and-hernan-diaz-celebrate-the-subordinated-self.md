@@ -8,10 +8,10 @@ authors: ["Hernan Diaz","Barbara Kingsolver"]
 image: "/img/diaz-kingsolver-chicago.png"
 imageMobile: "/img/diaz-kingsolver-chicago.png"
 imageHero: "/img/diaz-kingsolver-chicago.png"
-imageFit: "Contain"
+imageFit: ""
 imagePosition: ""
 imageAlt: "The Studebaker Theater awaits Hernan Diaz on October 11, 2026. The Chicago Humanities Festival hosts Barbara Kingsolver on October 17, 2026."
-photoCredit: "The stage is set at the Studebaker Theater on October 11, and Barbara Kingsolver addresses the Chicago Humanities Festival on October 17. Photos by Septimus Carr."
+photoCredit: "The stage is set for Hernan Diaz at the Studebaker Theater on October 11, and Barbara Kingsolver addresses the Chicago Humanities Festival on October 17. Photos by Septimus Carr."
 book:
   title: "Demon Copperhead"
   author: "Barbara Kingsolver"
