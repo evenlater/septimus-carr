@@ -203,7 +203,7 @@ Kingsolver uses the distinctive voices of Demon and the Price women to bear witn
 
 By defying the conventions of Realism, Diaz is making a high-stakes wager on the dramatic power of his ideas. His story has a recognizable arc and deploys almost dutiful doses of suspense. But it is not nearly as compelling as the marital mystery at the center of *Trust*. To then deliberately deny himself the narrative advantages that psychological complexity and accuracy have afforded writers from Jane Austen, who fuels her works with stifled romantic longing, to Dostoevsky, whose oeuvre runs on high-octane anxiety and spiritual abasement, is less an act of intellectual experimentation than of balls-out defiance. Diaz is willing to risk artistic success to shatter the Individualist illusion that the strongest man is he who stands alone.
 
-##Future Perfect
+## Future Perfect
 
 His vision of the future in *Ply* is often characterized as a "dystopian" future because our fundamental institutions have crumbled. But Diaz is optimistic about a future that increases the value of local communities while traditional institutions erode. He said *Ply*'s DIY public making their own way in a future no longer overseen or under the thumb of the state is a depiction of communal resilience, and it is not necessarily more "dystopian" than the status quo. "This fascination with 'end times' is a symptom of cultural narcissism," he said, because life will go on without traditional gatekeepers. Diaz said he had never realized how much dystopian visions irritated him until he was accused of writing one. "At some point, literature forgot how to imagine a better future," he tells us.
 
