@@ -96,13 +96,13 @@ Although he never wrote a novel, 19th-century Norwegian playwright Henrik Ibsen 
 
 But by the end of the play Ibsen’s embattled hero becomes so defensive and petulant that he actually starts verbally assaulting the very community he sought to protect. As a member of the educated elite, Stockmann claims, he is better positioned to serve the public interest than the ignorant majority. He is a thoroughbred intellectual. They are impoverished mongrels. Instead of concluding that the individual self-interest of the mayor, the press, the industrialist, and the pocket-lining proletariat is the true enemy of the people, Ibsen romanticizes Stockmann’s iconoclastic isolation.  
 
- "The strongest man in the world is he who stands most alone," cries Thomas Stockmann just before the curtain falls on one of Western literature’s most stunning instances of an author who has utterly lost the plot.
+"The strongest man in the world is he who stands most alone," cries Thomas Stockmann just before the curtain falls on one of Western literature’s most stunning instances of an author who has utterly lost the plot.
 
- Kingsolver and Diaz stake their fiction on the opposing premise: Strength lies in numbers. If they were treating Stockmann underneath Lucy Van Pelt’s "Psychiatric Help 5¢" sign, they would urge the good doctor to seek strength in the unwavering support of his daughter Petra and his ally Captain Horster instead of sulking in stony solitude. They would tell him change is about winning hearts and minds, not dehumanizing your enemies.
+Kingsolver and Diaz stake their fiction on the opposing premise: Strength lies in numbers. If they were treating Stockmann underneath Lucy Van Pelt’s "Psychiatric Help 5¢" sign, they would urge the good doctor to seek strength in the unwavering support of his daughter Petra and his ally Captain Horster instead of sulking in stony solitude. They would tell him change is about winning hearts and minds, not dehumanizing your enemies.
 
- They would have more sympathy with *Peer Gynt*, the titular hero of Ibsen’s 1867 verse drama. In it, Peer travels the world in search of his truest self. With each adventure, he thinks "Ah, this is the Real Me!" and then changes his mind. At the end of the play, Peer peels back layer after layer of an onion, hoping to find his Self at the core.
+They would have more sympathy with *Peer Gynt*, the titular hero of Ibsen’s 1867 verse drama. In it, Peer travels the world in search of his truest self. With each adventure, he thinks "Ah, this is the Real Me!" and then changes his mind. At the end of the play, Peer peels back layer after layer of an onion, hoping to find his Self at the core.
 
- <blockquote>I’m going to peel you now, my good Peer!<br>
+<blockquote>I’m going to peel you now, my good Peer!<br>
 You won’t escape either by begging or howling.<br>
 [Takes an onion and strips off one coat after another.]<br>
 There lies the outermost layer, all torn;<br>
@@ -116,7 +116,7 @@ Is not the kernel soon coming to light?<br>
 I’m blest if it is! To the innermost centre,<br>
 It’s nothing but swathings—each smaller and smaller.—<br>
 Nature is witty!<br>
-<cite>Peer Gynt in Henrik Ibsen’s <em>Peer Gynt</em> (translated by William and Charles Archer)</cite>
+<cite>Peer Gynt in Henrik Ibsen’s <em>Peer Gynt</em> (translated by William and Charles Archer)</cite></blockquote>
 
 Peer’s discovery dramatizes Diaz’s materialist assertion at the Studebaker: "There is no flame of the Self."
 
