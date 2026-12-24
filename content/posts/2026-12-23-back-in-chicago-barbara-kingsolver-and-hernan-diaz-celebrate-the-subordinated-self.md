@@ -17,6 +17,7 @@ book:
   author: "Barbara Kingsolver"
   year: "2023"
   isbn: "9780063251991"
+  cover: "/img/demon-copperhead-cover.jpg"
   title2: "Trust"
   author2: "Hernan Diaz"
   year2: "2023"
