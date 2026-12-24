@@ -58,7 +58,7 @@ historicalEvents:
   - date: "2026-10-17"
     label: "Barbara Kingsolver at the Chicago Humanities Festival"
 ---
-<div class="gloss"><b>This reported essay was first published by <a href="https://readparallel.com/online/2026-12-22-back-in-chicago-kingsolver-and-diaz-celebrate-the-subordinated-self" target="_blank">The Parallel Journal</a></b></div>
+<div class="gloss"><b>This reported essay was first published by <a href="https://readparallel.com/online/2026-12-22-back-in-chicago-kingsolver-and-diaz-celebrate-the-subordinated-self" target="_blank">The Parallel Journal.</a> My thanks to editor Stuart Chase.</b></div>
 
 *"Chicago, they tell me you are wicked and I believe them."*
 
