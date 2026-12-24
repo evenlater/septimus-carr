@@ -1,6 +1,6 @@
 ---
 title: "Hornby’s \"Cash Out\" Captures the Grandiose Ephemerality of Championships" 
-subtitle: "In 2016, the Leicester City Foxes were unbeatable. Except by the Chicago Cubs. I review Nick Hornby’s memorable new sports novel."
+subtitle: "In 2016, the Leicester City Football Club was unbeatable. Except by the Chicago Cubs. I review Nick Hornby’s memorable new sports novel."
 date: 2026-12-19
 draft: false
 categories: ["Fiction"]
@@ -36,7 +36,7 @@ historicalEvents:
 <br>
 <div class="gloss"><b>I received an advance copy of <em>Cash Out</em> from Penguin Random House via NetGalley.</b></div>
 
-Sophie is not much of a sports fan, but she rather enjoys having football mansplained to her by her swoony new beau. About a third of the way through Nick Hornby’s stirring new novel <i>Cash Out</i>, swoony Neil makes an extraordinary claim about the 2016 Premier League championship of the Leicester City Foxes.
+Sophie is not much of a sports fan, but she rather enjoys having football mansplained to her by her swoony new beau. About a third of the way through Nick Hornby’s stirring new novel <i>Cash Out</i>, swoony Neil makes an extraordinary claim about the 2016 Premier League championship of the Leicester City Football Club.
 
 <blockquote>"If they did win, I think it would be the greatest sports story of my lifetime. … Yours too."<br>
 I tried to think of any other great sports stories of my lifetime.<br> 
@@ -121,11 +121,11 @@ Sunday October 30, 2016. Game five. Cubs trail the series 3-1.
 
 It is not even early enough for church, and I am standing in a teeming, motionless line to watch the game at Vines on Clark, a bar across from Wrigley Field that has yet to open. Game time? 7:17 p.m. I think there is a Nick Hornby novel in my backpack, but I forget which one. What I do recall is swapping baseball war stories with the other Cub fans. One of my queue-mates reveals that she and her boyfriend have never attended a ballgame, but they are here from I-forget-where-USA to experience a once-in-a-lifetime event. Sometime around noon, most of us are turned away by the already-packed bar. 
 
-If you were looking for a Cinderella story in 2016, Leicester is a much gentler slipper fit than the one found at rollicking Wrigley, and not just because of the oddsmakers. The Cubs had the fifth biggest payroll among Major League Baseball’s 30 teams. In the Premier League, the Leicester City Foxes were 16th of 20. The reason the AP ranked the Cubs the number one sports story of 2016 and the Foxes a distant 10th, 72 points below "Arnold Palmer dies," is the dramatic arc of the Cubs’ triumph.
+If you were looking for a Cinderella story in 2016, Leicester is a much gentler slipper fit than the one found at rollicking Wrigley, and not just because of the oddsmakers. The Cubs had the fifth biggest payroll among Major League Baseball’s 30 teams. In the Premier League, the Leicester was 16th of 20. The reason the AP ranked the Cubs the number one sports story of 2016 and Leicester a distant 10th, 72 points below "Arnold Palmer dies," is the dramatic arc of the Cubs’ triumph.
 
 My twin brother’s plane touches down at Midway during the pre-game show. NL MVP-to-be Kris Bryant hits the game-tying homer in the fourth. My brother and I high-five with a random couple in a mostly empty Mexican restaurant near Boystown. By the seventh-inning stretch, we are high-fiving baseball queens in fire-hazard-full Sidetrack, the nation’s largest gay bar. We are all counting down the outs, hoping the prodigious left arm of closer Aroldis Chapman, the only reliever our manager seems to trust, doesn’t fall off his shoulder, sending his rosin bag skittering like a billiard ball. 
 
-By contrast, Leicester’s Foxes don’t even have a title-clinching game. Hornby makes the most of the dramatic cards he is dealt, but the team’s anticlimactic finish is a burden to his "movie." 
+By contrast, Leicester doesn’t even have a title-clinching game. Hornby makes the most of the dramatic cards he is dealt, but the team’s anticlimactic finish is a burden to his "movie." 
 
 And it can’t even begin to compete with mine. Addison Russell’s grand slam in game six feels like an irrefutable manifesto on a balmy November evening at Boystown's only sports bar, conspicuously empty. All the fun gays are at Sidetrack. And are ... are those board games?
 
