@@ -487,6 +487,10 @@
 .most-read-item { flex: 1; display: flex; align-items: center; gap: 16px; text-decoration: none; color: inherit;
                   padding: 8px 0; border-top: 1px solid #EFE8DD; }
 .most-read-item:first-child { border-top: 0; }
+.most-read-rank { flex: 0 0 auto; width: 28px; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif;
+                  font-size: 46px; font-weight: 500; line-height: 1; color: #C4A055;
+                  font-variant-numeric: lining-nums; }
+.most-read-item .arch-pick-title { white-space: normal; overflow: visible; line-height: 1.2; }
 .most-read-item .arch-pick-img-wrap { width: 56px; height: 56px; }
 .most-read-item:hover .arch-pick-title { color: #8B1A28; }
 @media (max-width: 640px) {

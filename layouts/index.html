@@ -152,8 +152,9 @@
 <div class="most-read">
   <span class="arch-pick-eyebrow">Most Read Lately</span>
   <div class="most-read-list">
-    {{ range $mostRead }}
+    {{ range $i, $p := $mostRead }}
     <a href="{{ .Permalink }}" class="most-read-item">
+      <span class="most-read-rank">{{ add $i 1 }}</span>
       {{ with .Params.image }}<span class="arch-pick-img-wrap"><img class="arch-pick-img" src="{{ . }}" alt="" loading="lazy"></span>{{ end }}
       <span class="arch-pick-text">
         <span class="arch-pick-title">{{ .Title }}</span>
