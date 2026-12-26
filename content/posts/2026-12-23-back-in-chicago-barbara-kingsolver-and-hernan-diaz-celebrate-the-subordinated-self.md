@@ -1,6 +1,6 @@
 ---
 title: "Back in Chicago, Kingsolver and Diaz Celebrate the Subordinated Self" 
-subtitle: "Hernan Diaz and Barbara Kingsolver, who shared the 2023 Pulitzer Prize, are back this week with new novels. Septimus Carr reports for The Parallel Journal."
+subtitle: "Hernan Diaz and Barbara Kingsolver, who shared the 2023 Pulitzer Prize, are back this week with new novels. Septimus Carr reports for the literary journal The Parallel."
 date: 2026-12-23
 draft: false
 categories: ["Fiction","Multi","Pulitzer"]
