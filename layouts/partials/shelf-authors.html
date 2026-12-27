@@ -1,0 +1,9 @@
+{{- /* Every author with a read book on the shelf: a map of name to books, newest reading first. "A and B" counts for both. */ -}}
+{{- $m := newScratch -}}
+{{- range sort (partialCached "shelf-data.html" . "shelf") "d" "desc" -}}
+  {{- if eq .s "read" -}}
+    {{- $b := . -}}
+    {{- range split (replaceRE `\s*(,| and | & )\s*` "|" .a) "|" -}}{{- $m.Add . (slice $b) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $m.Values -}}

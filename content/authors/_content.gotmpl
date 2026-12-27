@@ -1,0 +1,12 @@
+{{/* Gives every author of a read book a page under /authors/, even with no essay yet.
+     Books come from data/shelf.yaml (status: read) and data/books files with  shelf: read.
+     Authors of books in an essay's front matter get theirs from the essay's own authors list. */}}
+{{ $names := slice }}
+{{ range hugo.Data.shelf.books }}{{ if eq .status "read" }}{{ $names = $names | append (split (replaceRE `\s*(,| and | & )\s*` "|" .author) "|") }}{{ end }}{{ end }}
+{{ range hugo.Data.books }}{{ if eq .shelf "read" }}
+  {{ $a := split (replaceRE `, eds?\.?$` "" .author) ", " }}
+  {{ if eq (len $a) 2 }}{{ $names = $names | append (printf "%s %s" (index $a 1) (index $a 0)) }}{{ else }}{{ $names = $names | append .author }}{{ end }}
+{{ end }}{{ end }}
+{{ range $names | uniq }}
+  {{ $.AddPage (dict "kind" "term" "path" (replace (lower .) " " "-") "title" .) }}
+{{ end }}

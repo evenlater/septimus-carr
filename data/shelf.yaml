@@ -1,0 +1,1000 @@
+# Every book on the shelf page (/shelf/).
+#
+# HOW BOOKS GET ONTO THE SHELF
+#   1. Books you've written about: do nothing. Any book in an essay's front matter (title, title2...) goes on as read.
+#   2. Any other book: copy the example below into the list and fill it in.
+#   3. A book file in data/books: add the line   shelf: read   or   shelf: unread
+#
+#   - title: "Serious Music"
+#     author: "Percival Everett"
+#     year: 2027
+#     pages: 283
+#     status: read              # read or unread
+#     finished: "2026-12-31"
+#     description: "One sentence, in your words."
+#
+# When a book is read, its author also gets a page under Authors, essay or not.
+#
+# WHICH LIST IT LANDS ON comes from the year: through 1969 Classics, 1970 to 2024 Contemporary, 2025 on New.
+# For other lists add   type: nonfiction   or   type: play
+#
+# OPTIONAL: page (how far in you are), isbn, translator, on_sale, essay, cover, image, booker, blind (its line in Septimus Sez)
+#
+# QUOTES: keep "double quotes" around words. If a title or sentence has double quotes in it, put \" for each one.
+# Rankings are in shelfranks.yaml, and the notes above each list are in shelfnotes.yaml.
+
+# In an essay's front matter, but kept off the shelf
+not_books:
+  - "Eugene Onegin"            # the opera
+  - "Tom Stoppard: A Life"     # no read dates; delete this line if you've read it
+  - "Selected Stories of Anton Chekov"   # already here, spelled Chekhov
+
+books:
+  # ---------- read ----------
+  - title: "Audition"
+    author: "Katie Kitamura"
+    year: 2025
+    pages: 297
+    status: read
+    finished: "2026-12-20"
+    isbn: "9780593852323"
+    description: "An unusually unreliable unreliable narrator stages a tour de force that keeps us guessing about what's real and what's storefront theater."
+
+  - title: "1876"
+    author: "Gore Vidal"
+    year: 1976
+    pages: 362
+    status: read
+    finished: "2026-12-15"
+    isbn: "9780375708725"
+    description: "Election fraud as cliffhanger suspense in the final chapters, but the book is mostly masterful 19th-century dinner party chitchat."
+
+  - title: "Cash Out"
+    author: "Nick Hornby"
+    year: 2027
+    pages: 320
+    status: read
+    finished: "2026-12-12"
+    isbn: "9798217436071"
+    on_sale: "2027-01-12"
+    description: "Simultaneously straddles the looming importance of lifelong aspiration and the take-it-or-leave-it triviality of a video game."
+    blind: "▇▇▇▇’s \"▇▇▇▇\" Captures the Grandiose Ephemerality of Championships"
+
+  - title: "Angels & Insects"
+    author: "A.S. Byatt"
+    year: 1992
+    pages: 337
+    status: read
+    finished: "2026-12-06"
+    isbn: "9780679751342"
+    description: "Invents the Darwinian Romance Novel and then tells a Victorian ghost story to turn the screw on all Victorian ghost stories."
+
+  - title: "Zuleika Dobson"
+    author: "Max Beerbohm"
+    year: 1911
+    pages: 194
+    status: read
+    finished: "2026-11-21"
+    description: "I doubted the author's comic audacity until he killed off the entire male population of Oxford."
+
+  - title: "Fathers and Sons"
+    author: "Ivan Turgenev"
+    year: 1862
+    pages: 201
+    status: read
+    finished: "2026-11-15"
+
+  - title: "The Disappearers"
+    author: "Marlon James"
+    year: 2026
+    pages: 613
+    status: read
+    finished: "2026-11-07"
+    booker: true
+    isbn: "9780593717202"
+    description: "Marlon James's voice is distinctively and historically queer in its quicksilver wit, its showy intellect, and its unfailingly compassionate resilience. It flies defiantly against unremitting gales of bigotry, in unflinching affirmation of a people who refuse to spend another day hiding from themselves."
+    blind: "▇▇▇▇'s voice is distinctively and historically queer in its quicksilver wit, its showy intellect, and its unfailingly compassionate resilience."
+
+  - title: "The End of Everything"
+    author: "M. John Harrison"
+    year: 2026
+    pages: 206
+    status: read
+    finished: "2026-10-18"
+    booker: true
+    isbn: "9798217438655"
+    description: "I enjoyed Harrison’s indulgent weirdness at times, but I wondered why he seemed to conceal his freak flag while rambling on ad nauseum about modern suburban settings."
+    blind: "I enjoyed ▇▇▇▇’s indulgent weirdness at times, but I wondered why he seemed to conceal his freak flag while rambling on ad nauseum about modern suburban settings."
+
+  - title: "May We Feed the King"
+    author: "Rebecca Perry"
+    year: 2026
+    pages: 276
+    status: read
+    finished: "2026-10-16"
+    booker: true
+    isbn: "9798893380620"
+    description: "The first novel by an experienced poet has an evocative core but an uneven historiological frame."
+    blind: "The first novel by an experienced poet has an evocative core but an uneven historiological frame."
+
+  - title: "Flaubert's Parrot"
+    author: "Julian Barnes"
+    year: 1984
+    pages: 190
+    status: read
+    finished: "2026-10-08"
+    isbn: "9780679731368"
+
+  - title: "Ply"
+    author: "Hernan Diaz"
+    year: 2026
+    pages: 452
+    status: read
+    finished: "2026-10-03"
+    isbn: "9780593719541"
+
+  - title: "Partita"
+    author: "Barbara Kingsolver"
+    year: 2026
+    pages: 352
+    status: read
+    finished: "2026-09-29"
+    isbn: "9780063577541"
+
+  - title: "Madame Bovary"
+    author: "Gustave Flaubert"
+    year: 1856
+    pages: 311
+    status: read
+    finished: "2026-09-26"
+    isbn: "9780143106494"
+    blind: "▇▇▇▇ wanted to forget his canonical assault on stupidity. We shouldn’t."
+
+  - title: "Abandoning a Cat"
+    author: "Haruki Murakami"
+    year: 2026
+    pages: 80
+    status: read
+    finished: "2026-09-19"
+    type: nonfiction
+    isbn: "9798217208692"
+
+  - title: "John of John"
+    author: "Douglas Stuart"
+    year: 2026
+    pages: 400
+    status: read
+    finished: "2026-09-14"
+    booker: true
+    isbn: "9780802167194"
+    description: "In sheer wattage per page, Douglas Stuart’s richly textured, deeply pained, and inerrantly true novel was the most moving and wryly satisfying book of the year."
+    blind: "In sheer wattage per page, ▇▇▇▇’s richly textured, deeply pained, and inerrantly true novel was the most moving and wryly satisfying book of the year."
+
+  - title: "Black Bag"
+    author: "Luke Kennard"
+    year: 2026
+    pages: 340
+    status: read
+    finished: "2026-09-03"
+    booker: true
+    isbn: "9781638933380"
+    description: "Every hilarious page serves its narrative throughline about what has become of straight male identity in the wake of feminist reckonings."
+    blind: "Every hilarious page serves its narrative throughline about what has become of straight male identity in the wake of feminist reckonings."
+
+  - title: "The Disciple"
+    author: "Joseph Horowitz"
+    year: 2026
+    pages: 249
+    status: read
+    finished: "2026-08-29"
+    isbn: "9781963614152"
+
+  - title: "A Month in the Country"
+    author: "J.L. Carr"
+    year: 1980
+    pages: 93
+    status: read
+    finished: "2026-08-26"
+    isbn: "9780241972038"
+
+  - title: "The Things We Never Say"
+    author: "Elizabeth Strout"
+    year: 2026
+    pages: 203
+    status: read
+    finished: "2026-08-21"
+    booker: true
+    isbn: "9798217154746"
+    description: "Bold in its politics but mild in its artistic ambition."
+    blind: "Bold in its politics but mild in its artistic ambition."
+
+  - title: "The Broken Estate"
+    author: "James Wood"
+    year: 1999
+    pages: 297
+    status: read
+    finished: "2026-08-21"
+    type: nonfiction
+    isbn: "9780312429560"
+
+  - title: "Theory & Practice"
+    author: "Michelle de Kretser"
+    year: 2025
+    pages: 175
+    status: read
+    finished: "2026-08-13"
+    isbn: "9781646222889"
+
+  - title: "Killing Commendatore"
+    author: "Haruki Murakami"
+    year: 2018
+    pages: 733
+    status: read
+    finished: "2026-08-04"
+    isbn: "9780525435761"
+
+  - title: "Johannes Brahms"
+    author: "Jan Swafford"
+    year: 1997
+    pages: 636
+    status: read
+    finished: "2026-07-19"
+    type: nonfiction
+    isbn: "9780679745822"
+    blind: "How ▇▇▇▇’s ▇▇▇▇ Biography Turned Around My World in 80 Days"
+
+  - title: "Cranford"
+    author: "Elizabeth Gaskell"
+    year: 1853
+    pages: 165
+    status: read
+    finished: "2026-07-15"
+    isbn: "9780199558308"
+
+  - title: "The Poisonwood Bible"
+    author: "Barbara Kingsolver"
+    year: 1998
+    pages: 543
+    status: read
+    finished: "2026-06-23"
+    isbn: "9780060175405"
+    cover: "/img/shelf/c-poisonwood-cover.jpg"
+
+  - title: "Ragnarok"
+    author: "A.S. Byatt"
+    year: 2011
+    pages: 171
+    status: read
+    finished: "2026-05-30"
+    isbn: "9781847678430"
+
+  - title: "Dickens and Prince"
+    author: "Nick Hornby"
+    year: 2022
+    pages: 159
+    status: read
+    finished: "2026-05-30"
+    type: nonfiction
+    isbn: "9780593541821"
+
+  - title: "The Queen of the Night"
+    author: "Alexander Chee"
+    year: 2016
+    pages: 568
+    status: read
+    finished: "2026-05-28"
+    isbn: "9780718185329"
+    blind: "▇▇▇▇’s \"▇▇▇▇\" Channels the Grand Silliness of Opera"
+
+  - title: "The Bluest Eye"
+    author: "Toni Morrison"
+    year: 1970
+    pages: 160
+    status: read
+    finished: "2026-05-17"
+    isbn: "9780671742928"
+
+  - title: "Yevgeny Onegin"
+    author: "Alexander Pushkin"
+    year: 1833
+    pages: 250
+    status: read
+    finished: "2026-05-10"
+    isbn: "9781805332015"
+
+  - title: "The Ambassadors"
+    author: "Henry James"
+    year: 1903
+    pages: 347
+    status: read
+    finished: "2026-05-06"
+    isbn: "9780812982701"
+
+  - title: "The Fortune of the Rougons"
+    author: "Émile Zola"
+    year: 1871
+    pages: 293
+    status: read
+    finished: "2026-04-25"
+    isbn: "9780199560998"
+    blind: "\"▇▇▇▇\" may not be science, but it triumphs as political satire"
+
+  - title: "The Trick of It"
+    author: "Michael Frayn"
+    year: 1989
+    pages: 170
+    status: read
+    finished: "2026-04-22"
+    isbn: "9780312421441"
+
+  - title: "God Help the Child"
+    author: "Toni Morrison"
+    year: 2015
+    pages: 171
+    status: read
+    finished: "2026-04-21"
+    isbn: "9780307740922"
+
+  - title: "After Dark"
+    author: "Haruki Murakami"
+    year: 2007
+    pages: 244
+    status: read
+    finished: "2026-04-13"
+    isbn: "9780307278739"
+    blind: "▇▇▇▇ at the Height of His Powers"
+
+  - title: "Pulphead"
+    author: "John Jeremiah Sullivan"
+    year: 2011
+    pages: 365
+    status: read
+    finished: "2026-04-10"
+    type: nonfiction
+    isbn: "9780374532901"
+
+  - title: "Emperor and Galilean"
+    author: "Henrik Ibsen"
+    year: 1873
+    pages: 163
+    status: read
+    finished: "2026-04-07"
+    type: play
+    isbn: "9781780017501"
+
+  - title: "The Clockwork Universe"
+    author: "Edward Dolnick"
+    year: 2011
+    pages: 320
+    status: read
+    finished: "2026-04-01"
+    type: nonfiction
+    isbn: "9780061719523"
+    blind: "\"▇▇▇▇\" Is Three Good Books with Four Bad Titles"
+
+  - title: "The Year Without Summer"
+    author: "William K. Klingaman and Nicholas P. Klingaman"
+    year: 2013
+    pages: 283
+    status: read
+    finished: "2026-03-27"
+    type: nonfiction
+    isbn: "9781250042750"
+    blind: "Scale problems in a study of 1816 by a historian father and his meteorologist son"
+
+  - title: "We Are Green and Trembling"
+    author: "Gabriela Cabezón Cámara"
+    year: 2025
+    pages: 193
+    status: read
+    finished: "2026-03-22"
+    isbn: "9781787304765"
+
+  - title: "Selected Stories of Anton Chekhov"
+    author: "Anton Chekhov"
+    year: 1903
+    pages: 454
+    status: read
+    finished: "2026-03-18"
+    isbn: "9780553381009"
+    essay: "/posts/2026-03-18-six-chekhovs/"
+    cover: "/img/shelf/c-chekhov-cover.jpg"
+    image: "/img/shelf/h-six-chekhovs-pc.jpg"
+
+  - title: "End of the World and Hard-Boiled Wonderland"
+    author: "Haruki Murakami"
+    year: 2024
+    pages: 443
+    status: read
+    finished: "2026-03-14"
+    isbn: "9780593320020"
+
+  - title: "Hard-Boiled Wonderland and the End of the World"
+    author: "Haruki Murakami"
+    year: 1991
+    pages: 400
+    status: read
+    finished: "2026-03-14"
+    isbn: "9780679743460"
+
+  - title: "The Lisbon Traviata"
+    author: "Terrence McNally"
+    year: 1985
+    pages: 128
+    status: read
+    finished: "2026-02-27"
+    type: play
+    isbn: "9780822206736"
+
+  - title: "Golden Age"
+    author: "Terrence McNally"
+    year: 2010
+    pages: 73
+    status: read
+    finished: "2026-02-23"
+    type: play
+    isbn: "9780822228615"
+
+  - title: "The Biographer's Tale"
+    author: "A.S. Byatt"
+    year: 2000
+    pages: 305
+    status: read
+    finished: "2026-02-21"
+    isbn: "9780375411144"
+    blind: "▇▇▇▇ Dramatizes the Tantalizing Drudgery of Research"
+
+  - title: "What We Can Know"
+    author: "Ian McEwan"
+    year: 2025
+    pages: 297
+    status: read
+    finished: "2026-02-19"
+    isbn: "9780593804728"
+    cover: "/img/shelf/c-know.jpg"
+    blind: "\"▇▇▇▇\" Is a Damning Tell-all Biography of Our Reckless Generation"
+
+  - title: "Master Class"
+    author: "Terrence McNally"
+    year: 1995
+    pages: 62
+    status: read
+    finished: "2026-02-13"
+    type: play
+
+  - title: "Recitatif"
+    author: "Toni Morrison"
+    year: 1983
+    pages: 40
+    status: read
+    finished: "2026-02-07"
+
+  - title: "Beeswing"
+    author: "Richard Thompson"
+    year: 2021
+    pages: 257
+    status: read
+    finished: "2026-02-07"
+    type: nonfiction
+
+  - title: "Romola"
+    author: "George Eliot"
+    year: 1863
+    pages: 579
+    status: read
+    finished: "2026-02-04"
+    isbn: "9780307431714"
+
+  - title: "Who We're Reading When We're Reading Murakami"
+    author: "David Karashima"
+    year: 2020
+    pages: 248
+    status: read
+    finished: "2026-01-24"
+    type: nonfiction
+
+  - title: "1Q84"
+    author: "Haruki Murakami"
+    year: 2011
+    pages: 1157
+    status: read
+    finished: "2026-01-19"
+    isbn: "9780345802934"
+    blind: "Literary Genius or Snake Oil Salesman?"
+
+  - title: "Absolutely on Music"
+    author: "Haruki Murakami"
+    year: 2016
+    pages: 325
+    status: read
+    finished: "2026-01-15"
+    type: nonfiction
+
+  - title: "The Masterpiece"
+    author: "Émile Zola"
+    year: 1886
+    pages: 363
+    status: read
+    finished: "2026-01-13"
+    isbn: "9780199536917"
+    essay: "/posts/2026-12-02-false-impressions-in-zolas-l%C5%93uvre/"
+    blind: "▇▇▇▇’s fictionalized treatment of boyhood pal Paul Cézanne is too much ▇▇▇▇ and not enough Cézanne"
+
+  - title: "Scenes of Clerical Life"
+    author: "George Eliot"
+    year: 1858
+    pages: 334
+    status: read
+    finished: "2026-01-04"
+    isbn: "9780199689606"
+
+  - title: "The Voyage Out"
+    author: "Virginia Woolf"
+    year: 1915
+    pages: 445
+    status: read
+    finished: "2025-02-02"
+
+  - title: "Either/Or"
+    author: "Elif Batuman"
+    year: 2022
+    pages: 360
+    status: read
+    finished: "2024-05-19"
+    isbn: "9780525557616"
+
+  - title: "The Idiot"
+    author: "Elif Batuman"
+    year: 2017
+    pages: 432
+    status: read
+    finished: "2024-04-27"
+
+  - title: "Chronicles Volume One"
+    author: "Bob Dylan"
+    year: 2004
+    pages: 304
+    status: read
+    finished: "2024-03-17"
+    type: nonfiction
+
+  - title: "Demon Copperhead"
+    author: "Barbara Kingsolver"
+    year: 2022
+    pages: 560
+    status: read
+    finished: "2024-03-02"
+    isbn: "9780063251984"
+
+  - title: "Middlemarch"
+    author: "George Eliot"
+    year: 1874
+    pages: 880
+    status: read
+    finished: "2023-12-28"
+
+  - title: "Trust"
+    author: "Hernan Diaz"
+    year: 2022
+    pages: 416
+    status: read
+    finished: "2023-07-11"
+    isbn: "9780593420324"
+
+  - title: "The Longest Journey"
+    author: "E.M. Forster"
+    year: 1907
+    pages: 300
+    status: read
+    finished: "2023-05-01"
+
+  - title: "An Artist of the Floating World"
+    author: "Kazuo Ishiguro"
+    year: 1986
+    pages: 206
+    status: read
+    finished: "2023-01-31"
+    isbn: "9780679722663"
+
+  - title: "The Double"
+    author: "Fyodor Dostoevsky"
+    year: 1846
+    pages: 164
+    status: read
+    finished: "2022-10-02"
+
+  - title: "Memories of the Ford Administration"
+    author: "John Updike"
+    year: 1992
+    pages: 371
+    status: read
+    finished: "1998-06-01"
+
+  - title: "Beloved"
+    author: "Toni Morrison"
+    year: 1987
+    pages: 275
+    status: read
+    finished: "1991-05-01"
+
+  - title: "The Hitchhiker’s Guide to the Galaxy"
+    author: "Douglas Adams"
+    year: 1979
+    pages: 215
+    status: read
+
+  # ---------- unread ----------
+  - title: "Love"
+    author: "Toni Morrison"
+    year: 2003
+    pages: 202
+    status: unread
+    page: 13
+    essay: "/posts/2026-11-09-disappearers-marlon-james/"
+
+  - title: "Serious Music"
+    author: "Percival Everett"
+    year: 2027
+    pages: 283
+    status: unread
+    page: 90
+    isbn: "9780385552585"
+    on_sale: "2027-03-02"
+    cover: "/img/shelf/c-serious-music-cover.jpg"
+
+  - title: "Miss Lambert Steps Aboard Danger"
+    author: "Kazuo Ishiguro"
+    year: 2027
+    pages: 231
+    status: unread
+    isbn: "9798217208975"
+    on_sale: "2027-03-09"
+    essay: "/posts/2026-08-07-floating-commendatore/"
+    cover: "/img/shelf/c-miss-lambert-steps-aboard-danger-cover.jpg"
+
+  - title: "Cadenza for the Schneidermann Violin Concerto"
+    author: "Joshua Cohen"
+    year: 2007
+    pages: 370
+    status: unread
+    page: 67
+    isbn: "9781879193161"
+
+  - title: "Pillars of the Community"
+    author: "Henrik Ibsen"
+    year: 1877
+    pages: 71
+    status: unread
+    type: play
+    essay: "/posts/2026-04-21-emperor-galilean/"
+
+  - title: "Chekhov in Yalta"
+    author: "John Driver & Jeffrey Haddow"
+    year: 1981
+    pages: 91
+    status: unread
+    type: play
+
+  - title: "Late Fame"
+    author: "Arthur Schnitzler"
+    year: 1895
+    pages: 95
+    status: unread
+    isbn: "9781681370842"
+    translator: "Alexander Starritt"
+
+  - title: "The League of Youth"
+    author: "Henrik Ibsen"
+    year: 1869
+    pages: 101
+    status: unread
+    type: play
+    essay: "/posts/2026-04-21-emperor-galilean/"
+
+  - title: "Exposed by the Mask"
+    author: "Peter Hall"
+    year: 2000
+    pages: 136
+    status: unread
+    page: 33
+    type: nonfiction
+
+  - title: "Rufus Wainwright"
+    author: "Katherine Williams"
+    year: 2016
+    pages: 116
+    status: unread
+    type: nonfiction
+
+  - title: "Black Dogs"
+    author: "Ian McEwan"
+    year: 1992
+    pages: 149
+    status: unread
+    isbn: "9780385494328"
+    essay: "/posts/2026-02-19-what-we-can-know/"
+
+  - title: "Giovanni's Room"
+    author: "James Baldwin"
+    year: 1956
+    pages: 159
+    status: unread
+    isbn: "9781101907740"
+
+  - title: "The Art of the Novel"
+    author: "Milan Kundera"
+    year: 1986
+    pages: 165
+    status: unread
+    type: nonfiction
+
+  - title: "To the Lighthouse"
+    author: "Virginia Woolf"
+    year: 1927
+    pages: 170
+    status: unread
+
+  - title: "Aspects of the Novel"
+    author: "E.M. Forster"
+    year: 1927
+    pages: 174
+    status: unread
+    type: nonfiction
+    essay: "/posts/2026-11-09-john-of-john-booker-win/"
+
+  - title: "Orlando"
+    author: "Virginia Woolf"
+    year: 1928
+    pages: 175
+    status: unread
+    isbn: "9781324044369"
+
+  - title: "The Best Short Stories of Saki"
+    author: "Hector Hugh Munro"
+    year: 1930
+    pages: 179
+    status: unread
+
+  - title: "Odessa Stories"
+    author: "Isaac Babel"
+    year: 1931
+    pages: 205
+    status: unread
+    isbn: "9781782274735"
+    translator: "Boris Dralyuk"
+
+  - title: "Orbital"
+    author: "Samantha Harvey"
+    year: 2023
+    pages: 207
+    status: unread
+    isbn: "9780802163622"
+
+  - title: "South of the Border, West of the Sun"
+    author: "Haruki Murakami"
+    year: 1992
+    pages: 214
+    status: unread
+    essay: "/posts/2026-09-21-abandoning-a-cat/"
+
+  - title: "The Inner Voice"
+    author: "Renée Fleming"
+    year: 2004
+    pages: 222
+    status: unread
+    type: nonfiction
+
+  - title: "I Am Not Sidney Poitier"
+    author: "Percival Everett"
+    year: 2009
+    pages: 234
+    status: unread
+
+  - title: "The Renovation"
+    author: "Kenan Orhan"
+    year: 2026
+    pages: 239
+    status: unread
+    isbn: "9780374609429"
+
+  - title: "Mao II"
+    author: "Don DeLillo"
+    year: 1991
+    pages: 241
+    status: unread
+
+  - title: "In the Distance"
+    author: "Hernan Diaz"
+    year: 2017
+    pages: 256
+    status: unread
+    isbn: "9781566894883"
+    essay: "/posts/2026-12-23-back-in-chicago-barbara-kingsolver-and-hernan-diaz-celebrate-the-subordinated-self/"
+
+  - title: "Imagining Characters"
+    author: "A.S. Byatt"
+    year: 1995
+    pages: 263
+    status: unread
+    type: nonfiction
+    essay: "/posts/2026-02-22-biographers-tale/"
+
+  - title: "The Bell"
+    author: "Iris Murdoch"
+    year: 1958
+    pages: 296
+    status: unread
+
+  - title: "The Rings of Saturn"
+    author: "W.G. Sebald"
+    year: 1995
+    pages: 296
+    status: unread
+
+  - title: "Pale Fire"
+    author: "Vladimir Nabokov"
+    year: 1962
+    pages: 301
+    status: unread
+
+  - title: "History of the World in 10 1/2 Chapters"
+    author: "Julian Barnes"
+    year: 1989
+    pages: 305
+    status: unread
+
+  - title: "Paradise"
+    author: "Toni Morrison"
+    year: 1997
+    pages: 318
+    status: unread
+    essay: "/posts/2026-11-09-disappearers-marlon-james/"
+
+  - title: "The Joke"
+    author: "Milan Kundera"
+    year: 1967
+    pages: 323
+    status: unread
+
+  - title: "A Very Long Engagement"
+    author: "Sébastien Japrisot"
+    year: 1991
+    pages: 327
+    status: unread
+
+  - title: "The House of Mirth"
+    author: "Edith Wharton"
+    year: 1905
+    pages: 329
+    status: unread
+
+  - title: "The High Mountains of Portugal"
+    author: "Yann Martel"
+    year: 2016
+    pages: 332
+    status: unread
+    isbn: "9780812987034"
+
+  - title: "Brideshead Revisited"
+    author: "Evelyn Waugh"
+    year: 1945
+    pages: 339
+    status: unread
+
+  - title: "A Fairy Tale of New York"
+    author: "J.P. Donleavy"
+    year: 1973
+    pages: 341
+    status: unread
+
+  - title: "A Wild Sheep Chase"
+    author: "Haruki Murakami"
+    year: 1982
+    pages: 353
+    status: unread
+    essay: "/posts/2026-09-21-abandoning-a-cat/"
+
+  - title: "Mysteries of the Court of Louis Napoleon"
+    author: "Émile Zola"
+    year: 1876
+    pages: 382
+    status: unread
+    isbn: "9781022367289"
+    essay: "/posts/2026-12-02-false-impressions-in-zolas-l%C5%93uvre/"
+
+  - title: "Dead Souls"
+    author: "Nikolai Gogol"
+    year: 1842
+    pages: 393
+    status: unread
+
+  - title: "Collected Stories"
+    author: "Paul Bowles"
+    year: 1979
+    pages: 417
+    status: unread
+    page: 17
+
+  - title: "Selected Stories of O. Henry"
+    author: "O. Henry"
+    year: 1910
+    pages: 401
+    status: unread
+
+  - title: "Shuggie Bain"
+    author: "Douglas Stuart"
+    year: 2020
+    pages: 430
+    status: unread
+    essay: "/posts/2026-11-09-john-of-john-booker-win/"
+
+  - title: "Hollywood"
+    author: "Gore Vidal"
+    year: 1990
+    pages: 437
+    status: unread
+
+  - title: "Arthur & George"
+    author: "Julian Barnes"
+    year: 2005
+    pages: 441
+    status: unread
+
+  - title: "The Figure in the Carpet and other Stories"
+    author: "Henry James"
+    year: 1896
+    pages: 443
+    status: unread
+    isbn: "9780140432558"
+    essay: "/posts/2026-07-27-poisonwood-ambassadors/"
+
+  - title: "Complete Works of J.M. Synge"
+    author: "J.M. Synge"
+    year: 1909
+    pages: 455
+    status: unread
+    type: play
+
+  - title: "Sacred Monster"
+    author: "on Maria Callas"
+    year: 1998
+    pages: 461
+    status: unread
+    type: nonfiction
+
+  - title: "Germinal"
+    author: "Émile Zola"
+    year: 1885
+    pages: 524
+    status: unread
+    essay: "/posts/2026-12-02-false-impressions-in-zolas-l%C5%93uvre/"
+
+  - title: "Martin Chuzzlewit"
+    author: "Charles Dickens"
+    year: 1844
+    pages: 782
+    status: unread
+    page: 20
+
+  - title: "Ulysses"
+    author: "James Joyce"
+    year: 1922
+    pages: 937
+    status: unread
+
+  - title: "The Rogue Wave"
+    author: "Melia di Kodani"
+    year: 2027
+    pages: 272
+    status: unread
+    isbn: "9798217208487"
+    on_sale: "2027-02-02"
+
+  - title: "Demons"
+    author: "Fyodor Dostoevsky"
+    year: 1872
+    pages: 768
+    status: unread
+    isbn: "9780679734512"
+    translator: "Richard Pevear and Larissa Volokhonsky"
+    essay: "/posts/2026-11-06-black-bag/"

@@ -1,0 +1,62 @@
+# Septimus's rankings, best first. Titles as they appear in shelf.yaml. Leave out anything you haven't ranked.
+
+overall: []
+
+new:
+  - "John of John"
+  - "What We Can Know"
+  - "The Disappearers"
+  - "Partita"
+  - "Ply"
+  - "May We Feed the King"
+  - "Black Bag"
+  - "Cash Out"
+  - "Audition"
+  - "The Things We Never Say"
+  - "Theory & Practice"
+  - "Abandoning a Cat"
+  - "We Are Green and Trembling"
+  - "The End of Everything"
+  - "The Disciple"
+
+contemporary: []
+
+classics:
+  - "Selected Stories of Anton Chekhov"
+  - "Madame Bovary"
+  - "Yevgeny Onegin"
+  - "Fathers and Sons"
+  - "Romola"
+  - "The Ambassadors"
+  - "Zuleika Dobson"
+  - "The Fortune of the Rougons"
+  - "Scenes of Clerical Life"
+  - "Cranford"
+  - "The Masterpiece"
+
+nonfiction:
+  - "Johannes Brahms"
+  - "Pulphead"
+  - "The Broken Estate"
+  - "The Clockwork Universe"
+  - "Beeswing"
+  - "Absolutely on Music"
+  - "The Year Without Summer"
+  - "Dickens and Prince"
+  - "Who We're Reading When We're Reading Murakami"
+
+plays:
+  - "The Lisbon Traviata"
+  - "Emperor and Galilean"
+  - "Golden Age"
+  - "Master Class"
+
+booker:
+  - "John of John"
+  - "The Disappearers"
+  - "May We Feed the King"
+  - "Black Bag"
+  - "The Things We Never Say"
+  - "The End of Everything"
+
+essays: []
