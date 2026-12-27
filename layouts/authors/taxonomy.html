@@ -1,6 +1,8 @@
 {{ define "main" }}
 {{ $sortData := hugo.Data.authorSort }}
 {{ $items := slice }}
+{{ $shelf := partialCached "shelf-authors.html" . "authors" }}
+{{ $listed := slice }}
 {{ range .Data.Terms.Alphabetical }}
   {{ $name := .Page.Title }}
   {{ $key := index $sortData $name }}
@@ -8,7 +10,18 @@
     {{ $words := split $name " " }}
     {{ $key = index $words (sub (len $words) 1) }}
   {{ end }}
-  {{ $items = $items | append (dict "Name" $name "Key" $key "Permalink" .Page.Permalink "Count" .Count) }}
+  {{ $items = $items | append (dict "Name" $name "Key" $key "Permalink" .Page.Permalink "Count" .Count "Books" (len (index $shelf $name | default slice))) }}
+  {{ $listed = $listed | append $name }}
+{{ end }}
+{{/* authors of books read but not yet written about */}}
+{{ range $name, $books := $shelf }}
+  {{ if not (in $listed $name) }}
+    {{ with site.GetPage (printf "/authors/%s" (replace (lower $name) " " "-")) }}
+      {{ $words := split $name " " }}
+      {{ $key := index $sortData $name | default (index $words (sub (len $words) 1)) }}
+      {{ $items = $items | append (dict "Name" $name "Key" $key "Permalink" .Permalink "Count" 0 "Books" (len $books)) }}
+    {{ end }}
+  {{ end }}
 {{ end }}
 {{ $sorted := sort $items "Key" }}
 
@@ -30,7 +43,7 @@
       {{ end }}
       <a href="{{ .Permalink }}" class="auth-row">
         <span class="auth-name">{{ .Name }}</span>
-        <span class="auth-count">{{ .Count }} {{ if eq .Count 1 }}essay{{ else }}essays{{ end }}</span>
+        <span class="auth-count">{{ if .Count }}{{ .Count }} {{ if eq .Count 1 }}essay{{ else }}essays{{ end }}{{ end }}{{ if and .Count .Books }}, {{ end }}{{ if .Books }}{{ .Books }} {{ if eq .Books 1 }}book{{ else }}books{{ end }}{{ end }}</span>
       </a>
     {{ end }}
     {{ if ne $currentLetter "" }}</div>{{ end }}

@@ -1,4 +1,4 @@
-// The shelf page (/shelf/). Books, ranks and descriptions live in data/shelf.json.
+// The shelf page (/shelf/). Books live in data/shelf.yaml, rankings in data/shelfranks.yaml.
 {
 const ALL=JSON.parse(document.getElementById('shelf-data').textContent),words=JSON.parse(document.getElementById('shelf-notes').textContent)||{};
 const $=i=>document.getElementById(i),by=Object.fromEntries(ALL.map(b=>[b.id,b]));
@@ -14,13 +14,17 @@ const shop=b=>b.i?'https://bookshop.org/book/'+b.i:'https://bookshop.org/search?
 const press=(box,at,v)=>box.querySelectorAll(`[${at}]`).forEach(x=>x.setAttribute('aria-pressed',x.getAttribute(at)==v));
 const phone=()=>innerWidth<560;
 const KEY='carr-shelf-1',HAND=8,HANDS=5;
-let view='play',cat='classics',yr='',show='read',ord='rank',pin=null,hov=null,g=null,read=new Set,cart=[],tsort=null;
-// ranked order for each list, from the "r" values in data/shelf.json
+let view='play',cat='classics',yr='',show='read',ord='rank',ranking=false,pin=null,hov=null,g=null,read=new Set,cart=[],tsort=null;
+// ranked order for each list, from data/shelfranks.yaml
 const ranks={};
 for(const[c]of CATS)ranks[c]=ALL.filter(b=>b.r?.[c]).sort((a,b)=>a.r[c]-b.r[c]).map(b=>b.id);
+// the lists show Septimus's order; a reader's own rankings stay in their browser
+const OWNER=false;
+let mine={};
 const known=o=>(Array.isArray(o)?o:[]).filter(i=>by[i]);
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');read=new Set(known(o.read));cart=known(o.cart)}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({read:[...read],cart}))}catch{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');read=new Set(known(o.read));cart=known(o.cart);for(const c in o.ranks||{})if(ranks[c]){mine[c]=known(o.ranks[c]);if(OWNER)ranks[c]=mine[c]}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({read:[...read],cart,ranks:mine}))}catch{}};
+const saveRank=()=>{save();const e=$('saved');if(e)e.textContent='Saved'};
 
 /* ---- the game: five hands of eight spines, a wrapped pair between them ---- */
 // the first hand of the day comes from shelf-daily.js, so the homepage strip shows the same eight
@@ -44,7 +48,7 @@ const list=()=>{
   if(cat=='new'&&yr)L=L.filter(b=>b.y==yr);
   if(q)L=L.filter(b=>(b.t+' '+b.a).toLowerCase().includes(q));
   const no=b=>{const i=R.indexOf(b.id);return i<0?null:i+1};
-  const cmp={rank:(a,b)=>(no(a)??999)-(no(b)??999)||(a.s>b.s?1:a.s<b.s?-1:0)||(b.d||'').localeCompare(a.d||'')||a.p-b.p,p:(a,b)=>a.p-b.p,d:(a,b)=>(b.d||'').localeCompare(a.d||'')||a.p-b.p,y:(a,b)=>a.y-b.y}[ord];
+  const cmp={rank:(a,b)=>(no(a)??999)-(no(b)??999)||(a.s>b.s?1:a.s<b.s?-1:0)||(b.d||'').localeCompare(a.d||'')||a.p-b.p,p:(a,b)=>a.p-b.p,d:(a,b)=>(b.d||'').localeCompare(a.d||'')||a.p-b.p,y:(a,b)=>a.y-b.y}[ranking?'rank':ord];
   return{L:L.sort(cmp),no,q};
 };
 const board=b=>`<span class="board" data-board="${b.id}">${b.h?`<img src="${b.h}" alt="">`:''}<b>${esc(b.t)}</b><small>${esc(b.a)}</small></span>`;
@@ -75,9 +79,17 @@ const spine=(b,big,n,rib,k)=>{
   return`<div class="w"${n?` data-n="${n}"`:''} style="--b:${w.toFixed(0)}px;--g:${w.toFixed(0)}"><button class="s${pin==b.id&&!(view=='play'&&!g.shown)?' pin':''}" data-id="${b.id}"${big?` aria-pressed="${on}"`:''} aria-label="${esc((n?'Number '+n+', ':'')+b.t+(essay?'':', '+b.a)+(rib?', Septimus has read it':''))}" style="${css(b,k)};--h:${vh}px;--f:${f.toFixed(1)}px"><span><em>${esc(b.t)}</em></span></button>${rib?'<i></i>':''}</div>`;
 };
 const face=(b,n)=>`<div class="w face"${n?` data-n="${n}"`:''}><button class="f${pin==b.id?' pin':''}" data-id="${b.id}" aria-label="${n?`Number ${n}, `:''}${esc(b.t+', '+b.a)}" style="${css(b)};--fh:${phone()?158:236}px">${front(b)}</button></div>`;
+const myOrder=()=>OWNER?ranks[cat]:mine[cat]||[];
+const rankRows=()=>{
+  const R=myOrder(),rest=list().L.filter(b=>!R.includes(b.id)),name=b=>`<span><b>${esc(b.t)}</b><small>${esc(b.s=='essay'?'':b.a)}</small></span>`;
+  return`<div><h2>Not ranked yet: ${rest.length}</h2><ul>${rest.map(b=>`<li><button class="main" data-add="${b.id}" aria-label="Make ${esc(b.t)} number ${R.length+1}">Make it number ${R.length+1}</button>${name(b)}</li>`).join('')}</ul></div>
+<div><h2>Your order <small id="saved" aria-live="polite"></small></h2><ul>${R.map((i,n)=>`<li><input data-no="${i}" value="${n+1}" inputmode="numeric" aria-label="Number for ${esc(by[i].t)}">${name(by[i])}<span class="mv"><button data-mv="-1" data-of="${i}" aria-label="Move ${esc(by[i].t)} up"${n?'':' disabled'}>↑</button><button data-mv="1" data-of="${i}" aria-label="Move ${esc(by[i].t)} down"${n<R.length-1?'':' disabled'}>↓</button><button data-mv="0" data-of="${i}" aria-label="Take ${esc(by[i].t)} off the list">×</button></span></li>`).join('')||'<li>Nothing yet.</li>'}</ul></div>`;
+};
+const place=(i,to)=>{const R=myOrder().filter(x=>x!=i);if(to!=null)R.splice(Math.max(0,Math.min(R.length,to)),0,i);mine[cat]=R;if(OWNER)ranks[cat]=R;drawShelf();saveRank()};
 const drawShelf=()=>{
   const el=$('shelf'),lists=view=='lists';
   el.className='shelf'+(lists?' all':wrapped()?' wrap':'');
+  if(lists&&ranking){el.className='rk';el.innerHTML=rankRows();return}
   if(lists){
     const{L,no,q}=list(),byRank=ord=='rank',mixed=show=='both'&&!byRank&&cat!='essays';let out='',was='',k=-1;
     for(const b of L){
@@ -110,10 +122,11 @@ const text=()=>{
   $('score').hidden=lists||wrapped();$('step').hidden=lists;$('tools').hidden=$('filters').hidden=!lists;$('act').hidden=lists;
   if(lists){
     $('title').textContent=NAME[cat]+(cat=='new'&&yr?' in '+yr:'');
-    $('years').hidden=cat!='new';$('shows').hidden=es||cat=='booker';
+    $('years').hidden=cat!='new'||ranking;$('shows').hidden=es||cat=='booker'||ranking;$('ord').hidden=$('q').hidden=$('as-table').hidden=ranking;
     $('cats').value=cat;$('years').value=yr;press($('shows'),'data-s',show);$('ord').value=ord;
     const n=list().L.length,r=ranks[cat].length;
-    $('sub').textContent=`${n} ${es?'essays':n==1?'title':'titles'}`+(r?'':'. Not ranked yet, so newest first');
+    $('sub').textContent=ranking?"To rank these books, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.":`${n} ${es?'essays':n==1?'title':'titles'}`+(r?'':'. Not ranked yet, so newest first');
+    $('rank').textContent=ranking?'Done':'Rank this list';$('rank').setAttribute('aria-pressed',ranking);
     return;
   }
   $('s-you').textContent=g.you;$('s-him').textContent=g.him;$('s-draw').textContent=g.draw;
@@ -143,12 +156,12 @@ const text=()=>{
 const status=b=>{
   const o=b.out?`Out ${b.out}`:'';
   if(b.s=='essay')return'Published '+new Date(b.d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-  return(b.s=='read'?`Septimus read it in ${b.m}`:b.at?`Septimus has started it: page ${b.at}`:"On Septimus's unread pile")+(o?`. ${o}`:'');
+  return(b.s=='read'?(b.m?`Septimus read it in ${b.m}`:'Septimus has read it'):b.at?`Septimus has started it: page ${b.at}`:"On Septimus's unread pile")+(o?`. ${o}`:'');
 };
-const long=b=>b.p.toLocaleString()+(b.s=='essay'?' words':' pages');
+const long=b=>b.np?'':b.p.toLocaleString()+(b.s=='essay'?' words':' pages');
 const placed=b=>CATS.filter(([c])=>ranks[c].includes(b.id)).map(([c,n])=>`Number ${ranks[c].indexOf(b.id)+1} in ${n}`).join('. ');
 const drawDock=()=>{
-  const b=by[hov||pin],ok=b&&(view=='lists'||(wrapped()?g.pick:g.shown)),D=$('dock');D.hidden=!ok;if(!ok)return;
+  const b=by[hov||pin],ok=b&&(view=='lists'||(wrapped()?g.pick:g.shown)),D=$('dock');D.hidden=!ok||ranking;if(!ok)return;
   D.classList.toggle('fix',view=='lists');$('d-x').hidden=view!='lists';
   look(b);const alt=esc(b.t),es=b.s=='essay',pl=placed(b);
   $('d-pics').innerHTML=(b.h?`<img class="hero" src="${b.h}" alt="Essay image for ${alt}">`:'')+(b.c?`<img class="cov" src="${b.c}" alt="Cover of ${alt}">`:'')||`<div class="blank" style="${css(b)}">${alt}</div>`;
@@ -169,13 +182,13 @@ const drawTable=()=>{
 };
 const all=()=>{text();drawNote();drawShelf();drawDock();drawCart()};
 const best=()=>{const H=hand();return(H.find(b=>b.h&&b.c)||H.find(b=>b.h||b.c)||H[0]).id};
-const firstPin=()=>{pin=view=='lists'?(innerWidth>820?list().L[0]?.id||null:null):wrapped()?g.pick:g.shown?best():null;hov=null};
+const firstPin=()=>{pin=view=='lists'?(innerWidth>820&&!ranking?list().L[0]?.id||null:null):wrapped()?g.pick:g.shown?best():null;hov=null};
 
 /* ---- notes above each list and at the foot of the page, from data/shelfnotes.yaml; blank ones stay hidden ---- */
 const slotNow=()=>view=='play'?'play':show=='tbr'&&cat!='essays'&&cat!='booker'?'tbr':cat;
 // "ranked" shows on every ranked list, but only while the books really do run best first from the left
-const rankedNote=()=>words.ranked&&view=='lists'&&cat!='essays'&&show!='tbr'&&ord=='rank'&&ranks[cat].length?`<p>${esc(words.ranked)}</p>`:'';
-const drawNote=()=>{const put=(el,k)=>{el.innerHTML=(el.id=='note'?rankedNote():'')+(words[k]?`<p>${esc(words[k])}</p>`:'');el.hidden=!el.innerHTML};put($('note'),slotNow());put($('about'),'about');$('foot').hidden=!words.about};
+const rankedNote=()=>words.ranked&&!words[cat]&&view=='lists'&&cat!='essays'&&show!='tbr'&&ord=='rank'&&ranks[cat].length?`<p>${esc(words.ranked)}</p>`:'';
+const drawNote=()=>{const put=(el,k)=>{el.innerHTML=k!='about'&&ranking?'':(el.id=='note'?rankedNote():'')+(words[k]?`<p>${esc(words[k])}</p>`:'');el.hidden=!el.innerHTML};put($('note'),slotNow());put($('about'),'about');$('foot').hidden=!words.about};
 
 $('cats').innerHTML=CATS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
 $('shelf').addEventListener('click',e=>{
@@ -197,29 +210,34 @@ $('go').onclick=()=>{
   firstPin();all();
   if(next&&$('step').getBoundingClientRect().top<60)$('step').scrollIntoView({block:'start'});
 };
-const go=(v,c)=>{view=v;if(c)cat=c;firstPin();all();const h='#'+(v=='play'?'play':cat);if(location.hash!=h)try{history.replaceState(null,'',h)}catch{}};
-const route=()=>{const h=location.hash.slice(1);if(NAME[h]){if(view!='lists'||cat!=h)go('lists',h)}else if(h=='play'&&view!='play')go('play')};
+const go=(v,c)=>{view=v;ranking=ranking&&v=='lists'&&!!c;if(ranking)yr='';if(c)cat=c;firstPin();all();const h='#'+(v=='play'?'play':cat);if(location.hash!=h)try{history.replaceState(null,'',h)}catch{}};
+const land=h=>{try{h=decodeURIComponent(h)}catch{}if(NAME[h]){view='lists';cat=h}const b=by[h],hit=b&&b.s!='essay';if(hit){view='lists';cat=b.k[0];show=b.s=='read'?'read':'tbr';yr=''}firstPin();if(hit)pin=h;return!!hit||!!NAME[h]};
+const route=()=>{const h=location.hash.slice(1);if(NAME[h]){if(view!='lists'||cat!=h)go('lists',h)}else if(h=='play'){if(view!='play')go('play')}else if(land(h))all()};
 addEventListener('hashchange',route);
 $('tab-play').onclick=()=>go('play');$('tab-lists').onclick=()=>go('lists');
 $('tab-cart').onclick=()=>$('cart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 const refresh=()=>{firstPin();all()};
-$('cats').onchange=()=>{const c=$('cats').value;$('q').value='';if(c=='booker'||c=='essays')show='read';go('lists',c)};
+$('cats').onchange=()=>{const c=$('cats').value;$('q').value='';if(c=='booker'||c=='essays'||ranking)show='read';go('lists',c)};
 $('years').onchange=()=>{yr=$('years').value;if(yr=='2027')show='both';refresh()};
 $('shows').onclick=e=>{const b=e.target.closest('[data-s]');if(b){show=b.dataset.s;refresh()}};
 $('ord').onchange=()=>{ord=$('ord').value;refresh()};
 $('q').oninput=()=>{hov=null;text();drawShelf()};
+$('rank').onclick=()=>{ranking=!ranking;if(ranking){show='read';yr='';$('q').value=''}firstPin();all()};
 $('d-x').onclick=()=>{pin=hov=null;drawShelf();drawDock()};
 $('as-table').onclick=()=>{tsort=null;drawTable();$('dlg').showModal()};
 $('t-x').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close();const t=e.target.closest('[data-t]');if(t){const k=t.dataset.t;tsort=[k,tsort?.[0]==k?-tsort[1]:1];drawTable()}});
 document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-cart]'),r=e.target.closest('[data-read]');
+  const c=e.target.closest('[data-cart]'),r=e.target.closest('[data-read]'),m=e.target.closest('[data-mv]');
   if(c){const i=c.dataset.cart;cart=cart.includes(i)?cart.filter(x=>x!=i):[...cart,i];save();drawDock();drawCart();if($('dlg').open)drawTable()}
   if(r){const i=r.dataset.read;read.has(i)?read.delete(i):read.add(i);save();drawDock()}
+  if(m){const i=m.dataset.of,d=+m.dataset.mv;place(i,d?myOrder().indexOf(i)+d:null);document.querySelector(`[data-mv="${d}"][data-of="${i}"]:not(:disabled)`)?.focus()}
+  const a=e.target.closest('[data-add]');if(a){const n=[...document.querySelectorAll('[data-add]')].indexOf(a);place(a.dataset.add,myOrder().length);[...document.querySelectorAll('[data-add]')][n]?.focus({preventScroll:true})}
 });
+$('shelf').addEventListener('change',e=>{const i=e.target.dataset?.no;if(!i)return;const n=parseInt(e.target.value,10);n>0?place(i,n-1):drawShelf()});
 $('copy').onclick=async()=>{const t=cart.map(i=>by[i]).map(b=>`${b.t}, ${b.a}: ${shop(b)}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent="Couldn't copy"}setTimeout(()=>$('copy').textContent='Copy the list',1800)};
 let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!=ww){ww=innerWidth;drawShelf()}});
 deal(true);
-{const h=location.hash.slice(1);if(NAME[h]){view='lists';cat=h}}
-firstPin();all();
+land(location.hash.slice(1));
+all();
 }

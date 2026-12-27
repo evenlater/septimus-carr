@@ -1,6 +1,6 @@
 {{/* Homepage strip: today's eight books, the same ones the shelf page deals first. Picked in the browser by js/shelf-daily.js, so it changes daily without a rebuild. */}}
 {{ $lite := slice }}
-{{ range hugo.Data.shelf }}
+{{ range partialCached "shelf-data.html" . "shelf" }}
   {{ $b := dict "id" .id "p" .p "s" .s }}
   {{ if ne .s "essay" }}{{ $b = merge $b (dict "t" .t) }}{{ end }}
   {{ if or .out .bl }}{{ $b = merge $b (dict "x" 1) }}{{ end }}

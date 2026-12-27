@@ -1,0 +1,8 @@
+{{- /* The shelf-sized copy of a picture if there is one, otherwise the original. dict "path" and "pre" (c = cover, h = hero) */ -}}
+{{- $out := "" -}}
+{{- with .path -}}
+  {{- $small := printf "/img/shelf/%s-%s.jpg" $.pre (lower (replaceRE `\.\w+$` "" (path.Base .))) -}}
+  {{- if fileExists (printf "static%s" $small) -}}{{- $out = $small -}}
+  {{- else if or (hasPrefix . "http") (fileExists (printf "static%s" .)) -}}{{- $out = . -}}{{- end -}}
+{{- end -}}
+{{- return $out -}}

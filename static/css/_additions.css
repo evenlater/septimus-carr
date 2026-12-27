@@ -548,3 +548,10 @@
 @media (max-width: 640px) {
   .bib-item { font-size: 14.5px; padding-left: 1.5em; text-indent: -1.5em; }
 }
+
+/* ── Author page: "On the Shelf" ── books read, from data/shelf.yaml ── */
+.auth-shelf .mention-row { justify-content: flex-start; align-items: center; }
+.auth-shelf .mention-title { flex: 1; min-width: 0; font-size: 17px; }
+.auth-shelf .mention-title small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.45; color: #6B5F55; max-width: 620px; }
+.auth-cover { flex: 0 0 46px; min-height: 62px; display: flex; align-items: center; }
+.auth-cover img { width: 46px; height: auto; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.25); }

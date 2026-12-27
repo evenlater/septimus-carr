@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{/* The shelf: a game and ranked lists. Books, ranks and descriptions: data/shelf.json. Notes above each list: data/shelfnotes.yaml. */}}
+{{/* The shelf: a game and ranked lists. Books: data/shelf.yaml. Rankings: data/shelfranks.yaml. Notes above each list: data/shelfnotes.yaml. */}}
 <link rel="stylesheet" href="{{ "css/shelf.css" | relURL }}">
 <div id="sc-shelf">
 <div class="top">
@@ -8,7 +8,7 @@
   <div class="bar">
    <div><p id="step" class="step"></p><h1 id="title">Let's compare bookshelves!</h1><p id="sub">Septimus owns all of these books. Some he's read, and some continue to haunt him in his sleep. Click the spines of the ones you've read, and let's see which of us is well read and which will continue to flagellate himself for wasting valuable childhood reading time on <i>Groo the Wanderer</i> comics.</p></div>
    <div class="score" id="score"><span><b id="s-you">0</b>You</span><span><b id="s-him">0</b>Septimus</span><span><b id="s-draw">0</b>Draws</span></div>
-   <div class="row" id="tools" hidden><button id="as-table">See it as a table</button></div>
+   <div class="row" id="tools" hidden><button id="as-table">See it as a table</button><button id="rank">Rank this list</button></div>
   </div>
   <div id="note" class="note" hidden></div>
   <div class="filters" id="filters" hidden>
@@ -32,7 +32,7 @@
 <dialog id="dlg" aria-labelledby="t-h"><div class="dh"><h2 id="t-h">Classics</h2><button id="t-x">Back to the shelf</button></div>
 <table><thead><tr><th><button data-t="rank">Rank</button></th><th><button data-t="t">Title</button></th><th><button data-t="y">Year</button></th><th><button data-t="p">Length</button></th><th>Status</th><th></th></tr></thead><tbody id="t-b"></tbody></table></dialog>
 </div>
-<script id="shelf-data" type="application/json">{{ hugo.Data.shelf | jsonify | safeJS }}</script>
+<script id="shelf-data" type="application/json">{{ partialCached "shelf-data.html" . "shelf" | jsonify | safeJS }}</script>
 <script id="shelf-notes" type="application/json">{{ hugo.Data.shelfnotes | jsonify | safeJS }}</script>
 <script src="{{ "js/shelf-daily.js" | relURL }}"></script>
 <script src="{{ "js/shelf.js" | relURL }}"></script>
