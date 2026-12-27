@@ -30,10 +30,9 @@
 @media(max-width:560px){
   #sc-shelf .filters .row>*{flex:1 1 100%;max-width:none}
   #sc-shelf .filters .seg button{flex:1;padding-inline:6px}
-  #sc-shelf .filters #cats{flex:1 1 55%}
-  #sc-shelf .filters #years{flex:1 1 30%}
-  #sc-shelf .filters #ord, #sc-shelf .filters #q{flex:1 1 40%}
-  #sc-shelf .filters #shows{flex:1 1 100%}
+  #sc-shelf .filters #cats{flex:1 1 100%}
+  #sc-shelf .filters #years, #sc-shelf .filters #ord, #sc-shelf .filters #q{flex:1 1 38%;min-width:0}
+  #sc-shelf .filters #shows{flex:1 1 50%;min-width:0}
 }
 #sc-shelf .filters input, #sc-shelf .filters select{min-height:44px;padding:8px 12px;border:1px solid #8E7BA3;border-radius:3px;background:var(--plum2)}
 #sc-shelf .filters input{flex:1 1 170px;max-width:260px}

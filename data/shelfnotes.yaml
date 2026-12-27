@@ -11,7 +11,8 @@ needed: ""        # above any list when "Read what he needed" is chosen
 overall: ""
 new: |
   For our purposes, a book is "New" if it was released in 2025 or later. Septimus's favorite books, like his favorite politicians, are on the left. Filter to see Septimus's top choices in any given year! Then rank 'em yourselves!
-contemporary: ""
+contemporary: |
+  Septimus looks at any book that is older than "New" and newer than "Classic" as "Contemporary." We arbitrarily peg that as 1970 through 2024. Click the gold button to select, and use the arrows to mix 'em up like a classic Mix Tape! If it's, like, The Beatles. Or a contemporary Mix Tape if it's, um, Amy Grant. Not that we, oh never mind.
 classics: ""
 nonfiction: ""
 plays: ""

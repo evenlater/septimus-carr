@@ -13,6 +13,8 @@
 #     finished: "2026-12-31"
 #     description: "One sentence, in your words."
 #
+# "Read in 2026" on the lists goes by the finished date, so a read book with no date only shows under "Read".
+#
 # When a book is read, its author also gets a page under Authors, essay or not. "needed" books don't count for that,
 # can't be ranked, and are never dealt in the game.
 #
