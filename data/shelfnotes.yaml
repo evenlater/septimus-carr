@@ -5,6 +5,7 @@
 #     Your second line.
 
 play: ""          # above the game
+ranked: "My favorite books, like my favorite politicians, are on the left."   # above every ranked list, while it is sorted by rank
 tbr: ""           # above any list when "Still unread" is chosen
 overall: ""
 new: ""

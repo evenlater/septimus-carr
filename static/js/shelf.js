@@ -173,7 +173,9 @@ const firstPin=()=>{pin=view=='lists'?(innerWidth>820?list().L[0]?.id||null:null
 
 /* ---- notes above each list and at the foot of the page, from data/shelfnotes.yaml; blank ones stay hidden ---- */
 const slotNow=()=>view=='play'?'play':show=='tbr'&&cat!='essays'&&cat!='booker'?'tbr':cat;
-const drawNote=()=>{const put=(el,k)=>{el.innerHTML=words[k]?`<p>${esc(words[k])}</p>`:'';el.hidden=!words[k]};put($('note'),slotNow());put($('about'),'about');$('foot').hidden=!words.about};
+// "ranked" shows on every ranked list, but only while the books really do run best first from the left
+const rankedNote=()=>words.ranked&&view=='lists'&&cat!='essays'&&show!='tbr'&&ord=='rank'&&ranks[cat].length?`<p>${esc(words.ranked)}</p>`:'';
+const drawNote=()=>{const put=(el,k)=>{el.innerHTML=(el.id=='note'?rankedNote():'')+(words[k]?`<p>${esc(words[k])}</p>`:'');el.hidden=!el.innerHTML};put($('note'),slotNow());put($('about'),'about');$('foot').hidden=!words.about};
 
 $('cats').innerHTML=CATS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
 $('shelf').addEventListener('click',e=>{
