@@ -3,17 +3,20 @@
 # HOW BOOKS GET ONTO THE SHELF
 #   1. Books you've written about: do nothing. Any book in an essay's front matter (title, title2...) goes on as read.
 #   2. Any other book: copy the example below into the list and fill it in.
-#   3. A book file in data/books: add the line   shelf: read   or   shelf: unread
+#   3. A book file in data/books: add the line   shelf: read   or   shelf: unread   or   shelf: needed
 #
 #   - title: "Serious Music"
 #     author: "Percival Everett"
 #     year: 2027
 #     pages: 283
-#     status: read              # read or unread
+#     status: read              # read, unread, or needed (you read what you needed)
 #     finished: "2026-12-31"
 #     description: "One sentence, in your words."
 #
-# When a book is read, its author also gets a page under Authors, essay or not.
+# When a book is read, its author also gets a page under Authors, essay or not. "needed" books don't count for that,
+# can't be ranked, and are never dealt in the game.
+#
+# TWO BOOKS WITH THE SAME TITLE are fine if the authors differ. The first one in this file is the one you can rank.
 #
 # WHICH LIST IT LANDS ON comes from the year: through 1969 Classics, 1970 to 2024 Contemporary, 2025 on New.
 # For other lists add   type: nonfiction   or   type: play
@@ -26,7 +29,6 @@
 # In an essay's front matter, but kept off the shelf
 not_books:
   - "Eugene Onegin"            # the opera
-  - "Tom Stoppard: A Life"     # no read dates; delete this line if you've read it
   - "Selected Stories of Anton Chekov"   # already here, spelled Chekhov
 
 books:
@@ -603,6 +605,15 @@ books:
     status: read
     finished: "2022-10-02"
 
+  - title: "Tom Stoppard: A Life"
+    author: "Ira Nadel"
+    year: 2002
+    pages: 621
+    status: read
+    finished: "2003-01-31"
+    type: nonfiction
+    isbn: "9780312237783"
+
   - title: "Memories of the Ford Administration"
     author: "John Updike"
     year: 1992
@@ -622,6 +633,62 @@ books:
     year: 1979
     pages: 215
     status: read
+
+  # ---------- read what he needed ----------
+  - title: "The Curtain"
+    author: "Milan Kundera"
+    year: 2005
+    pages: 168
+    status: needed
+    finished: "2026-10-06"
+    type: nonfiction
+    essay: "/posts/2026-11-23-madame-bovaries/"
+
+  - title: "The Provincial Fiction of Mitford, Gaskell, and Eliot"
+    author: "Kevin A. Morrison"
+    year: 2023
+    pages: 320
+    status: needed
+    finished: "2026-09-06"
+    type: nonfiction
+    isbn: "9781399516099"
+    essay: "/posts/2026-09-09-mrs-gaskell-and-the-mysterious-case-of-george-eliot/"
+
+  - title: "Zola, Cézanne, and Manet"
+    author: "Robert J. Niess"
+    year: 1968
+    pages: 300
+    status: needed
+    finished: "2026-08-02"
+    type: nonfiction
+    essay: "/posts/2026-12-02-false-impressions-in-zolas-l%C5%93uvre/"
+
+  - title: "A Man of Much Importance"
+    author: "Christopher Byrne"
+    year: 2023
+    pages: 359
+    status: needed
+    finished: "2026-06-18"
+    type: nonfiction
+    isbn: "9781493053773"
+    essay: "/posts/2026-06-19-bella-vita-brutta-morte-a-pandemic-haunted-opera/"
+
+  - title: "Ibsen and Hitler"
+    author: "Steven F. Sage"
+    year: 2006
+    pages: 416
+    status: needed
+    finished: "2026-04-10"
+    type: nonfiction
+    essay: "/posts/2026-04-21-emperor-galilean/"
+
+  - title: "Tom Stoppard: A Life"
+    author: "Hermione Lee"
+    year: 2021
+    pages: 896
+    status: needed
+    type: nonfiction
+    isbn: "9780451493224"
 
   # ---------- unread ----------
   - title: "Love"
