@@ -64,9 +64,9 @@ const look=async b=>{
   if(b.c||b.s=='essay'||asked.has(b.id))return;asked.add(b.id);
   let u=null;
   try{if(b.i)u=await tryImg(OL+'isbn/'+b.i+'-L.jpg?default=false');if(!u)u=await byTitle(b)}catch{}
-  if(!u)return;b.c=u;b.ol=true;
+  if(!u)return;b.c=u;
   document.querySelectorAll(`[data-board="${b.id}"]`).forEach(x=>x.outerHTML=`<img class="cv" src="${u}" alt="">`);
-  if((hov||pin)==b.id)drawDock();if(cart.includes(b.id))drawCart();$('ol').hidden=false;
+  if((hov||pin)==b.id)drawDock();if(cart.includes(b.id))drawCart();
 };
 const spine=(b,big,n,rib,k)=>{
   const essay=b.s=='essay',h=big?(phone()?196:276):essay?212:196,len=b.t.length,lines=len>52?3:len>25?2:1;
@@ -111,7 +111,7 @@ const text=()=>{
   if(lists){
     $('title').textContent=NAME[cat]+(cat=='new'&&yr?' in '+yr:'');
     $('years').hidden=cat!='new';$('shows').hidden=es||cat=='booker';
-    press($('cats'),'data-c',cat);press($('years'),'data-y',yr);press($('shows'),'data-s',show);$('ord').value=ord;
+    $('cats').value=cat;$('years').value=yr;press($('shows'),'data-s',show);$('ord').value=ord;
     const n=list().L.length,r=ranks[cat].length;
     $('sub').textContent=`${n} ${es?'essays':n==1?'title':'titles'}`+(r?'':'. Not ranked yet, so newest first');
     return;
@@ -173,9 +173,9 @@ const firstPin=()=>{pin=view=='lists'?(innerWidth>820?list().L[0]?.id||null:null
 
 /* ---- notes above each list and at the foot of the page, from data/shelfnotes.yaml; blank ones stay hidden ---- */
 const slotNow=()=>view=='play'?'play':show=='tbr'&&cat!='essays'&&cat!='booker'?'tbr':cat;
-const drawNote=()=>{const put=(el,k)=>{el.innerHTML=words[k]?`<p>${esc(words[k])}</p>`:'';el.hidden=!words[k]};put($('note'),slotNow());put($('about'),'about')};
+const drawNote=()=>{const put=(el,k)=>{el.innerHTML=words[k]?`<p>${esc(words[k])}</p>`:'';el.hidden=!words[k]};put($('note'),slotNow());put($('about'),'about');$('foot').hidden=!words.about};
 
-$('cats').innerHTML=CATS.map(([c,n])=>`<button data-c="${c}">${n}</button>`).join('');
+$('cats').innerHTML=CATS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
 $('shelf').addEventListener('click',e=>{
   const s=e.target.closest('[data-id]');if(!s)return;const id=s.dataset.id;
   if(view=='play'&&wrapped()&&!g.pick){
@@ -201,8 +201,8 @@ addEventListener('hashchange',route);
 $('tab-play').onclick=()=>go('play');$('tab-lists').onclick=()=>go('lists');
 $('tab-cart').onclick=()=>$('cart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 const refresh=()=>{firstPin();all()};
-$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){$('q').value='';if(b.dataset.c=='booker'||b.dataset.c=='essays')show='read';go('lists',b.dataset.c)}};
-$('years').onclick=e=>{const b=e.target.closest('[data-y]');if(b){yr=b.dataset.y;if(yr=='2027')show='both';refresh()}};
+$('cats').onchange=()=>{const c=$('cats').value;$('q').value='';if(c=='booker'||c=='essays')show='read';go('lists',c)};
+$('years').onchange=()=>{yr=$('years').value;if(yr=='2027')show='both';refresh()};
 $('shows').onclick=e=>{const b=e.target.closest('[data-s]');if(b){show=b.dataset.s;refresh()}};
 $('ord').onchange=()=>{ord=$('ord').value;refresh()};
 $('q').oninput=()=>{hov=null;text();drawShelf()};

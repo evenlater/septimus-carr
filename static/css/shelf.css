@@ -26,8 +26,14 @@
 #sc-shelf .score{display:flex;gap:22px;text-align:center}
 #sc-shelf .score b{display:block;font:500 40px/1 var(--head);color:var(--gold)}
 #sc-shelf .filters{display:grid;gap:10px;padding-block:4px 12px}
-#sc-shelf .cats button{border-color:transparent;font:500 22px/1 var(--head);padding-inline:12px}
-#sc-shelf .cats button[aria-pressed=true]{background:none;color:#fff;border:0;border-bottom:3px solid var(--gold);border-radius:0}
+#sc-shelf .filters #cats{font:500 23px/1.1 var(--head);border-color:var(--gold);padding-block:6px}
+@media(max-width:560px){
+  #sc-shelf .filters .row>*{flex:1 1 100%;max-width:none}
+  #sc-shelf .filters .seg button{flex:1;padding-inline:6px}
+  #sc-shelf .filters #cats{flex:1 1 55%}
+  #sc-shelf .filters #years{flex:1 1 30%}
+  #sc-shelf .filters #ord, #sc-shelf .filters #q{flex:1 1 40%}
+}
 #sc-shelf .filters input, #sc-shelf .filters select{min-height:44px;padding:8px 12px;border:1px solid #8E7BA3;border-radius:3px;background:var(--plum2)}
 #sc-shelf .filters input{flex:1 1 170px;max-width:260px}
 #sc-shelf .filters input::placeholder{color:#C8C0DC}
@@ -83,6 +89,8 @@
 #sc-shelf .act p{margin:0;flex:1 1 280px;font-size:19px}
 #sc-shelf .act p b{font:500 27px/1.1 var(--head);display:block;color:#fff}
 #sc-shelf .empty{padding:40px 0;font-size:19px}
+@media(max-width:820px){
+}
 @media(max-width:560px){
   #sc-shelf .act{padding-block:26px 20px;min-height:0}
   #sc-shelf .act p{flex-basis:100%}
@@ -167,4 +175,3 @@
 }
 #sc-shelf .foot{background:var(--plum);color:var(--pale);padding-block:26px 34px}
 #sc-shelf .foot .note{padding:0}
-#sc-shelf .foot #ol{margin:10px 0 0;font-size:16px;color:#C8C0DC}
