@@ -140,7 +140,7 @@ const text=()=>{
     $('go').textContent=(g.pick?'Next: ':'Skip to ')+after;
     if(g.pick){
       const b=by[g.pick],o=pair().find(x=>x.id!=g.pick),c=CATS.map(x=>x[0]).find(c=>ranks[c].includes(b.id)&&ranks[c].includes(o.id)),at=x=>ranks[c].indexOf(x.id)+1;
-      $('msg').innerHTML=c?`<b>${at(b)<at(o)?'Immaculate taste. We agree!':"Oh! You didn't say 'Septimus Sez'!"}</b>Septimus ranked it number ${at(b)} in ${NAME[c]}. The other was number ${at(o)}.`:`<b>${esc(b.t)} is in your cart.</b>The other was ${esc(o.t)}, by ${esc(o.a)}.`;
+      $('msg').innerHTML=c?`<b>${at(b)<at(o)?'Immaculate taste. We agree!':"Oh! You didn't say 'Septimus Sez'!"}</b>Septimus ranked it number ${at(b)} in ${NAME[c]}. The other was number ${at(o)}.`:`<b>${esc(b.t)}</b>The other was ${esc(o.t)}, by ${esc(o.a)}.`;
     }
     return;
   }
@@ -194,7 +194,7 @@ $('cats').innerHTML=CATS.map(([c,n])=>`<option value="${c}">${n}</option>`).join
 $('shelf').addEventListener('click',e=>{
   const s=e.target.closest('[data-id]');if(!s)return;const id=s.dataset.id;
   if(view=='play'&&wrapped()&&!g.pick){
-    g.pick=pin=id;if(!cart.includes(id))cart.push(id);save();
+    g.pick=pin=id; // unwraps it; the cart is only ever filled by the Add to cart button
     $('shelf').querySelectorAll('.g').forEach(x=>{x.classList.add('open');x.classList.toggle('pin',x==s)});text();drawDock();drawCart();return}
   if(view=='play'&&!wrapped()&&!g.shown){read.has(id)?read.delete(id):read.add(id);s.setAttribute('aria-pressed',read.has(id));save();return}
   pin=id;hov=null;$('shelf').querySelectorAll('.pin').forEach(x=>x.classList.remove('pin'));s.classList.add('pin');drawDock();
