@@ -48,6 +48,9 @@ const byYear=()=>view=='lists'&&(when||cat=='new'&&yr);
 const readIn=b=>(b.d||'').slice(0,4);
 const readYears=()=>cat=='essays'||cat=='booker'?[]:[...new Set(BOOKS.filter(b=>b.s=='read'&&b.d&&(cat=='overall'||b.k?.includes(cat))).map(readIn))].sort().reverse();
 const tidy=()=>{if(show=='ref'&&!any('ref'))show='read';if(when&&(show!='read'||!readYears().includes(when)))when=''}; // drop a choice this list doesn't have
+// Overall: a book not ranked there yet sits with its own list, in that list's order
+const HOME=['new','contemporary','classics','nonfiction','plays'],home=b=>HOME.find(c=>b.k?.includes(c));
+const spot=b=>{const c=home(b),i=ranks[c]?.indexOf(b.id)??-1;return HOME.indexOf(c)*1e3+(i<0?999:i)};
 const list=()=>{
   const q=$('q').value.trim().toLowerCase(),R=ranks[cat],es=cat=='essays';
   let L=es?ALL.filter(b=>b.s=='essay'):BOOKS.filter(b=>(cat=='overall'||b.k?.includes(cat))&&(show=='both'||b.s==show));
@@ -56,7 +59,7 @@ const list=()=>{
   const of=byYear()?R.filter(i=>L.some(b=>b.id==i)):R; // one year on its own is numbered 1, 2, 3
   if(q)L=L.filter(b=>(b.t+' '+b.a).toLowerCase().includes(q));
   const no=b=>{const i=of.indexOf(b.id);return i<0?null:i+1};
-  const cmp={rank:(a,b)=>(no(a)??999)-(no(b)??999)||(a.s>b.s?1:a.s<b.s?-1:0)||(b.d||'').localeCompare(a.d||'')||a.p-b.p,p:(a,b)=>a.p-b.p,d:(a,b)=>(b.d||'').localeCompare(a.d||'')||a.p-b.p,y:(a,b)=>a.y-b.y}[ranking?'rank':ord];
+  const cmp={rank:(a,b)=>(no(a)??999)-(no(b)??999)||(a.s>b.s?1:a.s<b.s?-1:0)||(cat=='overall'&&a.s=='read'?spot(a)-spot(b):0)||(b.d||'').localeCompare(a.d||'')||a.p-b.p,p:(a,b)=>a.p-b.p,d:(a,b)=>(b.d||'').localeCompare(a.d||'')||a.p-b.p,y:(a,b)=>a.y-b.y}[ranking?'rank':ord];
   return{L:L.sort(cmp),no,q};
 };
 const board=b=>`<span class="board" data-board="${b.id}">${b.h?`<img src="${b.h}" alt="">`:''}<b>${esc(b.t)}</b><small>${esc(b.a)}</small></span>`;
@@ -90,7 +93,12 @@ const face=(b,n)=>`<div class="w face"${n?` data-n="${n}"`:''}><button class="f$
 const myOrder=()=>OWNER?ranks[cat]:mine[cat]||[];
 const rankRows=()=>{
   const R=myOrder(),rest=list().L.filter(b=>!R.includes(b.id)),name=b=>`<span><b>${esc(b.t)}</b><small>${esc(b.s=='essay'?'':b.a)}</small></span>`;
-  return`<div><h2>Not ranked yet: ${rest.length}</h2><ul>${rest.map(b=>`<li><button class="main" data-add="${b.id}" aria-label="Make ${esc(b.t)} number ${R.length+1}">Make it number ${R.length+1}</button>${name(b)}</li>`).join('')}</ul></div>
+  const at=b=>{const c=home(b),n=cat=='overall'?ranks[c].indexOf(b.id)+1:0;return n?` <em>${n} in ${NAME[c]}</em>`:''};
+  const row=b=>`<li><button class="main" data-add="${b.id}" aria-label="Make ${esc(b.t)} number ${R.length+1}">Make it number ${R.length+1}</button>${name(b).replace('</small>',at(b)+'</small>')}</li>`;
+  const groups=cat=='overall'?HOME.map(c=>[c,rest.filter(b=>home(b)==c)]).filter(x=>x[1].length):[];
+  // Septimus can build Overall from the top five rows: the best book left on each list
+  const next=OWNER&&groups.length>1?`<li class="hd">Next up from each list</li>`+groups.map(x=>row(x[1].shift())).join(''):'';
+  return`<div><h2>Not ranked yet: ${rest.length}</h2><ul>${cat=='overall'?next+groups.filter(x=>x[1].length).map(([c,L])=>`<li class="hd">${NAME[c]}</li>`+L.map(row).join('')).join(''):rest.map(row).join('')}</ul></div>
 <div><h2>Your order <small id="saved" aria-live="polite"></small></h2><ul>${R.map((i,n)=>`<li><input data-no="${i}" value="${n+1}" inputmode="numeric" aria-label="Number for ${esc(by[i].t)}">${name(by[i])}<span class="mv"><button data-mv="-1" data-of="${i}" aria-label="Move ${esc(by[i].t)} up"${n?'':' disabled'}>↑</button><button data-mv="1" data-of="${i}" aria-label="Move ${esc(by[i].t)} down"${n<R.length-1?'':' disabled'}>↓</button><button data-mv="0" data-of="${i}" aria-label="Take ${esc(by[i].t)} off the list">×</button></span></li>`).join('')||'<li>Nothing yet.</li>'}</ul></div>`;
 };
 const place=(i,to)=>{const R=myOrder().filter(x=>x!=i);if(to!=null)R.splice(Math.max(0,Math.min(R.length,to)),0,i);mine[cat]=R;if(OWNER)ranks[cat]=R;drawShelf();saveRank()};
@@ -101,8 +109,8 @@ const drawShelf=()=>{
   if(lists){
     const{L,no,q}=list(),byRank=ord=='rank',mixed=show=='both'&&!byRank&&cat!='essays';let out='',was='',k=-1;
     for(const b of L){
-      const n=no(b),grp=n?'ranked':b.s;
-      if(byRank&&was&&grp!=was)out+=`<div class="w end"><span>${{tbr:'Still unread',ref:'Read what he needed'}[grp]||'Not ranked'}</span></div>`;
+      const n=no(b),byList=byRank&&cat=='overall'&&b.s=='read',grp=n?'ranked':byList?home(b):b.s;
+      if(byRank&&grp!=was&&(was||byList&&!n))out+=`<div class="w end"><span>${{tbr:'Still unread',ref:'Read what he needed'}[grp]||byList&&NAME[grp]||'Not ranked'}</span></div>`;
       was=grp;
       out+=b.s!='essay'&&(L.length<7||byRank&&!q&&n&&n<4)?face(b,n):(k=b.tone==k?(k+3)%TONES.length:b.tone,spine(b,false,n,mixed&&b.s=='read',k));
     }
@@ -136,7 +144,7 @@ const text=()=>{
     if($('shows').dataset.o!=opts){$('shows').innerHTML=opts;$('shows').dataset.o=opts}
     $('shows').value=when?'r'+when:show;$('ord').value=ord;
     const n=list().L.length,r=ranks[cat].length;
-    $('sub').textContent=ranking?"To rank these books, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.":`${n} ${es?'essays':n==1?'title':'titles'}`+(r||show=='tbr'||show=='ref'?'':'. Not ranked yet, so newest first');
+    $('sub').textContent=ranking?"To rank these books, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.":`${n} ${es?'essays':n==1?'title':'titles'}`+(r||show=='tbr'||show=='ref'?'':cat=='overall'?'. Not ranked overall yet, so sorted by list':'. Not ranked yet, so newest first');
     $('rank').textContent=ranking?'Done':'Rank this list';$('rank').setAttribute('aria-pressed',ranking);
     return;
   }
