@@ -69,7 +69,7 @@ Autonomous writing is emphatically not and never has been one of those uses. We 
 
 Substack has an embedded Pangram AI detector, and we use it every time we think to use it. It has always always always said "100% human writing." We will let you know if that changes.
 
-Further disclosures: Pangram has flagged some of our content as bearing a suspicious resemblance to content found on the World Wide Web that was written by some dude named Septimus Carr. We will hunt him, we will find him, and we will ask him where he got his delicious flair for alliteration. Also, we think we are soooooo funny. Pangram has not weighed in on that particular subject, so, you know, go easy on them.
+Further disclosures: Pangram has flagged some of our content as bearing a suspicious resemblance to content found on the World Wide Web that was written by some dude named Septimus Carr. We will hunt him, we will find him, and we will ask him where he got his delicious flair for alliteration. 
 
 **THOUGHT AND FEEDBACK**
 
