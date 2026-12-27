@@ -1,0 +1,17 @@
+# Your notes for the shelf page. A blank one shows nothing, so fill these in whenever you like.
+# Start each line of text under the key with two spaces. Example:
+#   classics: |
+#     Your first line.
+#     Your second line.
+
+play: ""          # above the game
+tbr: ""           # above any list when "Still unread" is chosen
+overall: ""
+new: ""
+contemporary: ""
+classics: ""
+nonfiction: ""
+plays: ""
+booker: ""
+essays: ""
+about: ""         # at the foot of the page

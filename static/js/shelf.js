@@ -1,0 +1,219 @@
+// The shelf page (/shelf/). Books, ranks and descriptions live in data/shelf.json.
+{
+const ALL=JSON.parse(document.getElementById('shelf-data').textContent),words=JSON.parse(document.getElementById('shelf-notes').textContent)||{};
+const $=i=>document.getElementById(i),by=Object.fromEntries(ALL.map(b=>[b.id,b]));
+const BOOKS=ALL.filter(b=>b.s!='essay');
+const CATS=[['overall','Overall'],['new','New'],['contemporary','Contemporary'],['classics','Classics'],['nonfiction','Nonfiction'],['plays','Plays'],['booker','Booker 2026'],['essays','Septimus essays']];
+const NAME=Object.fromEntries(CATS);
+const{TONES,shuffle:shuf}=scShelf;
+scShelf.tones(ALL);
+const css=(b,k=b.tone)=>{const[c,t,r]=TONES[k];return`--c:${c};--t:${t};--r:${r}`};
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shop=b=>b.i?'https://bookshop.org/book/'+b.i:'https://bookshop.org/search?keywords='+encodeURIComponent(b.t+' '+b.a.replace(/^on /,''));
+const press=(box,at,v)=>box.querySelectorAll(`[${at}]`).forEach(x=>x.setAttribute('aria-pressed',x.getAttribute(at)==v));
+const phone=()=>innerWidth<560;
+const KEY='carr-shelf-1',HAND=8,HANDS=5;
+let view='play',cat='classics',yr='',show='read',ord='rank',pin=null,hov=null,g=null,read=new Set,cart=[],tsort=null;
+// ranked order for each list, from the "r" values in data/shelf.json
+const ranks={};
+for(const[c]of CATS)ranks[c]=ALL.filter(b=>b.r?.[c]).sort((a,b)=>a.r[c]-b.r[c]).map(b=>b.id);
+const known=o=>(Array.isArray(o)?o:[]).filter(i=>by[i]);
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');read=new Set(known(o.read));cart=known(o.cart)}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({read:[...read],cart}))}catch{}};
+
+/* ---- the game: five hands of eight spines, a wrapped pair between them ---- */
+// the first hand of the day comes from shelf-daily.js, so the homepage strip shows the same eight
+const today=()=>scShelf.today(ALL);
+const deal=daily=>{ // five or six unread books in every eight; books not yet on sale stay out
+  // wrapped pairs come from the same ranked list, so the page can tell whether the reader agrees; unranked books fill any gap
+  const free=new Set(shuf(BOOKS.filter(b=>b.bl)).map(b=>b.id)),ready=[];
+  for(const[c]of CATS){const L=[...free].filter(i=>ranks[c].includes(i));while(L.length>1){const p=L.splice(0,2);p.forEach(i=>free.delete(i));ready.push(p)}}
+  const pairs=shuf(ready).slice(0,HANDS-1),rest=[...free];
+  while(pairs.length<HANDS-1)pairs.push(rest.splice(0,2));
+  const first=daily?today():[],used=new Set([...pairs.flat(),...first.map(b=>b.id)]),got=shuf(BOOKS.filter(b=>b.s=='read'&&!b.out&&!used.has(b.id))),not=shuf(BOOKS.filter(b=>b.s=='tbr'&&!b.out&&!used.has(b.id)));
+  g={pairs,daily:!!daily,hands:Array.from({length:HANDS},(_,i)=>{if(daily&&!i)return first.map(b=>b.id);const n=5+(Math.random()*2|0);let H=[...not.splice(0,n),...got.splice(0,HAND-n)],k=40;do H=shuf(H);while(--k&&H.some((b,i)=>i&&b.tone==H[i-1].tone));return H.map(b=>b.id)}),step:0,shown:false,pick:null,you:0,him:0,draw:0};
+};
+const wrapped=()=>g.step%2==1,hand=()=>g.hands[g.step>>1].map(i=>by[i]),pair=()=>g.pairs[g.step>>1].map(i=>by[i]),last=()=>g.step==2*(HANDS-1);
+const tally=()=>{const H=hand();return{you:H.filter(b=>b.s=='tbr'&&read.has(b.id)).length,him:H.filter(b=>b.s=='read'&&!read.has(b.id)).length,both:H.filter(b=>b.s=='read'&&read.has(b.id)).length}};
+
+/* ---- the lists ---- */
+const list=()=>{
+  const q=$('q').value.trim().toLowerCase(),R=ranks[cat],es=cat=='essays';
+  let L=es?ALL.filter(b=>b.s=='essay'):BOOKS.filter(b=>(cat=='overall'||b.k?.includes(cat))&&(show=='both'||b.s==show));
+  if(cat=='new'&&yr)L=L.filter(b=>b.y==yr);
+  if(q)L=L.filter(b=>(b.t+' '+b.a).toLowerCase().includes(q));
+  const no=b=>{const i=R.indexOf(b.id);return i<0?null:i+1};
+  const cmp={rank:(a,b)=>(no(a)??999)-(no(b)??999)||(a.s>b.s?1:a.s<b.s?-1:0)||(b.d||'').localeCompare(a.d||'')||a.p-b.p,p:(a,b)=>a.p-b.p,d:(a,b)=>(b.d||'').localeCompare(a.d||'')||a.p-b.p,y:(a,b)=>a.y-b.y}[ord];
+  return{L:L.sort(cmp),no,q};
+};
+const board=b=>`<span class="board" data-board="${b.id}">${b.h?`<img src="${b.h}" alt="">`:''}<b>${esc(b.t)}</b><small>${esc(b.a)}</small></span>`;
+const front=b=>(look(b),b.c?`<img class="cv" src="${b.c}" alt="">`:board(b));
+/* Covers. A jpg in the data always wins. Without one, ask Open Library: by ISBN first, then by title and author.
+   If neither has it, the drawn board stays. Books are looked up only when they are about to be shown. */
+const OL='https://covers.openlibrary.org/b/',asked=new Set;
+const tryImg=u=>new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>9?u:null);i.onerror=()=>ok(null);i.src=u});
+const plain=t=>t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g,'').replace(/^(the|a|an) /,'').trim();
+const byTitle=async b=>{
+  const q=new URLSearchParams({title:b.t,author:b.a.replace(/^on /,'').split(/ and | & /)[0],fields:'title,cover_i',limit:'5'});
+  const r=await fetch('https://openlibrary.org/search.json?'+q),j=await r.json(),want=plain(b.t);
+  const d=(j.docs||[]).find(d=>d.cover_i&&(plain(d.title||'')==want||plain(d.title||'').startsWith(want+' ')));
+  return d?tryImg(OL+'id/'+(+d.cover_i)+'-L.jpg?default=false'):null;
+};
+const look=async b=>{
+  if(b.c||b.s=='essay'||asked.has(b.id))return;asked.add(b.id);
+  let u=null;
+  try{if(b.i)u=await tryImg(OL+'isbn/'+b.i+'-L.jpg?default=false');if(!u)u=await byTitle(b)}catch{}
+  if(!u)return;b.c=u;b.ol=true;
+  document.querySelectorAll(`[data-board="${b.id}"]`).forEach(x=>x.outerHTML=`<img class="cv" src="${u}" alt="">`);
+  if((hov||pin)==b.id)drawDock();if(cart.includes(b.id))drawCart();$('ol').hidden=false;
+};
+const spine=(b,big,n,rib,k)=>{
+  const essay=b.s=='essay',h=big?(phone()?196:276):essay?212:196,len=b.t.length,lines=len>52?3:len>25?2:1;
+  const base=essay?30+b.p*.004:big?30+b.p*.085:24+b.p*.045,f=Math.max(big?14:essay?13:12,Math.min(big?30:19,(h-60)/(Math.ceil(len/lines)*.45)));
+  const small=big&&phone(),w=Math.max(base*(small?.62:1),f*lines*1.08+(small?6:10)),vh=h-(hash(b.t)%5)*(big?9:6),on=big&&read.has(b.id);
+  return`<div class="w"${n?` data-n="${n}"`:''} style="--b:${w.toFixed(0)}px;--g:${w.toFixed(0)}"><button class="s${pin==b.id&&!(view=='play'&&!g.shown)?' pin':''}" data-id="${b.id}"${big?` aria-pressed="${on}"`:''} aria-label="${esc((n?'Number '+n+', ':'')+b.t+(essay?'':', '+b.a)+(rib?', Septimus has read it':''))}" style="${css(b,k)};--h:${vh}px;--f:${f.toFixed(1)}px"><span><em>${esc(b.t)}</em></span></button>${rib?'<i></i>':''}</div>`;
+};
+const face=(b,n)=>`<div class="w face"${n?` data-n="${n}"`:''}><button class="f${pin==b.id?' pin':''}" data-id="${b.id}" aria-label="${n?`Number ${n}, `:''}${esc(b.t+', '+b.a)}" style="${css(b)};--fh:${phone()?158:236}px">${front(b)}</button></div>`;
+const drawShelf=()=>{
+  const el=$('shelf'),lists=view=='lists';
+  el.className='shelf'+(lists?' all':wrapped()?' wrap':'');
+  if(lists){
+    const{L,no,q}=list(),byRank=ord=='rank',mixed=show=='both'&&!byRank&&cat!='essays';let out='',was='',k=-1;
+    for(const b of L){
+      const n=no(b),grp=n?'ranked':b.s;
+      if(byRank&&was&&grp!=was)out+=`<div class="w end"><span>${grp=='tbr'?'Still unread':'Not ranked'}</span></div>`;
+      was=grp;
+      out+=b.s!='essay'&&(L.length<7||byRank&&!q&&n&&n<4)?face(b,n):(k=b.tone==k?(k+3)%TONES.length:b.tone,spine(b,false,n,mixed&&b.s=='read',k));
+    }
+    if(out)out+='<div class="w fill"></div>';
+    el.innerHTML=out||`<p class="empty">WHERE DID SEPTIMUS'S BOOKS GO?! YOU STOLE THEM, DIDN'T YOU?</p>`;
+  }else if(wrapped()){
+    el.innerHTML=pair().map(b=>`<div class="w"><button class="g${g.pick?' open':''}${pin==b.id?' pin':''}" data-id="${b.id}" aria-label="${g.pick?esc(b.t+', '+b.a):'Wrapped book: '+esc(b.bl.replace(/▇+/g,'blank'))}"><span class="f" style="${css(b)}">${front(b)}</span><span class="paper"${g.pick?' aria-hidden="true"':''}><q class="${b.bl.length>110?'l':''}">${esc(b.bl)}</q></span></button></div>`).join('');
+  }else el.innerHTML=hand().map(b=>spine(b,true,0,g.shown&&b.s=='read')).join('');
+  fit();
+};
+const fit=()=>{ // shrink a title until it sits inside its spine, then widen the spine if it still doesn't
+  for(const e of $('shelf').querySelectorAll('.s em')){
+    const s=e.closest('.s'),sp=e.parentNode,big=view=='play';let f=parseFloat(s.style.getPropertyValue('--f'));
+    const over=()=>e.offsetWidth>s.clientWidth-8||e.scrollHeight>sp.clientHeight;
+    while(over()&&f>(big?14:12))s.style.setProperty('--f',(f-=1)+'px');
+    if(over()&&e.offsetWidth>s.clientWidth-8&&(!big||!phone()))s.parentNode.style.setProperty('--b',e.offsetWidth+12+'px');
+  }
+};
+document.fonts?.ready.then(()=>fit());
+
+/* ---- words around the shelf ---- */
+const text=()=>{
+  const lists=view=='lists',es=cat=='essays';
+  $('tab-play').setAttribute('aria-pressed',!lists);$('tab-lists').setAttribute('aria-pressed',lists);
+  $('score').hidden=lists;$('tools').hidden=$('filters').hidden=!lists;$('act').hidden=lists;
+  if(lists){
+    $('title').textContent=NAME[cat]+(cat=='new'&&yr?' in '+yr:'');
+    $('years').hidden=cat!='new';$('shows').hidden=es||cat=='booker';
+    press($('cats'),'data-c',cat);press($('years'),'data-y',yr);press($('shows'),'data-s',show);$('ord').value=ord;
+    const n=list().L.length,r=ranks[cat].length;
+    $('sub').textContent=`${n} ${es?'essays':n==1?'title':'titles'}`+(r?'':'. Not ranked yet, so newest first');
+    return;
+  }
+  $('s-you').textContent=g.you;$('s-him').textContent=g.him;$('s-draw').textContent=g.draw;
+  $('go').hidden=false;$('msg').textContent='';
+  if(wrapped()){
+    $('title').textContent='Do you agree with Septimus? Or do you like GOOD books?';
+    $('sub').textContent=g.pick?'Unwrapped.':'Septimus Sez: Based on his say-so, tap which you like best.';
+    $('go').textContent=g.pick?'Next round':'Skip';
+    if(g.pick){
+      const b=by[g.pick],o=pair().find(x=>x.id!=g.pick),c=CATS.map(x=>x[0]).find(c=>ranks[c].includes(b.id)&&ranks[c].includes(o.id)),at=x=>ranks[c].indexOf(x.id)+1;
+      $('msg').innerHTML=c?`<b>${at(b)<at(o)?'Immaculate taste. We agree!':"Oh! You didn't say 'Septimus Sez'!"}</b>Septimus ranked it number ${at(b)} in ${NAME[c]}. The other was number ${at(o)}.`:`<b>${esc(b.t)} is in your cart.</b>The other was ${esc(o.t)}, by ${esc(o.a)}.`;
+    }
+    return;
+  }
+  $('title').textContent="Let's compare bookshelves!";
+  const rd=g.daily&&!g.step?"Round 1 of "+HANDS+": today's eight.":`Round ${(g.step>>1)+1} of ${HANDS}.`;
+  $('sub').innerHTML=g.shown?rd+' If Septimus has read it, he wins an Oscar!, er, gold ribbon.':g.step?rd:"Septimus owns all of these books. Some he's read, and some continue to haunt him in his sleep. Click the spines of the ones you've read, and let's see which of us is well read and which will continue to flagellate himself for wasting valuable childhood reading time on <i>Groo the Wanderer</i> comics.";
+  if(!g.shown&&!g.step)$('msg').textContent=rd;
+  $('go').textContent=!g.shown?'Reveal':last()?'Deal again':'Next: a wrapped pair';
+  if(!g.shown)return;
+  const t=tally(),w=t.you>t.him?`Your round, ${t.you} to ${t.him}.`:t.you<t.him?`Septimus takes it, ${t.him} to ${t.you}.`:`A draw, ${t.you} each.`;
+  const end=last()?(g.you>g.him?' You LITERALLY beat Septimus at his own game. Rude!':g.you<g.him?' Septimus triumphs! He makes crowd roaring noises with his mouth!':' The game is tied. Would you rather play Global Thermonuclear War?'):'';
+  $('msg').innerHTML=`<b>${w}${end}</b>`+[t.you+" you've read and he hasn't",t.him+" he's read and you haven't",t.both?t.both+' you share':''].filter(Boolean).join('; ')+'.';
+};
+const status=b=>{
+  const o=b.out?`Out ${b.out}`:'';
+  if(b.s=='essay')return'Published '+new Date(b.d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return(b.s=='read'?`Septimus read it in ${b.m}`:b.at?`Septimus has started it: page ${b.at}`:"On Septimus's unread pile")+(o?`. ${o}`:'');
+};
+const long=b=>b.p.toLocaleString()+(b.s=='essay'?' words':' pages');
+const placed=b=>CATS.filter(([c])=>ranks[c].includes(b.id)).map(([c,n])=>`Number ${ranks[c].indexOf(b.id)+1} in ${n}`).join('. ');
+const drawDock=()=>{
+  const b=by[hov||pin],ok=b&&(view=='lists'||(wrapped()?g.pick:g.shown)),D=$('dock');D.hidden=!ok;if(!ok)return;
+  D.classList.toggle('fix',view=='lists');$('d-x').hidden=view!='lists';
+  look(b);const alt=esc(b.t),es=b.s=='essay',pl=placed(b);
+  $('d-pics').innerHTML=(b.h?`<img class="hero" src="${b.h}" alt="Essay image for ${alt}">`:'')+(b.c?`<img class="cov" src="${b.c}" alt="Cover of ${alt}">`:'')||`<div class="blank" style="${css(b)}">${alt}</div>`;
+  $('d-text').innerHTML=`<h2>${alt}</h2><p>${esc(b.a)}${es?'':', '+b.y+(b.tr?'. Translated by '+esc(b.tr):'')}. ${long(b)}</p>`.replace(/([?!.])\. /,'$1 ')+`<p class="st">${esc(status(b)+(pl?'. '+pl:''))}</p>`+(b.cap?`<p class="cap">${esc(b.cap)}</p>`:'')+(b.u&&!es?`<p><a href="${b.u}" target="_blank" rel="noopener">${b.s=='read'?'Essay':'Same author'}: ${esc(b.e)}</a></p>`:'');
+  $('d-do').innerHTML=es?`<a href="${b.u}" target="_blank" rel="noopener">Read the essay</a>`:`<button class="main" data-cart="${b.id}">${cart.includes(b.id)?'Remove from cart':'Add to cart'}</button>`+(view=='lists'&&!b.out?`<button data-read="${b.id}" aria-pressed="${read.has(b.id)}">I've read it</button>`:'')+`<a href="${esc(shop(b))}" target="_blank" rel="noopener">Bookshop.org</a>`;
+};
+const drawCart=()=>{
+  const L=cart.map(i=>by[i]),p=L.reduce((n,b)=>n+b.p,0);L.forEach(look);
+  $('c-h').textContent=L.length?`Your cart: ${L.length} ${L.length==1?'book':'books'}, ${p.toLocaleString()} pages`:'Your cart';
+  $('tab-cart').textContent='Cart: '+L.length;$('c-n').hidden=!!L.length;$('copy').hidden=!L.length;
+  $('c-l').innerHTML=L.map(b=>`<li><div>${b.c?`<img src="${b.c}" alt="">`:`<u style="${css(b)}"></u>`}</div><div><b>${esc(b.t)}</b><small>${esc(b.a)}. ${b.s=='read'?'Read by Septimus':'Not yet read by Septimus'}${b.out?'. Out '+b.out:''}</small></div><a href="${esc(shop(b))}" target="_blank" rel="noopener">Bookshop.org</a><button data-cart="${b.id}" aria-label="Remove ${esc(b.t)}">Remove</button></li>`).join('');
+};
+const drawTable=()=>{
+  const{L,no}=list();let R=[...L];
+  if(tsort){const[k,d]=tsort,v=b=>k=='rank'?no(b)??999:k=='t'?b.t.replace(/^(The|A|An) /,''):b[k];R.sort((a,b)=>(v(a)>v(b)?1:v(a)<v(b)?-1:0)*d)}
+  $('t-h').textContent=$('title').textContent;
+  $('t-b').innerHTML=R.map(b=>`<tr><td class="num">${no(b)??''}</td><td><b>${esc(b.t)}</b>${esc(b.a)}${b.cap?`<br><i>${esc(b.cap)}</i>`:''}${b.u&&b.s!='tbr'?`<br><a href="${b.u}" target="_blank" rel="noopener">${b.s=='essay'?'Read it':'Essay: '+esc(b.e)}</a>`:''}</td><td class="num">${b.y}</td><td class="num">${long(b)}</td><td>${esc(status(b))}</td><td>${b.s=='essay'?'':`<button data-cart="${b.id}">${cart.includes(b.id)?'In cart':'Add to cart'}</button>`}</td></tr>`).join('');
+};
+const all=()=>{text();drawNote();drawShelf();drawDock();drawCart()};
+const best=()=>{const H=hand();return(H.find(b=>b.h&&b.c)||H.find(b=>b.h||b.c)||H[0]).id};
+const firstPin=()=>{pin=view=='lists'?(innerWidth>820?list().L[0]?.id||null:null):wrapped()?g.pick:g.shown?best():null;hov=null};
+
+/* ---- notes above each list and at the foot of the page, from data/shelfnotes.yaml; blank ones stay hidden ---- */
+const slotNow=()=>view=='play'?'play':show=='tbr'&&cat!='essays'&&cat!='booker'?'tbr':cat;
+const drawNote=()=>{const put=(el,k)=>{el.innerHTML=words[k]?`<p>${esc(words[k])}</p>`:'';el.hidden=!words[k]};put($('note'),slotNow());put($('about'),'about')};
+
+$('cats').innerHTML=CATS.map(([c,n])=>`<button data-c="${c}">${n}</button>`).join('');
+$('shelf').addEventListener('click',e=>{
+  const s=e.target.closest('[data-id]');if(!s)return;const id=s.dataset.id;
+  if(view=='play'&&wrapped()&&!g.pick){
+    g.pick=pin=id;if(!cart.includes(id))cart.push(id);save();
+    $('shelf').querySelectorAll('.g').forEach(x=>{x.classList.add('open');x.classList.toggle('pin',x==s)});text();drawDock();drawCart();return}
+  if(view=='play'&&!wrapped()&&!g.shown){read.has(id)?read.delete(id):read.add(id);s.setAttribute('aria-pressed',read.has(id));save();return}
+  pin=id;hov=null;$('shelf').querySelectorAll('.pin').forEach(x=>x.classList.remove('pin'));s.classList.add('pin');drawDock();
+});
+const over=(e,ok)=>{const s=e.target.closest('[data-id]');if(s&&ok(s)&&s.dataset.id!=hov){hov=s.dataset.id;drawDock()}};
+$('shelf').addEventListener('pointerover',e=>over(e,()=>e.pointerType=='mouse'));
+$('shelf').addEventListener('focusin',e=>over(e,s=>s.matches(':focus-visible')));
+$('shelf').addEventListener('pointerleave',()=>{if(hov){pin??=hov;hov=null;drawDock()}});
+$('go').onclick=()=>{
+  if(!wrapped()&&!g.shown){g.shown=true;const t=tally();t.you>t.him?g.you++:t.you<t.him?g.him++:g.draw++}
+  else if(last())deal();else{g.step++;g.shown=false;g.pick=null}
+  firstPin();all();
+};
+const go=(v,c)=>{view=v;if(c)cat=c;firstPin();all();const h='#'+(v=='play'?'play':cat);if(location.hash!=h)try{history.replaceState(null,'',h)}catch{}};
+const route=()=>{const h=location.hash.slice(1);if(NAME[h]){if(view!='lists'||cat!=h)go('lists',h)}else if(h=='play'&&view!='play')go('play')};
+addEventListener('hashchange',route);
+$('tab-play').onclick=()=>go('play');$('tab-lists').onclick=()=>go('lists');
+$('tab-cart').onclick=()=>$('cart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const refresh=()=>{firstPin();all()};
+$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){$('q').value='';if(b.dataset.c=='booker'||b.dataset.c=='essays')show='read';go('lists',b.dataset.c)}};
+$('years').onclick=e=>{const b=e.target.closest('[data-y]');if(b){yr=b.dataset.y;if(yr=='2027')show='both';refresh()}};
+$('shows').onclick=e=>{const b=e.target.closest('[data-s]');if(b){show=b.dataset.s;refresh()}};
+$('ord').onchange=()=>{ord=$('ord').value;refresh()};
+$('q').oninput=()=>{hov=null;text();drawShelf()};
+$('d-x').onclick=()=>{pin=hov=null;drawShelf();drawDock()};
+$('as-table').onclick=()=>{tsort=null;drawTable();$('dlg').showModal()};
+$('t-x').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close();const t=e.target.closest('[data-t]');if(t){const k=t.dataset.t;tsort=[k,tsort?.[0]==k?-tsort[1]:1];drawTable()}});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-cart]'),r=e.target.closest('[data-read]');
+  if(c){const i=c.dataset.cart;cart=cart.includes(i)?cart.filter(x=>x!=i):[...cart,i];save();drawDock();drawCart();if($('dlg').open)drawTable()}
+  if(r){const i=r.dataset.read;read.has(i)?read.delete(i):read.add(i);save();drawDock()}
+});
+$('copy').onclick=async()=>{const t=cart.map(i=>by[i]).map(b=>`${b.t}, ${b.a}: ${shop(b)}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent="Couldn't copy"}setTimeout(()=>$('copy').textContent='Copy the list',1800)};
+let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!=ww){ww=innerWidth;drawShelf()}});
+deal(true);
+{const h=location.hash.slice(1);if(NAME[h]){view='lists';cat=h}}
+firstPin();all();
+}
