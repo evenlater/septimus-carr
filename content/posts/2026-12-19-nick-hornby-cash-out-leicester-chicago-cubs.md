@@ -85,7 +85,7 @@ If that seems like a shallow person’s reason to root for the underdogs, you’
 
 And this time the shallowness has a quantifiable measure: How long will it be before Sophie cashes out? At any moment, she can do the responsible thing. She could collect a sizeable bounty. Pour every quid into retirement savings, with her employers matching farthing for farthing. But is that the deep move or the shallow move? As time goes on, the reader and Sophie are increasingly convinced that responsibility is shallow in this context. The reckless, trivial course is the one that requires courage. It is also the choice that leaves her richer in every way that matters—even if the cash all slips through her fingers.
 
-I never felt more shallow than I did in 1998 after a late-September binge on steroid-fueled Sammy Sosa cotton candy home runs. It never felt quite right, and I suppose we deserved what we got. 
+I never felt shallower than I did in 1998 after a late-September binge on steroid-fueled Sammy Sosa cotton candy home runs. It never felt quite right, and I suppose we deserved what we got. 
 
 <img src="/img/septimus-sosa.jpg" alt="Septimus Carr looks out on masses of fans hoping to catch a phony home run in 1998. Photographer unknown and likely just as spiritually empty." width="800" style="display: block; margin: 0 auto;"><br>
 <span class="gloss">Septimus Carr looks out on masses of fans hoping to catch a phony home run in 1998. Photographer unknown and likely just as spiritually empty.</span>
