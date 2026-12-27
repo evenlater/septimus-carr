@@ -47,14 +47,18 @@ contemporary:
   - "Recitatif"
 
 classics:
+  - "Middlemarch"
   - "Selected Stories of Anton Chekhov"
   - "Madame Bovary"
   - "Yevgeny Onegin"
   - "Fathers and Sons"
+  - "The Double"
   - "Romola"
   - "The Ambassadors"
+  - "The Voyage Out"
   - "Zuleika Dobson"
   - "The Fortune of the Rougons"
+  - "The Longest Journey"
   - "Scenes of Clerical Life"
   - "Cranford"
   - "The Masterpiece"
@@ -64,10 +68,13 @@ nonfiction:
   - "Pulphead"
   - "The Broken Estate"
   - "The Clockwork Universe"
+  - "Chronicles Volume One"
+  - "Abandoning a Cat"
   - "Beeswing"
   - "Absolutely on Music"
   - "The Year Without Summer"
   - "Dickens and Prince"
+  - "Tom Stoppard: A Life"
   - "Who We're Reading When We're Reading Murakami"
 
 plays:

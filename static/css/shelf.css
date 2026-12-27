@@ -97,6 +97,9 @@
 #sc-shelf .rk li>span:not(.mv){flex:1}
 #sc-shelf .rk li b{display:block;font:500 21px/1.1 var(--head)}
 #sc-shelf .rk li small{font-size:15px;color:#C8C0DC}
+#sc-shelf .rk li.hd{font:500 21px/1.1 var(--head);color:var(--gold);padding:20px 0 8px}
+#sc-shelf .rk li small em{font-style:normal;color:var(--gold);white-space:nowrap}
+#sc-shelf .rk li small em:before{content:'· '}
 #sc-shelf .rk li .main{flex:none;white-space:nowrap;padding-inline:12px}
 #sc-shelf .rk input{width:58px;min-height:44px;text-align:center;border:1px solid var(--gold);border-radius:3px;background:var(--plum2)}
 #sc-shelf .mv{display:flex;gap:4px}
