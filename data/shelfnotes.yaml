@@ -8,7 +8,7 @@ play: ""          # above the game
 ranked: "Septimus's favorite books, like his favorite politicians, are on the left."   # above every ranked list that has no note of its own
 tbr: ""           # above any list when "Still unread" is chosen
 needed: |
-  These are books that we consulted for research purposes but which we did not finish. We like to think of them as whores we used, paid, and put on our website for all to see.
+  These are books that we consulted for research purposes but which we did not finish.
 overall: ""
 new: |
   For our purposes, a book is "New" if it was released in 2025 or later. Septimus's favorite books, like his favorite politicians, are on the left. Filter to see Septimus's top choices in any given year! Then rank 'em yourselves!
