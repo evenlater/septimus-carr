@@ -19,7 +19,32 @@ new:
   - "The End of Everything"
   - "The Disciple"
 
-contemporary: []
+contemporary:
+  - "Beloved"
+  - "Demon Copperhead"
+  - "Trust"
+  - "The Bluest Eye"
+  - "The Poisonwood Bible"
+  - "The Biographer's Tale"
+  - "A Month in the Country"
+  - "The Hitchhiker’s Guide to the Galaxy"
+  - "The Trick of It"
+  - "An Artist of the Floating World"
+  - "Memories of the Ford Administration"
+  - "After Dark"
+  - "God Help the Child"
+  - "Either/Or"
+  - "The Idiot"
+  - "Angels & Insects"
+  - "1876"
+  - "Killing Commendatore"
+  - "Flaubert's Parrot"
+  - "The Queen of the Night"
+  - "End of the World and Hard-Boiled Wonderland"
+  - "Hard-Boiled Wonderland and the End of the World"
+  - "Ragnarok"
+  - "1Q84"
+  - "Recitatif"
 
 classics:
   - "Selected Stories of Anton Chekhov"
