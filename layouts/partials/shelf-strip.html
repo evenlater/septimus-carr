@@ -1,0 +1,42 @@
+{{/* Homepage strip: today's eight books, the same ones the shelf page deals first. Picked in the browser by js/shelf-daily.js, so it changes daily without a rebuild. */}}
+{{ $lite := slice }}
+{{ range hugo.Data.shelf }}
+  {{ $b := dict "id" .id "p" .p "s" .s }}
+  {{ if ne .s "essay" }}{{ $b = merge $b (dict "t" .t) }}{{ end }}
+  {{ if or .out .bl }}{{ $b = merge $b (dict "x" 1) }}{{ end }}
+  {{ $lite = $lite | append $b }}
+{{ end }}
+<link rel="stylesheet" href="{{ "css/shelf-strip.css" | relURL }}">
+<div class="shelf-strip">
+  <a class="shelf-row" id="shelf-row" href="{{ "/shelf/" | relURL }}#play" aria-label="Compare today's eight books"></a>
+  <div>
+    <span class="arch-pick-eyebrow">From the Shelf</span>
+    <h2>Pick Books from Septimus's Shelves!</h2>
+    <p>Septimus owns all these books, and he is not loaning them to the likes of you. But put your faves of his faves in your cart!</p>
+    <a class="rl" href="{{ "/shelf/" | relURL }}#play">Compare today's eight books</a>
+    <a class="rl" href="{{ "/shelf/" | relURL }}#classics">Septimus ranks his books</a>
+  </div>
+</div>
+<script id="shelf-daily-data" type="application/json">{{ $lite | jsonify | safeJS }}</script>
+<script src="{{ "js/shelf-daily.js" | relURL }}"></script>
+<script>
+(function () {
+  var all = JSON.parse(document.getElementById('shelf-daily-data').textContent), row = document.getElementById('shelf-row');
+  scShelf.tones(all);
+  scShelf.today(all).forEach(function (b, i) {
+    var c = scShelf.TONES[b.tone], s = document.createElement('span'), e = document.createElement('em'), w = Math.max(44, Math.round(26 + b.p * 0.07));
+    e.textContent = b.t; s.className = 'shelf-spine'; s.appendChild(e);
+    s.style.cssText = 'background:' + c[0] + ';color:' + c[1] + ';--r:' + c[2] + ';flex:' + w + ' 1 ' + w + 'px;height:' + (212 - (i * 3 % 4) * 9) + 'px;font-size:' + (b.t.length > 34 ? 15 : b.t.length > 19 ? 18 : 22) + 'px';
+    row.appendChild(s);
+  });
+  // shrink a title until it sits inside its spine; again once the web font arrives
+  function fit() {
+    row.querySelectorAll('.shelf-spine').forEach(function (s) {
+      var e = s.firstChild, f = parseFloat(s.style.fontSize);
+      while (f > 10 && (e.offsetWidth > s.clientWidth - 8 || e.offsetHeight > s.clientHeight - 44)) s.style.fontSize = (f -= 1) + 'px';
+    });
+  }
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
