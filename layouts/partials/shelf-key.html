@@ -1,0 +1,3 @@
+{{- /* A plain version of a title, so "The Clockwork Universe: Isaac Newton..." and "Clockwork Universe" count as one book. */ -}}
+{{- $t := lower (string .) | replaceRE `&` "and" | replaceRE `[:;].*$` "" | replaceRE `[^\p{L}\p{N} ]` "" | replaceRE `^(the|a|an) ` "" | replaceRE `\s+` " " -}}
+{{- return (trim $t " ") -}}

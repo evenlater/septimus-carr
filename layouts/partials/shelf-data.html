@@ -1,0 +1,126 @@
+{{- /*
+  Every book and essay on the shelf, gathered from:
+    data/shelf.yaml          books (instructions are at the top of that file)
+    essays' front matter     any book listed there goes on as read
+    data/books/*.yaml        only files with a line  shelf: read  or  shelf: unread
+    data/shelfranks.yaml     rankings
+  Used by the shelf page, the homepage strip and the Authors pages. Short field names keep the page small:
+  t title, a author, y year, p pages (np: unknown), s read/tbr/essay, d date, m when read, k lists, r ranks, e/u essay, c cover, h picture
+*/ -}}
+{{- $fm := newScratch -}}{{- $order := slice -}}{{- $url := newScratch -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- range $posts.ByDate -}}
+  {{- $p := . -}}
+  {{- $url.Set (lower .RelPermalink) . -}}
+  {{- $cats := .Params.categories | default slice -}}
+  {{- if and (ge .Date.Year 2000) (not (in $cats "Notes")) -}}{{- /* year 1000 = a draft being previewed */ -}}
+    {{- with .Params.book -}}
+      {{- $b := . -}}
+      {{- range $n := slice "" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" -}}
+        {{- with index $b (printf "title%s" $n) -}}
+          {{- $k := partial "shelf-key.html" . -}}
+          {{- $type := index $b (printf "type%s" $n) -}}
+          {{- if not $type -}}
+            {{- if and (in $cats "Nonfiction") (not (in $cats "Fiction")) -}}{{- $type = "nonfiction" -}}
+            {{- else if and (in $cats "Drama") (not (in $cats "Fiction")) -}}{{- $type = "play" -}}{{- end -}}
+          {{- end -}}
+          {{- $rd := index $p.Params (printf "readdates%s" $n) | default dict -}}
+          {{- $fm.Set $k (dict "title" . "author" (index $b (printf "author%s" $n)) "year" (index $b (printf "year%s" $n)) "isbn" (index $b (printf "isbn%s" $n)) "pages" (index $b (printf "pages%s" $n)) "cover" (index $b (printf "cover%s" $n)) "finished" $rd.end "type" $type "page_" $p) -}}
+          {{- if not (in $order $k) -}}{{- $order = $order | append $k -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $lib := hugo.Data.shelf -}}
+{{- $done := slice -}}{{- $src := slice -}}
+{{- range $lib.not_books -}}{{- $done = $done | append (partial "shelf-key.html" .) -}}{{- end -}}
+{{- $flag := newScratch -}}{{- range hugo.Data.books -}}{{- if eq .shelf "read" -}}{{- $flag.Set (partial "shelf-key.html" .title) . -}}{{- end -}}{{- end -}}
+{{- range $lib.books -}}
+  {{- $k := partial "shelf-key.html" .title -}}
+  {{- $b := . -}}
+  {{- with $flag.Get $k -}}{{- if ne $b.status "read" -}}{{- $b = merge $b (dict "status" "read" "finished" .finished) -}}{{- end -}}{{- end -}}
+  {{- with $fm.Get $k -}}
+    {{- /* written about, so read: fill in whatever shelf.yaml leaves out */ -}}
+    {{- $was := $b.status -}}
+    {{- $b = merge (dict "finished" .finished "cover" .cover "isbn" .isbn) $b (dict "status" "read" "page_" .page_) -}}
+    {{- if ne $was "read" -}}{{- $b = merge $b (dict "essay" "") -}}{{- end -}}
+  {{- end -}}
+  {{- $src = $src | append (dict "k" $k "b" $b) -}}{{- $done = $done | append $k -}}
+{{- end -}}
+{{- range hugo.Data.books -}}
+  {{- if .shelf -}}
+    {{- $k := partial "shelf-key.html" .title -}}
+    {{- if not (in $done $k) -}}
+      {{- $a := split (replaceRE `, eds?\.?$` "" .author) ", " -}}
+      {{- $name := .author -}}{{- if eq (len $a) 2 -}}{{- $name = printf "%s %s" (index $a 1) (index $a 0) -}}{{- end -}}
+      {{- $b := merge . (dict "author" $name "status" .shelf) -}}
+      {{- with $fm.Get $k -}}{{- $b = merge (dict "finished" .finished "cover" .cover "isbn" .isbn "type" .type) $b (dict "status" "read" "page_" .page_) -}}{{- end -}}
+      {{- $src = $src | append (dict "k" $k "b" $b) -}}{{- $done = $done | append $k -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $order -}}
+  {{- if not (in $done .) -}}{{- $src = $src | append (dict "k" . "b" (merge ($fm.Get .) (dict "status" "read"))) -}}{{- $done = $done | append . -}}{{- end -}}
+{{- end -}}
+
+{{- $ranks := newScratch -}}
+{{- range $list, $titles := hugo.Data.shelfranks -}}
+  {{- range $i, $t := $titles -}}
+    {{- $k := partial "shelf-key.html" $t -}}
+    {{- if and (ne $list "essays") (not (in $done $k)) -}}{{- warnf "data/shelfranks.yaml: %q in %s isn't on the shelf; check the spelling" $t $list -}}{{- end -}}
+    {{- $ranks.SetInMap (printf "%s|%s" (cond (eq $list "essays") "essay" "book") $k) $list (add $i 1) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $out := slice -}}
+{{- range $src -}}
+  {{- $b := .b -}}{{- $y := int (default 0 $b.year) -}}
+  {{- $lists := slice -}}
+  {{- $era := cond (ge $y 2025) "new" (cond (ge $y 1970) "contemporary" "classics") -}}
+  {{- if eq $b.type "nonfiction" -}}{{- $lists = cond (eq $era "new") (slice "new" "nonfiction") (slice "nonfiction") -}}
+  {{- else if eq $b.type "play" -}}{{- $lists = cond (eq $era "new") (slice "new" "plays") (slice "plays") -}}
+  {{- else -}}{{- $lists = slice $era -}}{{- end -}}
+  {{- if $b.booker -}}{{- $lists = $lists | append "booker" -}}{{- end -}}
+  {{- $e := dict "id" (trim (replaceRE `[^\p{L}\p{N}]+` "-" (lower $b.title)) "-") "t" $b.title "a" $b.author "y" $y "p" (int (default 300 $b.pages)) "s" (cond (eq $b.status "read") "read" "tbr") "k" $lists -}}
+  {{- if not $b.pages -}}{{- $e = merge $e (dict "np" 1) -}}{{- end -}}
+  {{- if and $b.finished (eq $b.status "read") -}}
+    {{- $d := time.AsTime $b.finished -}}
+    {{- $when := string $d.Year -}}
+    {{- if eq $d.Year now.Year -}}{{- $when = $d.Format "January" -}}{{- else if ge $d.Year 2026 -}}{{- $when = $d.Format "January 2006" -}}{{- end -}}
+    {{- $e = merge $e (dict "d" ($d.Format "2006-01-02") "m" $when) -}}
+  {{- end -}}
+  {{- if and $b.page (ne $b.status "read") -}}{{- $e = merge $e (dict "at" $b.page) -}}{{- end -}}
+  {{- with $b.isbn -}}{{- $i := replaceRE `[^0-9X]` "" (string .) -}}{{- if eq (len $i) 13 -}}{{- $e = merge $e (dict "i" $i) -}}{{- end -}}{{- end -}}
+  {{- with $b.translator -}}{{- $e = merge $e (dict "tr" .) -}}{{- end -}}
+  {{- with $b.on_sale -}}{{- $o := time.AsTime . -}}{{- if $o.After now -}}{{- $e = merge $e (dict "out" ($o.Format "January 2, 2006")) -}}{{- end -}}{{- end -}}
+  {{- with $b.description -}}{{- $e = merge $e (dict "cap" .) -}}{{- end -}}
+  {{- with $b.blind -}}{{- $e = merge $e (dict "bl" .) -}}{{- end -}}
+  {{- $essay := $b.page_ -}}{{- with $b.essay -}}{{- $essay = $url.Get (lower .) -}}{{- if not $essay -}}{{- warnf "data/shelf.yaml: no essay at %s" . -}}{{- end -}}{{- end -}}
+  {{- with $essay -}}{{- $e = merge $e (dict "e" (replace .Title "`" "’") "u" .RelPermalink) -}}{{- end -}}
+  {{- with partial "shelf-img.html" (dict "pre" "c" "path" $b.cover) -}}{{- $e = merge $e (dict "c" .) -}}{{- end -}}
+  {{- $pic := $b.image -}}{{- if and (not $pic) $essay (eq $b.status "read") -}}{{- $pic = $essay.Params.image -}}{{- end -}}
+  {{- with partial "shelf-img.html" (dict "pre" "h" "path" $pic) -}}{{- $e = merge $e (dict "h" .) -}}{{- end -}}
+  {{- with $ranks.Get (printf "book|%s" .k) -}}{{- $e = merge $e (dict "r" .) -}}{{- end -}}
+  {{- $out = $out | append $e -}}
+{{- end -}}
+
+{{- /* essays: the ones listed in shelfessays.yaml, then anything newer that isn't a Note */ -}}
+{{- $newest := "" -}}{{- $essays := slice -}}
+{{- range hugo.Data.shelfessays -}}
+  {{- $p := $url.Get (lower .url) -}}
+  {{- if $p -}}{{- $essays = $essays | append (dict "p" $p "h" .image) -}}{{- $d := $p.Date.Format "2006-01-02" -}}{{- if gt $d $newest -}}{{- $newest = $d -}}{{- end -}}
+  {{- else -}}{{- warnf "data/shelfessays.yaml: no essay at %s" .url -}}{{- end -}}
+{{- end -}}
+{{- range $posts.ByDate -}}
+  {{- if and (gt (.Date.Format "2006-01-02") $newest) (not (in (.Params.categories | default slice) "Notes")) -}}{{- $essays = $essays | append (dict "p" . "h" .Params.image) -}}{{- end -}}
+{{- end -}}
+{{- range $essays -}}
+  {{- $p := .p -}}
+  {{- $e := dict "id" (printf "e-%s" (path.Base $p.RelPermalink)) "t" (replace $p.Title "`" "’") "a" (default "" $p.Params.subtitle) "p" $p.WordCount "y" $p.Date.Year "s" "essay" "d" ($p.Date.Format "2006-01-02") "k" (slice "essays") "u" $p.RelPermalink -}}
+  {{- with partial "shelf-img.html" (dict "pre" "h" "path" .h) -}}{{- $e = merge $e (dict "h" .) -}}{{- end -}}
+  {{- with $ranks.Get (printf "essay|%s" (partial "shelf-key.html" $p.Title)) -}}{{- $e = merge $e (dict "r" .) -}}{{- end -}}
+  {{- $out = $out | append $e -}}
+{{- end -}}
+{{- return $out -}}

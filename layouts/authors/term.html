@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $authorName := .Title }}
 {{ $posts := .Pages.ByDate.Reverse }}
+{{ $books := index (partialCached "shelf-authors.html" . "authors") $authorName | default slice }}
 
 {{ $primaryPermalinks := slice }}
 {{ range $posts }}{{ $primaryPermalinks = $primaryPermalinks | append .Permalink }}{{ end }}
@@ -15,15 +16,38 @@
 
 <div class="arch-header">
   <h1 class="arch-title">{{ .Title }}</h1>
-  <span class="arch-count">{{ len $posts }} {{ if eq (len $posts) 1 }}essay{{ else }}essays{{ end }}</span>
+  <span class="arch-count">{{ if $posts }}{{ len $posts }} {{ if eq (len $posts) 1 }}essay{{ else }}essays{{ end }}{{ end }}{{ if and $posts $books }}, {{ end }}{{ if $books }}{{ len $books }} {{ if eq (len $books) 1 }}book{{ else }}books{{ end }}{{ end }}</span>
 </div>
 
 <div class="arch-body">
+  {{ if $posts }}
   <div class="sg" style="padding-top:40px">
     {{ range $posts }}
     {{ partial "card.html" . }}
     {{ end }}
   </div>
+  {{ end }}
+
+  {{/* Books by this author that Septimus has read: data/shelf.yaml and essay front matter */}}
+  {{ if $books }}
+  <div class="auth-mentions auth-shelf">
+    <div class="rel-head">
+      <span>On the Shelf</span>
+      <div class="rel-rule"></div>
+    </div>
+    <div class="mention-list">
+      {{ range $books }}
+      {{ $cover := .c }}
+      {{ if and (not $cover) .i }}{{ $cover = printf "https://covers.openlibrary.org/b/isbn/%s-M.jpg?default=false" .i }}{{ end }}
+      <a href="{{ "/shelf/" | relURL }}#{{ .id }}" class="mention-row">
+        <span class="auth-cover">{{ with $cover }}<img src="{{ . }}" alt="" loading="lazy" onerror="this.remove()">{{ end }}</span>
+        <span class="mention-title"><em>{{ .t }}</em>{{ with .cap }}<small>{{ . }}</small>{{ end }}</span>
+        <span class="mention-date">{{ .y }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
 
   {{ if $mentioned }}
   <div class="auth-mentions">
