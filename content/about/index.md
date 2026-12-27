@@ -69,11 +69,11 @@ Autonomous writing is emphatically not and never has been one of those uses. We 
 
 Substack has an embedded Pangram AI detector, and we use it every time we think to use it. It has always always always said "100% human writing." We will let you know if that changes.
 
-Further disclosures: Pangram has flagged some of our content as bearing a suspicious resemblance to content found on the World Wide Web that was written by some dude named Septimus Carr. We will hunt him, we will find him, and we will ask him where he got his delicious flair for alliteration. 
+<span class="gloss">Further disclosures: Pangram has flagged some of our content as bearing a suspicious resemblance to content found on the World Wide Web that was written by some dude named Septimus Carr. We will hunt him, we will find him, and we will ask him where he got his delicious flair for alliteration.</span> 
 
 **THOUGHT AND FEEDBACK**
 
-All decisions pertaining to the language, ideation, argumentation, humor, and structure in these essays were made by Septimus Carr. 
+All decisions pertaining to the language, argumentation, and structure in these essays were made by Septimus Carr. 
 
 That said, we draw a sharp distinction between asking a bot what it thinks of a piece of writing, and asking it to write. We welcome critique and suggestions from everyone here, including lepers, tax collectors, and harlots. If you happen to find ChatGPT on the toilet reading a Septimus Carr essay, we would ask that you open a window, close the door, and take enormous care when deciding what to do with that First Stone.
 
