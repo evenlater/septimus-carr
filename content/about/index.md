@@ -75,7 +75,7 @@ Substack has an embedded Pangram AI detector, and we use it every time we think 
 
 All decisions pertaining to the language, argumentation, and structure in these essays were made by Septimus Carr. 
 
-That said, we draw a sharp distinction between asking a bot what it thinks of a piece of writing, and asking it to write. We welcome critique and suggestions from everyone here, including lepers, tax collectors, and harlots. If you happen to find ChatGPT on the toilet reading a Septimus Carr essay, we would ask that you open a window, close the door, and take enormous care when deciding what to do with that First Stone.
+We welcome critique and suggestions from everyone here, including lepers, tax collectors, and harlots. If you happen to find ChatGPT on the toilet reading a Septimus Carr essay, we would ask that you open a window, close the door, and take enormous care when deciding what to do with that First Stone.
 
 Why? As this technology progresses, it will be increasingly difficult to prevent 100% human writing from being *seen* by AI. If you use Gmail, have you violated the *sight unseen by AI* policies of some publishers? Oh yes, Big Gemini is not only seeing and listening but making obnoxious suggestions and sorting everything into useful, tidy piles. Again. Stones. Caution. 
 
