@@ -10,7 +10,7 @@ scShelf.tones(ALL);
 const css=(b,k=b.tone)=>{const[c,t,r]=TONES[k];return`--c:${c};--t:${t};--r:${r}`};
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const shop=b=>b.i?'https://bookshop.org/book/'+b.i:'https://bookshop.org/search?keywords='+encodeURIComponent(b.t+' '+b.a.replace(/^on /,''));
+const shop=b=>b.i&&!b.ns?'https://bookshop.org/book/'+b.i:'https://bookshop.org/search?keywords='+encodeURIComponent(b.t+' '+b.a.replace(/^on /,''));
 const press=(box,at,v)=>box.querySelectorAll(`[${at}]`).forEach(x=>x.setAttribute('aria-pressed',x.getAttribute(at)==v));
 const phone=()=>innerWidth<560;
 const KEY='carr-shelf-1',HAND=8,HANDS=5;

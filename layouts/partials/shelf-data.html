@@ -5,7 +5,7 @@
     data/books/*.yaml        only files with a line  shelf: read,  shelf: unread  or  shelf: needed
     data/shelfranks.yaml     rankings
   Used by the shelf page, the homepage strip and the Authors pages. Short field names keep the page small:
-  t title, a author, y year, p pages (np: unknown), s read/ref/tbr/essay (ref: read what he needed), d date, m when read, k lists, r ranks, e/u essay, c cover, h picture
+  t title, a author, y year, p pages (np: unknown), s read/ref/tbr/essay (ref: read what he needed), d date, m when read, k lists, r ranks, e/u essay, c cover, h picture, i isbn, ns no page at Bookshop
 */ -}}
 {{- $fm := newScratch -}}{{- $order := slice -}}{{- $url := newScratch -}}
 {{- $posts := where site.RegularPages "Section" "posts" -}}
@@ -98,7 +98,7 @@
     {{- $e = merge $e (dict "d" ($d.Format "2006-01-02") "m" $when) -}}
   {{- end -}}
   {{- if and $b.page (eq $have "tbr") -}}{{- $e = merge $e (dict "at" $b.page) -}}{{- end -}}
-  {{- with $b.isbn -}}{{- $i := replaceRE `[^0-9X]` "" (string .) -}}{{- if eq (len $i) 13 -}}{{- $e = merge $e (dict "i" $i) -}}{{- end -}}{{- end -}}
+  {{- with $b.isbn -}}{{- $i := replaceRE `[^0-9X]` "" (string .) -}}{{- if eq (len $i) 13 -}}{{- $e = merge $e (dict "i" $i) -}}{{- if in $lib.search_bookshop $i -}}{{- $e = merge $e (dict "ns" 1) -}}{{- end -}}{{- end -}}{{- end -}}
   {{- with $b.translator -}}{{- $e = merge $e (dict "tr" .) -}}{{- end -}}
   {{- with $b.on_sale -}}{{- $o := time.AsTime . -}}{{- if $o.After now -}}{{- $e = merge $e (dict "out" ($o.Format "January 2, 2006")) -}}{{- end -}}{{- end -}}
   {{- with $b.description -}}{{- $e = merge $e (dict "cap" .) -}}{{- end -}}
