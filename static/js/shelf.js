@@ -107,7 +107,7 @@ document.fonts?.ready.then(()=>fit());
 const text=()=>{
   const lists=view=='lists',es=cat=='essays';
   $('tab-play').setAttribute('aria-pressed',!lists);$('tab-lists').setAttribute('aria-pressed',lists);
-  $('score').hidden=lists;$('tools').hidden=$('filters').hidden=!lists;$('act').hidden=lists;
+  $('score').hidden=lists||wrapped();$('step').hidden=lists;$('tools').hidden=$('filters').hidden=!lists;$('act').hidden=lists;
   if(lists){
     $('title').textContent=NAME[cat]+(cat=='new'&&yr?' in '+yr:'');
     $('years').hidden=cat!='new';$('shows').hidden=es||cat=='booker';
@@ -118,10 +118,13 @@ const text=()=>{
   }
   $('s-you').textContent=g.you;$('s-him').textContent=g.him;$('s-draw').textContent=g.draw;
   $('go').hidden=false;$('msg').textContent='';
+  // each round is two named games; the last round is the first game only
+  const round=(g.step>>1)+1,after=round+1==HANDS?'the final round':'Round '+(round+1);
+  $('step').innerHTML=last()?'<b>Final round</b> Compare Bookshelves':`<b>Round ${round} of ${HANDS}</b> `+(wrapped()?'Game 2: Septimus Sez':'Game 1: Compare Bookshelves');
   if(wrapped()){
     $('title').textContent='Do you agree with Septimus? Or do you like GOOD books?';
     $('sub').textContent=g.pick?'Unwrapped.':'Septimus Sez: Based on his say-so, tap which you like best.';
-    $('go').textContent=g.pick?'Next round':'Skip';
+    $('go').textContent=(g.pick?'Next: ':'Skip to ')+after;
     if(g.pick){
       const b=by[g.pick],o=pair().find(x=>x.id!=g.pick),c=CATS.map(x=>x[0]).find(c=>ranks[c].includes(b.id)&&ranks[c].includes(o.id)),at=x=>ranks[c].indexOf(x.id)+1;
       $('msg').innerHTML=c?`<b>${at(b)<at(o)?'Immaculate taste. We agree!':"Oh! You didn't say 'Septimus Sez'!"}</b>Septimus ranked it number ${at(b)} in ${NAME[c]}. The other was number ${at(o)}.`:`<b>${esc(b.t)} is in your cart.</b>The other was ${esc(o.t)}, by ${esc(o.a)}.`;
@@ -129,10 +132,9 @@ const text=()=>{
     return;
   }
   $('title').textContent="Let's compare bookshelves!";
-  const rd=g.daily&&!g.step?"Round 1 of "+HANDS+": today's eight.":`Round ${(g.step>>1)+1} of ${HANDS}.`;
-  $('sub').innerHTML=g.shown?rd+' If Septimus has read it, he wins an Oscar!, er, gold ribbon.':g.step?rd:"Septimus owns all of these books. Some he's read, and some continue to haunt him in his sleep. Click the spines of the ones you've read, and let's see which of us is well read and which will continue to flagellate himself for wasting valuable childhood reading time on <i>Groo the Wanderer</i> comics.";
-  if(!g.shown&&!g.step)$('msg').textContent=rd;
-  $('go').textContent=!g.shown?'Reveal':last()?'Deal again':'Next: a wrapped pair';
+  $('sub').innerHTML=g.shown?'If Septimus has read it, he wins an Oscar!, er, gold ribbon.':g.step?"Click the spines of the ones you've read.":"Septimus owns all of these books. Some he's read, and some continue to haunt him in his sleep. Click the spines of the ones you've read, and let's see which of us is well read and which will continue to flagellate himself for wasting valuable childhood reading time on <i>Groo the Wanderer</i> comics.";
+  if(!g.shown&&!g.step&&g.daily)$('msg').textContent="Today's eight books.";
+  $('go').textContent=!g.shown?'Reveal':last()?'Deal again':'Next game: Septimus Sez';
   if(!g.shown)return;
   const t=tally(),w=t.you>t.him?`Your round, ${t.you} to ${t.him}.`:t.you<t.him?`Septimus takes it, ${t.him} to ${t.you}.`:`A draw, ${t.you} each.`;
   const end=last()?(g.you>g.him?' You LITERALLY beat Septimus at his own game. Rude!':g.you<g.him?' Septimus triumphs! He makes crowd roaring noises with his mouth!':' The game is tied. Would you rather play Global Thermonuclear War?'):'';
@@ -187,9 +189,11 @@ $('shelf').addEventListener('pointerover',e=>over(e,()=>e.pointerType=='mouse'))
 $('shelf').addEventListener('focusin',e=>over(e,s=>s.matches(':focus-visible')));
 $('shelf').addEventListener('pointerleave',()=>{if(hov){pin??=hov;hov=null;drawDock()}});
 $('go').onclick=()=>{
+  const next=wrapped()||g.shown; // moving to another game, so bring its heading back into view
   if(!wrapped()&&!g.shown){g.shown=true;const t=tally();t.you>t.him?g.you++:t.you<t.him?g.him++:g.draw++}
   else if(last())deal();else{g.step++;g.shown=false;g.pick=null}
   firstPin();all();
+  if(next&&$('step').getBoundingClientRect().top<60)$('step').scrollIntoView({block:'start'});
 };
 const go=(v,c)=>{view=v;if(c)cat=c;firstPin();all();const h='#'+(v=='play'?'play':cat);if(location.hash!=h)try{history.replaceState(null,'',h)}catch{}};
 const route=()=>{const h=location.hash.slice(1);if(NAME[h]){if(view!='lists'||cat!=h)go('lists',h)}else if(h=='play'&&view!='play')go('play')};
