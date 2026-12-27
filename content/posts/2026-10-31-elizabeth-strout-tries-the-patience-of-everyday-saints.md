@@ -21,7 +21,7 @@ book:
   title2: "Middlemarch"
   author2: "George Eliot"
   year2: "1874"
-  isbn2: "9780192547538"
+  isbn2: "9780198815518"
   cover2: "/img/middlemarch-cover.jpg"
 links:
   medium: "https://medium.com/the-howling-owl/elizabeth-strout-tries-the-patience-of-everyday-saints-e41a2299cd5c"
