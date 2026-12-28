@@ -3,7 +3,7 @@
 {{ range partialCached "shelf-data.html" . "shelf" }}
   {{ $b := dict "id" .id "p" .p "s" .s }}
   {{ if ne .s "essay" }}{{ $b = merge $b (dict "t" .t) }}{{ end }}
-  {{ if or .out .bl }}{{ $b = merge $b (dict "x" 1) }}{{ end }}
+  {{ if .out }}{{ $b = merge $b (dict "x" 1) }}{{ end }}
   {{ $lite = $lite | append $b }}
 {{ end }}
 <link rel="stylesheet" href="{{ "css/shelf-strip.css" | relURL }}">

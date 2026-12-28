@@ -31,12 +31,20 @@ const saveRank=()=>{save();const e=$('saved');if(e)e.textContent='Saved'};
 const today=()=>scShelf.today(ALL);
 const deal=daily=>{ // five or six unread books in every eight; books not yet on sale stay out
   // wrapped pairs come from the same ranked list, so the page can tell whether the reader agrees; unranked books fill any gap
-  const free=new Set(shuf(BOOKS.filter(b=>b.bl)).map(b=>b.id)),ready=[];
+  const first=daily?today():[],free=new Set(shuf(BOOKS.filter(b=>sez(b)&&!first.includes(b))).map(b=>b.id)),ready=[];
   for(const[c]of CATS){const L=[...free].filter(i=>ranks[c].includes(i));while(L.length>1){const p=L.splice(0,2);p.forEach(i=>free.delete(i));ready.push(p)}}
   const pairs=shuf(ready).slice(0,HANDS-1),rest=[...free];
   while(pairs.length<HANDS-1)pairs.push(rest.splice(0,2));
-  const first=daily?today():[],used=new Set([...pairs.flat(),...first.map(b=>b.id)]),got=shuf(BOOKS.filter(b=>b.s=='read'&&!b.out&&!used.has(b.id))),not=shuf(BOOKS.filter(b=>b.s=='tbr'&&!b.out&&!used.has(b.id)));
+  const used=new Set([...pairs.flat(),...first.map(b=>b.id)]),got=shuf(BOOKS.filter(b=>b.s=='read'&&!b.out&&!used.has(b.id))),not=shuf(BOOKS.filter(b=>b.s=='tbr'&&!b.out&&!used.has(b.id)));
   g={pairs,daily:!!daily,hands:Array.from({length:HANDS},(_,i)=>{if(daily&&!i)return first.map(b=>b.id);const n=5+(Math.random()*2|0);let H=[...not.splice(0,n),...got.splice(0,HAND-n)],k=40;do H=shuf(H);while(--k&&H.some((b,i)=>i&&b.tone==H[i-1].tone));return H.map(b=>b.id)}),step:0,shown:false,pick:null,you:0,him:0,draw:0};
+};
+// Septimus Sez uses any book he has read and summed up. The clue is his summary with the book's own title and author
+// blacked out; a "blind" line in the data replaces it.
+const sez=b=>b.s=='read'&&!!(b.bl||b.cap);
+const clue=b=>{
+  if(b.bl)return b.bl;
+  const W=[b.t,...(b.t+' '+b.a).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>3&&/^[\p{Lu}\p{N}]/u.test(w)&&!/^(what|when|where|which|with|without|this|that|they|your|from|into)$/i.test(w))].sort((a,c)=>c.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  return b.cap.replace(new RegExp('(^|[^\\p{L}\\p{N}])('+W.join('|')+')(?![\\p{L}\\p{N}])','gu'),'$1▇▇▇▇');
 };
 const wrapped=()=>g.step%2==1,hand=()=>g.hands[g.step>>1].map(i=>by[i]),pair=()=>g.pairs[g.step>>1].map(i=>by[i]),last=()=>g.step==2*(HANDS-1);
 const tally=()=>{const H=hand();return{you:H.filter(b=>b.s=='tbr'&&read.has(b.id)).length,him:H.filter(b=>b.s=='read'&&!read.has(b.id)).length,both:H.filter(b=>b.s=='read'&&read.has(b.id)).length}};
@@ -117,7 +125,7 @@ const drawShelf=()=>{
     if(out)out+='<div class="w fill"></div>';
     el.innerHTML=out||`<p class="empty">WHERE DID SEPTIMUS'S BOOKS GO?! YOU STOLE THEM, DIDN'T YOU?</p>`;
   }else if(wrapped()){
-    el.innerHTML=pair().map(b=>`<div class="w"><button class="g${g.pick?' open':''}${pin==b.id?' pin':''}" data-id="${b.id}" aria-label="${g.pick?esc(b.t+', '+b.a):'Wrapped book: '+esc(b.bl.replace(/▇+/g,'blank'))}"><span class="f" style="${css(b)}">${front(b)}</span><span class="paper"${g.pick?' aria-hidden="true"':''}><q class="${b.bl.length>110?'l':''}">${esc(b.bl)}</q></span></button></div>`).join('');
+    el.innerHTML=pair().map(b=>`<div class="w"><button class="g${g.pick?' open':''}${pin==b.id?' pin':''}" data-id="${b.id}" aria-label="${g.pick?esc(b.t+', '+b.a):'Wrapped book: '+esc(clue(b).replace(/▇+/g,'blank'))}"><span class="f" style="${css(b)}">${front(b)}</span><span class="paper"${g.pick?' aria-hidden="true"':''}><q class="${clue(b).length>110?'l':''}">${esc(clue(b))}</q></span></button></div>`).join('');
   }else el.innerHTML=hand().map(b=>spine(b,true,0,g.shown&&b.s=='read')).join('');
   fit();
 };
