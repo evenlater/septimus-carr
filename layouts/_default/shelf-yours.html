@@ -13,16 +13,17 @@
  <div class="in">
   <div class="head"><div class="row"><a class="tab" href="{{ "/shelf/" | relURL }}#play">Games</a><a class="tab" href="{{ "/shelf/" | relURL }}#overall">Ranked Lists</a><a class="tab" href="{{ "/shelf/yours/" | relURL }}" aria-current="page">Your Shelf</a></div></div>
   <div class="bar">
-   <div><h1 id="title">{{ $w.heading }}</h1><p id="sub">{{ $w.intro }}</p></div>
+   <div><h1 id="title">{{ $w.heading | plainify }}</h1><p id="sub">{{ $w.intro | plainify }}</p></div>
    <div class="row" id="tools" hidden><select id="pick" aria-label="Your shelves" hidden></select><button id="edit">Edit titles</button><button id="rank">Rank this list</button></div>
   </div>
   <form id="add" class="add" hidden>
    <div><label for="name">Name of the shelf</label><input id="name" maxlength="60" autocomplete="off"></div>
-   <div><label for="titles">Titles</label><textarea id="titles" rows="10" spellcheck="false" aria-describedby="hint"></textarea><p id="hint">{{ $w.hint }}</p></div>
+   <div><label for="titles">Titles</label><textarea id="titles" rows="10" spellcheck="false" aria-describedby="hint"></textarea><p id="hint" data-w="hint">{{ $w.hint | plainify }}</p></div>
    <div class="row"><button class="main" type="submit" id="put">Put them on the shelf</button><button type="button" id="file">Choose a file</button><button type="button" id="cancel" hidden>Cancel</button><input type="file" id="pickfile" accept=".txt,.md,.csv,.tsv,text/plain,text/csv,text/markdown" hidden></div>
+   <div id="when" hidden><label for="year" data-w="years">{{ $w.years | plainify }}</label><select id="year"></select></div>
    <p id="said" aria-live="polite"></p>
-   <p>{{ $w.goodreads }} <a href="https://www.goodreads.com/review/import" target="_blank" rel="noopener">{{ $w.goodreads_link }}</a></p>
-   <p>{{ $w.privacy }}</p>
+   <p data-w="goodreads">{{ $w.goodreads | plainify }}</p>
+   <p data-w="privacy">{{ $w.privacy | plainify }}</p>
   </form>
  </div>
  <div class="in"><div id="shelf"></div>

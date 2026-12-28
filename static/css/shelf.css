@@ -206,7 +206,8 @@
 #sc-shelf .add p{margin:0;color:#C8C0DC}
 #sc-shelf .add #hint{margin-top:6px}
 #sc-shelf .add #said{color:var(--gold)}
-#sc-shelf .add #said:empty{display:none}
+#sc-shelf .add #said:empty, #sc-shelf.own [data-w]:empty{display:none}
+#sc-shelf .add #year{min-width:260px;font:500 23px/1.1 var(--head);border-color:var(--gold)}
 #sc-shelf.own ul.shelf{list-style:none;margin:0;padding:0 0 10px}
 #sc-shelf.own .shelf:not(.all){min-height:0}
 #sc-shelf.own .board{padding-block:8px}

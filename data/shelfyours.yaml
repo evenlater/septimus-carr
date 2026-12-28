@@ -1,22 +1,41 @@
 # The words on the Your Shelf page (/shelf/yours/), where readers rank lists of their own.
-# Change any of them. Keep each one on the indented line under its name: written that way,
-# apostrophes and quotation marks can't break the build.
+# Change any of them. Keep the text on the indented lines under its name: written that way,
+# apostrophes and quotation marks can't break the build. A new line here is a new line on the page.
+# Tags that work: <b> <i> <em> <strong> <u> <br> and <a href="https://...">. Any other tag shows up as typed.
 
-heading: >-
+# --- on the page ---
+heading: |-
   Your shelf
-intro: >-
+intro: |-
   Paste in your own titles, put them on a shelf and rank them. Books, essays, plays, anything with a name.
-hint: >-
+hint: |-
   One title to a line. To add an author, put a bar between them: Middlemarch | George Eliot. Rows copied from a spreadsheet work as they are.
-goodreads: >-
-  On Goodreads? Download your library file from their export page, using a computer, then choose it here. Only the books you've marked as read will come over.
-goodreads_link: >-
-  Open the Goodreads export page
-privacy: >-
+years: |-
+  Which books?
+goodreads: |-
+  On Goodreads? On a computer, <a href="https://www.goodreads.com/review/import">open their export page</a> and download your library file, then choose it here. You can bring in everything you've marked as read, or just one year.
+privacy: |-
   Your list stays in this browser. The only copy that leaves it is the link you choose to send.
-ranking: >-
+
+# --- only sometimes ---
+# while someone is ranking
+ranking: |-
   To rank these titles, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.
-guest: >-
+# when someone opens a shared shelf
+guest: |-
   A reader made this shelf and sent you the link. It isn't one of Septimus's lists.
-badlink: >-
+# when a shared link is broken
+badlink: |-
   That link is incomplete, so its shelf can't be shown. Ask for it again, or make one of your own.
+# when they press the gold button with no titles
+empty: |-
+  Paste at least one title first.
+# when they choose a Word file, a PDF or a photo
+notext: |-
+  That file isn't plain text. Open it, copy the titles and paste them here.
+# after they copy a link
+copied: |-
+  Link copied. Anyone who opens it sees this shelf as it is now.
+# before a shelf is deleted
+delete: |-
+  This removes the shelf from this browser for good.

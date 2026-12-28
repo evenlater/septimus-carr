@@ -6,6 +6,11 @@ const KEY='carr-own-shelves-1',GUEST='carr-guest-shelf',MAX=150,LONG=160;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const phone=()=>innerWidth<560;
+// the words may use a few tags, and a new line in them is a line break; anything else shows as typed
+const fmt=s=>esc(s??'').replace(/&#60;(\/?(?:b|i|em|strong|u)|br ?\/?)&#62;/gi,'<$1>').replace(/&#60;a href=(?:&#34;|&#39;|[“”])?(https?:\/\/(?:(?!&#3[49];|&#6[02];)[^\s“”])+)(?:&#34;|&#39;|[“”])?&#62;/gi,'<a href="$1" target="_blank" rel="noopener">').replace(/&#60;\/a&#62;/gi,'</a>').replace(/\n/g,'<br>');
+const word=k=>`<span data-w="${k}">${fmt(words[k])}</span>`;
+document.querySelectorAll('[data-w]').forEach(e=>e.innerHTML=fmt(words[e.dataset.w]));
+scShelf.own={words,fmt}; // for the page where the words get written
 
 /* ---- shelves: {n: name, b: [[title, author], …], o: [places in b, best first]} ---- */
 const clean=(s,n)=>String(s??'').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e\ufeff]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
@@ -16,12 +21,12 @@ const proper=x=>{ // whatever comes out of storage or a link is checked before i
   const o=[...new Set((Array.isArray(x.o)?x.o:[]).map(i=>at.get(i)).filter(i=>i!=null))];
   return b.length?{n:clean(x.n,60),b,o}:null;
 };
-let all={},cur=null,guest=null,view='add',fresh=true,link='';
+let all={},cur=null,guest=null,view='add',fresh=true,link='',lib=null,autoName='';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const i in s.all||{}){const p=proper(s.all[i]);if(p)all[i]=p}cur=all[s.cur]?s.cur:Object.keys(all)[0]||null}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cur,all}));return true}catch{return false}};
 const sh=()=>guest||all[cur];
 const keep=s=>{cur='s'+Date.now().toString(36)+Object.keys(all).length;all[cur]=s;save()};
-const title=s=>s.n||words.heading;
+const title=s=>s.n||words.heading.replace(/<[^>]*>|\n/g,' ').replace(/ +/g,' ').trim();
 
 /* ---- reading a pasted list or a file ---- */
 const key=([t,a])=>(t+'|'+a).toLowerCase();
@@ -29,8 +34,8 @@ const star=t=>t.replace(/(^|[\s“"'(])\*{1,2}([^*]+)\*{1,2}(?=$|[\s.,:;!?”"')
 const bar=c=>clean(String(c??'').replace(/\|/g,' '),LONG);
 // rows of cells to [title, author]. A heading row says which column is which; without one it's the first two that aren't empty
 const columns=R=>{
-  const at=n=>R[0]?.findIndex(h=>bar(h).toLowerCase()==n)??-1,ti=at('title'),au=at('author'),ex=at('exclusive shelf');
-  if(ti>=0)return R.slice(1).filter(r=>ex<0||bar(r[ex])=='read').map(r=>[bar(r[ti]),au<0?'':bar(r[au])]); // a Goodreads export also lists books not read yet
+  const at=n=>R[0]?.findIndex(h=>bar(h).toLowerCase()==n)??-1,ti=at('title'),au=at('author'),ex=at('exclusive shelf'),da=at('date read');
+  if(ti>=0)return R.slice(1).filter(r=>ex<0||bar(r[ex])=='read').map(r=>[bar(r[ti]),au<0?'':bar(r[au]),...(da<0?[]:[/\b(?:19|20)\d\d\b/.exec(r[da])?.[0]||''])]); // a Goodreads export also lists books not read yet, and says when the others were
   const F=R.map(r=>r.map(bar).filter(Boolean)).filter(r=>r.length),num=F.length>1&&F.every(r=>r.length>1&&/^\d{1,3}[.)]?$/.test(r[0]));
   return F.map(r=>num?r.slice(1):r).map(r=>[r[0],r[1]||'']);
 };
@@ -47,8 +52,8 @@ const parse=text=>{ // tabs mean a pasted spreadsheet, and any bars in it are st
   return got;
 };
 const rows=t=>{const R=[[]];let c='',q=false;for(let i=0;i<t.length;i++){const k=t[i];if(q){if(k!='"')c+=k;else if(t[i+1]=='"'){c+='"';i++}else q=false}else if(k=='"'&&!c)q=true;else if(k==','){R.at(-1).push(c);c=''}else if(k=='\n'){R.at(-1).push(c);c='';R.push([])}else if(k!='\r')c+=k}R.at(-1).push(c);return R};
-const fromCsv=t=>columns(rows(t.replace(/^\ufeff/,''))).filter(r=>r[0]).map(([t,a])=>a?t+' | '+a:t).join('\n');
-const asText=s=>s.b.map(([t,a])=>a?t+' | '+a:t).join('\n');
+const fromCsv=t=>{const seen=new Set;return columns(rows(t.replace(/^\ufeff/,''))).filter(r=>r[0]&&!seen.has(key(r))&&seen.add(key(r)))};
+const asText=b=>b.map(([t,a])=>a?t+' | '+a:t).join('\n');
 
 /* ---- links ---- */
 const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -100,8 +105,8 @@ const place=(i,to)=>{const s=sh();s.o=s.o.filter(x=>x!=i);if(to!=null)s.o.splice
 const draw=()=>{
   const s=view=='add'?null:sh(),ids=Object.keys(all);
   $('add').hidden=view!='add';$('shelf').hidden=$('act').hidden=!s;$('tools').hidden=!s||!!guest;
-  $('title').textContent=s?title(s):fresh?words.heading:title(sh());
-  $('sub').textContent=!s?words.intro:view=='rank'?words.ranking:guest?words.guest:`${s.b.length} ${s.b.length==1?'title':'titles'}`+(s.o.length?s.o.length<s.b.length?`, ${s.o.length} ranked`:', best first from the left':'. Not ranked yet');
+  const named=s||(fresh?null:sh());$('title').innerHTML=named?.n?esc(named.n):word('heading');
+  $('sub').innerHTML=!s?word('intro'):view=='rank'?word('ranking'):guest?word('guest'):`${s.b.length} ${s.b.length==1?'title':'titles'}`+(s.o.length?s.o.length<s.b.length?`, ${s.o.length} ranked`:', best first from the left':'. Not ranked yet');
   if(!s)return;
   $('pick').hidden=ids.length<2||view=='rank';$('pick').innerHTML=ids.map(i=>`<option value="${i}">${esc(title(all[i]))}</option>`).join('');$('pick').value=cur;
   $('rank').textContent=view=='rank'?'Done':'Rank this list';$('rank').setAttribute('aria-pressed',view=='rank');$('edit').hidden=view=='rank';
@@ -111,25 +116,40 @@ const draw=()=>{
   view=='rank'?drawRank(s):drawShelf(s);relink();
 };
 const show=v=>{view=v;draw();if($('title').getBoundingClientRect().top<60)$('title').scrollIntoView({block:'start'})};
-const form=isNew=>{fresh=isNew;const s=isNew?null:sh();$('name').value=s?s.n:'';$('titles').value=s?asText(s):'';$('put').textContent=s?'Save the titles':'Put them on the shelf';$('cancel').hidden=!Object.keys(all).length;$('said').textContent='';show('add')};
+const form=isNew=>{fresh=isNew;const s=isNew?null:sh();$('name').value=s?s.n:'';$('titles').value=s?asText(s.b):'';$('put').textContent=s?'Save the titles':'Put them on the shelf';$('cancel').hidden=!Object.keys(all).length;$('said').textContent='';lib=null;$('when').hidden=true;show('add')};
 
 /* ---- buttons ---- */
 $('add').onsubmit=e=>{
   e.preventDefault();const got=parse($('titles').value),b=got.slice(0,MAX),n=clean($('name').value,60);
-  if(!b.length){$('said').textContent='Paste at least one title first.';$('titles').focus();return}
+  if(!b.length){$('said').innerHTML=word('empty');$('titles').focus();return}
   if(fresh)keep({n,b,o:[]});
   else{const s=sh(),now=b.map(key),same=([t])=>b.findIndex(r=>r[0].toLowerCase()==t.toLowerCase());s.o=[...new Set(s.o.map(i=>{const k=now.indexOf(key(s.b[i]));return k<0?same(s.b[i]):k}).filter(i=>i>=0))];s.n=n;s.b=b;save()} // titles that are still there keep their place, even with a corrected author
   show(sh().o.length?'shelf':'rank');
-  if(got.length>MAX)$('sub').textContent=`A shelf holds ${MAX} titles, so the last ${got.length-MAX} were left off. `+$('sub').textContent;
+  if(got.length>MAX)$('sub').insertAdjacentText('afterbegin',`A shelf holds ${MAX} titles, so the last ${got.length-MAX} were left off. `);
 };
 $('file').onclick=()=>$('pickfile').click();
 $('pickfile').onchange=async()=>{
   const f=$('pickfile').files[0];$('pickfile').value='';if(!f)return;
   const t=f.size>5e6?null:await f.text();
-  if(t==null||t.includes('\u0000')||/^(PK|%PDF)/.test(t)){$('said').textContent="That file isn't plain text. Open it, copy the titles and paste them here.";return}
-  $('titles').value=/\.csv$/i.test(f.name)?fromCsv(t):t.trim();
+  if(t==null||t.includes('\u0000')||/^(PK|%PDF)/.test(t)){$('said').innerHTML=word('notext');return}
+  const L=/\.csv$/i.test(f.name)?fromCsv(t):null;
+  lib=L?.some(r=>r[2])?L:null;$('when').hidden=!lib;
+  if(lib){ // it says when each book was read, so offer one year at a time, starting with the latest that has a few books
+    const n={};for(const r of lib)n[r[2]]=(n[r[2]]||0)+1;
+    const Y=Object.keys(n).filter(Boolean).sort().reverse();
+    $('year').innerHTML=Y.map(y=>`<option value="${y}">Read in ${y} (${n[y]})</option>`).join('')+(n['']?`<option value="none">Read, but no date (${n['']})</option>`:'')+`<option value="all">Everything read (${lib.length})</option>`;
+    $('year').value=Y.find(y=>n[y]>4)||'all';pickYear();return;
+  }
+  $('titles').value=L?asText(L):t.trim();
   const n=parse($('titles').value).length;$('said').textContent=`${n} ${n==1?'title':'titles'} found. Take out any you don't want.`;
 };
+const pickYear=()=>{
+  const y=$('year').value,L=lib.filter(r=>y=='all'||r[2]==(y=='none'?'':y)),n=$('name');
+  $('titles').value=asText(L);
+  if(!n.value||n.value==autoName)n.value=autoName=/^\d/.test(y)?'Read in '+y:''; // a name the reader typed stays
+  $('said').textContent=`${L.length} of ${lib.length} titles. `+(L.length>MAX?`A shelf holds ${MAX}, so take some out${y=='all'?' or pick one year':''}.`:"Take out any you don't want.");
+};
+$('year').onchange=pickYear;
 $('cancel').onclick=()=>show('shelf');
 $('edit').onclick=()=>form(false);$('new').onclick=()=>form(true);
 $('rank').onclick=()=>show(view=='rank'?'shelf':'rank');
@@ -138,11 +158,11 @@ const leave=()=>{guest=null;try{sessionStorage.removeItem(GUEST)}catch{}};
 $('mine').onclick=()=>{const g=guest;leave();keep({n:g.n,b:g.b,o:[]});show('rank')};
 $('back').onclick=()=>{leave();cur?show('shelf'):form(true)};
 $('del').onclick=()=>{
-  if($('del').textContent=='Delete this shelf'){$('del').textContent='Yes, delete it';$('msg').textContent='This removes the shelf from this browser for good.';return}
+  if($('del').textContent=='Delete this shelf'){$('del').textContent='Yes, delete it';$('msg').innerHTML=word('delete');return}
   delete all[cur];cur=Object.keys(all)[0]||null;save();cur?show('shelf'):form(true);
 };
-const copy=async(t,done)=>{try{await navigator.clipboard.writeText(t);$('msg').textContent=done;return true}catch{return false}};
-$('link').onclick=async()=>{if(link&&!await copy(link,'Link copied. Anyone who opens it sees this shelf as it is now.')){$('url').hidden=false;$('url').value=link;$('url').select();$('msg').textContent='Copy the link from the box.'}};
+const copy=async(t,done)=>{try{await navigator.clipboard.writeText(t);$('msg').innerHTML=done;return true}catch{return false}};
+$('link').onclick=async()=>{if(link&&!await copy(link,word('copied'))){$('url').hidden=false;$('url').value=link;$('url').select();$('msg').textContent='Copy the link from the box.'}};
 $('copy').onclick=async()=>{
   const s=sh(),line=([t,a])=>t+(a?', '+a:''),rest=s.b.filter((_,i)=>!s.o.includes(i));
   const t=[title(s),...s.o.map((i,n)=>`${n+1}. ${line(s.b[i])}`),...(rest.length?[...(s.o.length?['','Not ranked']:[]),...rest.map(line)]:[])].join('\n');
@@ -160,6 +180,6 @@ addEventListener('hashchange',()=>{if(/^#s=/.test(location.hash))location.reload
 
 const start=()=>cur?show('shelf'):form(true);
 let sent=window.scGuest;if(!sent)try{sent=sessionStorage.getItem(GUEST)}catch{}
-if(sent)unpack(sent).catch(()=>null).then(g=>{if(g){guest=g;show('shelf')}else{leave();start();$('sub').textContent=words.badlink}});
+if(sent)unpack(sent).catch(()=>null).then(g=>{if(g){guest=g;show('shelf')}else{leave();start();$('sub').innerHTML=word('badlink')}});
 else start();
 }
