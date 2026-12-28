@@ -1,0 +1,34 @@
+{{ define "head" }}
+{{/* A shared shelf travels in the address after #s=. Take it out before the analytics script below can read the address, so a reader's list is never reported. sessionStorage keeps it through a reload. */}}
+<script>
+(function(){var m=/^#s=(.+)$/.exec(location.hash);if(!m)return;window.scGuest=m[1];try{sessionStorage.setItem('carr-guest-shelf',m[1])}catch(e){}history.replaceState(null,'',location.pathname)})();
+</script>
+{{ end }}
+{{ define "main" }}
+{{/* Your Shelf: readers put their own titles on spines and rank them. Everything happens in the browser. Words: data/shelfyours.yaml. Script: static/js/shelf-yours.js. */}}
+{{ $w := hugo.Data.shelfyours }}
+<link rel="stylesheet" href="{{ "css/shelf.css" | relURL }}">
+<div id="sc-shelf" class="own">
+<div class="top">
+ <div class="in">
+  <div class="head"><div class="row"><a class="tab" href="{{ "/shelf/" | relURL }}#play">Games</a><a class="tab" href="{{ "/shelf/" | relURL }}#overall">Ranked Lists</a><a class="tab" href="{{ "/shelf/yours/" | relURL }}" aria-current="page">Your Shelf</a></div></div>
+  <div class="bar">
+   <div><h1 id="title">{{ $w.heading }}</h1><p id="sub">{{ $w.intro }}</p></div>
+   <div class="row" id="tools" hidden><select id="pick" aria-label="Your shelves" hidden></select><button id="edit">Edit titles</button><button id="rank">Rank this list</button></div>
+  </div>
+  <form id="add" class="add" hidden>
+   <div><label for="name">Name of the shelf</label><input id="name" maxlength="60" autocomplete="off"></div>
+   <div><label for="titles">Titles</label><textarea id="titles" rows="10" spellcheck="false" aria-describedby="hint"></textarea><p id="hint">{{ $w.hint }}</p></div>
+   <div class="row"><button class="main" type="submit" id="put">Put them on the shelf</button><button type="button" id="file">Choose a text file</button><button type="button" id="cancel" hidden>Cancel</button><input type="file" id="pickfile" accept=".txt,.md,.csv,text/plain,text/csv,text/markdown" hidden></div>
+   <p id="said" aria-live="polite"></p>
+   <p>{{ $w.privacy }}</p>
+  </form>
+ </div>
+ <div class="in"><div id="shelf"></div>
+  <div class="act" id="act" hidden><button class="main" id="mine" hidden>Rank these myself</button><button class="main" id="link">Copy the link</button><button id="copy">Copy the list</button><button id="new">Start another shelf</button><button id="back" hidden>Back to your shelves</button><button id="del">Delete this shelf</button><p id="msg" aria-live="polite"></p><input id="url" readonly aria-label="Link to this shelf" hidden></div></div>
+</div>
+</div>
+<script id="own-words" type="application/json">{{ $w | jsonify | safeJS }}</script>
+<script src="{{ "js/shelf-daily.js" | relURL }}"></script>
+<script src="{{ "js/shelf-yours.js" | relURL }}"></script>
+{{ end }}

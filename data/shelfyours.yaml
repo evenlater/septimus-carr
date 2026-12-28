@@ -1,0 +1,18 @@
+# The words on the Your Shelf page (/shelf/yours/), where readers rank lists of their own.
+# Change any of them. Keep each one on the indented line under its name: written that way,
+# apostrophes and quotation marks can't break the build.
+
+heading: >-
+  Your shelf
+intro: >-
+  Paste in your own titles, put them on a shelf and rank them. Books, essays, plays, anything with a name.
+hint: >-
+  One title to a line. To add an author, put a bar between them: Middlemarch | George Eliot
+privacy: >-
+  Your list stays in this browser. The only copy that leaves it is the link you choose to send.
+ranking: >-
+  To rank these titles, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.
+guest: >-
+  A reader made this shelf and sent you the link. It isn't one of Septimus's lists.
+badlink: >-
+  That link is incomplete, so its shelf can't be shown. Ask for it again, or make one of your own.
