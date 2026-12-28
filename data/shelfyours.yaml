@@ -7,7 +7,11 @@ heading: >-
 intro: >-
   Paste in your own titles, put them on a shelf and rank them. Books, essays, plays, anything with a name.
 hint: >-
-  One title to a line. To add an author, put a bar between them: Middlemarch | George Eliot
+  One title to a line. To add an author, put a bar between them: Middlemarch | George Eliot. Rows copied from a spreadsheet work as they are.
+goodreads: >-
+  On Goodreads? Download your library file from their export page, using a computer, then choose it here. Only the books you've marked as read will come over.
+goodreads_link: >-
+  Open the Goodreads export page
 privacy: >-
   Your list stays in this browser. The only copy that leaves it is the link you choose to send.
 ranking: >-

@@ -25,21 +25,29 @@ const title=s=>s.n||words.heading;
 
 /* ---- reading a pasted list or a file ---- */
 const key=([t,a])=>(t+'|'+a).toLowerCase();
-const parse=text=>{
+const star=t=>t.replace(/(^|[\s“"'(])\*{1,2}([^*]+)\*{1,2}(?=$|[\s.,:;!?”"')’])/g,'$1$2'); // *Italics* from Markdown
+const bar=c=>clean(String(c??'').replace(/\|/g,' '),LONG);
+// rows of cells to [title, author]. A heading row says which column is which; without one it's the first two that aren't empty
+const columns=R=>{
+  const at=n=>R[0]?.findIndex(h=>bar(h).toLowerCase()==n)??-1,ti=at('title'),au=at('author'),ex=at('exclusive shelf');
+  if(ti>=0)return R.slice(1).filter(r=>ex<0||bar(r[ex])=='read').map(r=>[bar(r[ti]),au<0?'':bar(r[au])]); // a Goodreads export also lists books not read yet
+  const F=R.map(r=>r.map(bar).filter(Boolean)).filter(r=>r.length),num=F.length>1&&F.every(r=>r.length>1&&/^\d{1,3}[.)]?$/.test(r[0]));
+  return F.map(r=>num?r.slice(1):r).map(r=>[r[0],r[1]||'']);
+};
+const parse=text=>{ // tabs mean a pasted spreadsheet, and any bars in it are strays; otherwise a bar divides title from author
+  const L=text.split(/\r\n?|\n/).map(l=>l.replace(/^\s*(?:[-*•·–—]|\d{1,3}[.)])\s+/,'')).filter(l=>/[^\s|:-]/.test(l)),T=columns(L.filter(l=>/\S\s*\t\s*\S/.test(l)).map(l=>l.split('\t')));
+  const head=L[0]?.includes('\t')&&L[0].split('\t').some(c=>bar(c).toLowerCase()=='title');let k=0;
   const got=[],seen=new Set;
-  for(const raw of text.split(/\r\n?|\n/)){
-    const[t,...a]=raw.replace(/^\s*(?:[-*•·–—]|\d{1,3}[.)])\s+/,'').split(/\t|\s\|\s/); // bullets and numbers go; "1984" stays
-    const row=[clean(t.replace(/(^|[\s“"'(])\*{1,2}([^*]+)\*{1,2}(?=$|[\s.,:;!?”"')’])/g,'$1$2'),LONG),clean(a.join(' '),80)];
+  L.forEach((l,i)=>{
+    if(head&&!i)return;
+    let r;if(/\S\s*\t\s*\S/.test(l))r=T[k++];else{const[t,...a]=l.split('|').map(c=>clean(c,LONG)).filter(Boolean);r=[t,a.join(' ')]}
+    const row=[clean(star(r?.[0]||''),LONG),clean(r?.[1],80)];
     if(row[0]&&!seen.has(key(row))){seen.add(key(row));got.push(row)}
-  }
+  });
   return got;
 };
 const rows=t=>{const R=[[]];let c='',q=false;for(let i=0;i<t.length;i++){const k=t[i];if(q){if(k!='"')c+=k;else if(t[i+1]=='"'){c+='"';i++}else q=false}else if(k=='"'&&!c)q=true;else if(k==','){R.at(-1).push(c);c=''}else if(k=='\n'){R.at(-1).push(c);c='';R.push([])}else if(k!='\r')c+=k}R.at(-1).push(c);return R};
-const fromCsv=t=>{ // a spreadsheet: the Title and Author columns, or the first column if none is called Title
-  const[head,...R]=rows(t.replace(/^\ufeff/,'')),col=n=>head.findIndex(h=>h.trim().toLowerCase()==n),ti=col('title'),au=col('author'),ex=col('exclusive shelf');
-  const L=ti<0?[head,...R]:ex<0?R:R.filter(r=>(r[ex]||'').trim()=='read'); // a Goodreads export also lists books not read yet
-  return L.map(r=>[r[Math.max(ti,0)],au<0?'':r[au]]).filter(r=>r[0]?.trim()).map(r=>r[1]?r[0]+' | '+r[1]:r[0]).join('\n');
-};
+const fromCsv=t=>columns(rows(t.replace(/^\ufeff/,''))).filter(r=>r[0]).map(([t,a])=>a?t+' | '+a:t).join('\n');
 const asText=s=>s.b.map(([t,a])=>a?t+' | '+a:t).join('\n');
 
 /* ---- links ---- */

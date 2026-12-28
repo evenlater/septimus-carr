@@ -19,8 +19,9 @@
   <form id="add" class="add" hidden>
    <div><label for="name">Name of the shelf</label><input id="name" maxlength="60" autocomplete="off"></div>
    <div><label for="titles">Titles</label><textarea id="titles" rows="10" spellcheck="false" aria-describedby="hint"></textarea><p id="hint">{{ $w.hint }}</p></div>
-   <div class="row"><button class="main" type="submit" id="put">Put them on the shelf</button><button type="button" id="file">Choose a text file</button><button type="button" id="cancel" hidden>Cancel</button><input type="file" id="pickfile" accept=".txt,.md,.csv,text/plain,text/csv,text/markdown" hidden></div>
+   <div class="row"><button class="main" type="submit" id="put">Put them on the shelf</button><button type="button" id="file">Choose a file</button><button type="button" id="cancel" hidden>Cancel</button><input type="file" id="pickfile" accept=".txt,.md,.csv,.tsv,text/plain,text/csv,text/markdown" hidden></div>
    <p id="said" aria-live="polite"></p>
+   <p>{{ $w.goodreads }} <a href="https://www.goodreads.com/review/import" target="_blank" rel="noopener">{{ $w.goodreads_link }}</a></p>
    <p>{{ $w.privacy }}</p>
   </form>
  </div>
