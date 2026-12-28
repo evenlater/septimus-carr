@@ -5,17 +5,25 @@
 
 # --- on the page ---
 heading: |-
-  Your shelf
+  Rank Your Own Books (or whatevers!)
 intro: |-
-  Paste in your own titles, put them on a shelf and rank them. Books, essays, plays, anything with a name.
+  Ranking our books really ought to be enough fun for anyone's lifetime, but let's face it. Heaven can sound boring before you get there.
+
+  What you <i>really</i> want is a slick and easy way to rank the books — and movies, and plays, and concerts, and albums, and native wildflower seeds — that <i>you've</i> experienced this year, and then receive a published document, without saving anything on anyone's servers. Fine then. Be <i>completely</i> self-involved!
+
+  Paste in a list of titles (or names). If you want to include authors, delimit them with | ("pipe") characters. <b>OR</b> follow the Goodreads instructions below.
+
+  At present, 150 titles is our limit. The one exception is that Mel Brooks fans can rank an infinite number of Schnitzengrubens. No limit!
 hint: |-
-  One title to a line. To add an author, put a bar between them: Middlemarch | George Eliot. Rows copied from a spreadsheet work as they are.
+  One title to a line. To add an author, put a bar ("pipe") between them: Beloved | Toni Morrison. Rows copied from a spreadsheet or text file are fine, and Billy Joel loves them just the way they are.
 years: |-
-  Which books?
+  Select a year
 goodreads: |-
   On Goodreads? On a computer, <a href="https://www.goodreads.com/review/import">open their export page</a> and download your library file, then choose it here. You can bring in everything you've marked as read, or just one year.
 privacy: |-
-  Your list stays in this browser. The only copy that leaves it is the link you choose to send.
+  Your list stays in this browser. Nobody will see, sell or, as in our case, care about your data. When Silicon Valley tries to sell <i>our</i> data, they receive boiler plate rejection letters. <i>Adjusts tie.</i> No respect, I tell ya!
+
+  If you click our "Copy the link" button, you get a link that contains your data. That's what feeds the pretty bookshelf you get on this site. Nothing is saved.
 
 # --- only sometimes ---
 # while someone is ranking
@@ -23,19 +31,23 @@ ranking: |-
   To rank these titles, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.
 # when someone opens a shared shelf
 guest: |-
-  A reader made this shelf and sent you the link. It isn't one of Septimus's lists.
+  This shelf belongs to one of our readers. It has nothing to do with Septimus Carr's lists.
 # when a shared link is broken
 badlink: |-
   That link is incomplete, so its shelf can't be shown. Ask for it again, or make one of your own.
 # when they press the gold button with no titles
 empty: |-
-  Paste at least one title first.
+  Come on, enter <i>something!</i>
 # when they choose a Word file, a PDF or a photo
 notext: |-
-  That file isn't plain text. Open it, copy the titles and paste them here.
+  Septimus Carr only accepts plain text, not Word docs or PDFs or photos, even photos of Septimus Carr.
+
+  But feel free to copy Word content and paste it here!
 # after they copy a link
 copied: |-
-  Link copied. Anyone who opens it sees this shelf as it is now.
+  Your link has been copied. Anyone who uses it will see the page you see before you, exactly as it is right now.
+
+  Unless you are Macbeth. Then you will see a dagger.
 # before a shelf is deleted
 delete: |-
-  This removes the shelf from this browser for good.
+  Your shelf lives only in this browser. Once you delete it from the browser, it is gone and forgotten. Like last year's Oscar winners!

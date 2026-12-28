@@ -26,7 +26,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const i in s.all||{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cur,all}));return true}catch{return false}};
 const sh=()=>guest||all[cur];
 const keep=s=>{cur='s'+Date.now().toString(36)+Object.keys(all).length;all[cur]=s;save()};
-const title=s=>s.n||words.heading.replace(/<[^>]*>|\n/g,' ').replace(/ +/g,' ').trim();
+const title=s=>s.n||'My shelf'; // a shelf with no name
 
 /* ---- reading a pasted list or a file ---- */
 const key=([t,a])=>(t+'|'+a).toLowerCase();
@@ -105,7 +105,7 @@ const place=(i,to)=>{const s=sh();s.o=s.o.filter(x=>x!=i);if(to!=null)s.o.splice
 const draw=()=>{
   const s=view=='add'?null:sh(),ids=Object.keys(all);
   $('add').hidden=view!='add';$('shelf').hidden=$('act').hidden=!s;$('tools').hidden=!s||!!guest;
-  const named=s||(fresh?null:sh());$('title').innerHTML=named?.n?esc(named.n):word('heading');
+  const named=s||(fresh?null:sh());$('title').innerHTML=named&&(named.n||view=='shelf')?esc(title(named)):word('heading');
   $('sub').innerHTML=!s?word('intro'):view=='rank'?word('ranking'):guest?word('guest'):`${s.b.length} ${s.b.length==1?'title':'titles'}`+(s.o.length?s.o.length<s.b.length?`, ${s.o.length} ranked`:', best first from the left':'. Not ranked yet');
   if(!s)return;
   $('pick').hidden=ids.length<2||view=='rank';$('pick').innerHTML=ids.map(i=>`<option value="${i}">${esc(title(all[i]))}</option>`).join('');$('pick').value=cur;
