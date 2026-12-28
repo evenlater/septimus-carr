@@ -118,7 +118,7 @@ $('add').onsubmit=e=>{
   e.preventDefault();const got=parse($('titles').value),b=got.slice(0,MAX),n=clean($('name').value,60);
   if(!b.length){$('said').textContent='Paste at least one title first.';$('titles').focus();return}
   if(fresh)keep({n,b,o:[]});
-  else{const s=sh(),had=s.o.map(i=>key(s.b[i])),now=b.map(key);s.o=had.map(k=>now.indexOf(k)).filter(i=>i>=0);s.n=n;s.b=b;save()} // titles that are still there keep their place
+  else{const s=sh(),now=b.map(key),same=([t])=>b.findIndex(r=>r[0].toLowerCase()==t.toLowerCase());s.o=[...new Set(s.o.map(i=>{const k=now.indexOf(key(s.b[i]));return k<0?same(s.b[i]):k}).filter(i=>i>=0))];s.n=n;s.b=b;save()} // titles that are still there keep their place, even with a corrected author
   show(sh().o.length?'shelf':'rank');
   if(got.length>MAX)$('sub').textContent=`A shelf holds ${MAX} titles, so the last ${got.length-MAX} were left off. `+$('sub').textContent;
 };
