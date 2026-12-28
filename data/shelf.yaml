@@ -13,6 +13,9 @@
 #     finished: "2026-12-31"
 #     description: "One sentence, in your words."
 #
+# A read book with a description can turn up in Septimus Sez. The game blacks out the title and author by itself.
+# To give a book a different clue there, add   blind: "Your clue."
+#
 # "Read in 2026" on the lists goes by the finished date, so a read book with no date only shows under "Read".
 #
 # When a book is read, its author also gets a page under Authors, essay or not. "needed" books don't count for that,
@@ -23,7 +26,7 @@
 # WHICH LIST IT LANDS ON comes from the year: through 1969 Classics, 1970 to 2024 Contemporary, 2025 on New.
 # For other lists add   type: nonfiction   or   type: play
 #
-# OPTIONAL: page (how far in you are), isbn, translator, on_sale, essay, cover, image, booker, blind (its line in Septimus Sez)
+# OPTIONAL: page (how far in you are), isbn, translator, on_sale, essay, cover, image, booker, blind
 #
 # QUOTES: keep "double quotes" around words. If a title or sentence has double quotes in it, put \" for each one.
 # Rankings are in shelfranks.yaml, and the notes above each list are in shelfnotes.yaml.
@@ -79,7 +82,6 @@ books:
     isbn: "9798217436071"
     on_sale: "2027-01-12"
     description: "Simultaneously straddles the looming importance of lifelong aspiration and the take-it-or-leave-it triviality of a video game."
-    blind: "▇▇▇▇’s \"▇▇▇▇\" Captures the Grandiose Ephemerality of Championships"
 
   - title: "Angels & Insects"
     author: "A.S. Byatt"
@@ -115,7 +117,6 @@ books:
     booker: true
     isbn: "9780593717202"
     description: "Distinctively and historically queer in its quicksilver wit, its showy intellect, and its unfailingly compassionate resilience."
-    blind: "▇▇▇▇'s voice is distinctively and historically queer in its quicksilver wit, its showy intellect, and its unfailingly compassionate resilience."
 
   - title: "The End of Everything"
     author: "M. John Harrison"
@@ -126,7 +127,6 @@ books:
     booker: true
     isbn: "9798217438655"
     description: "If peculiarity is its superpower, why must we plow thickets of brambly respectability just to catch an ephemeral glint of eccentricity?"
-    blind: "I enjoyed ▇▇▇▇’s indulgent weirdness at times, but I wondered why he seemed to conceal his freak flag while rambling on ad nauseum about modern suburban settings."
 
   - title: "May We Feed the King"
     author: "Rebecca Perry"
@@ -137,7 +137,6 @@ books:
     booker: true
     isbn: "9798893380620"
     description: "A sparkling elliptical verse portrait of an iconoclastic royal family that is more convincing in its imagined history than in its historiographical framing device."
-    blind: "The first novel by an experienced poet has an evocative core but an uneven historiological frame."
 
   - title: "Flaubert's Parrot"
     author: "Julian Barnes"
@@ -173,7 +172,6 @@ books:
     status: read
     finished: "2026-09-26"
     isbn: "9780143106494"
-    blind: "▇▇▇▇ wanted to forget his canonical assault on stupidity. We shouldn’t."
     description: "The book's pained compassion and its comic bite are the same mechanism."
 
   - title: "Abandoning a Cat"
@@ -195,7 +193,6 @@ books:
     booker: true
     isbn: "9780802167194"
     description: "Vividly renders location through culture, the stasis of the past alleviated by flashes of modernity."
-    blind: "In sheer wattage per page, ▇▇▇▇’s richly textured, deeply pained, and inerrantly true novel was the most moving and wryly satisfying book of the year."
 
   - title: "Black Bag"
     author: "Luke Kennard"
@@ -206,7 +203,6 @@ books:
     booker: true
     isbn: "9781638933380"
     description: "Its nods to formula are a disarming lullaby designed to magnify the wallop of impending experimentation."
-    blind: "Every hilarious page serves its narrative throughline about what has become of straight male identity in the wake of feminist reckonings."
 
   - title: "The Disciple"
     author: "Joseph Horowitz"
@@ -235,7 +231,6 @@ books:
     booker: true
     isbn: "9798217154746"
     description: "Its exploration of the power of empathy to make saints of us all is less palatable to some observers because she frames it in contemporary politics."
-    blind: "Bold in its politics but mild in its artistic ambition."
 
   - title: "The Broken Estate"
     author: "James Wood"
@@ -273,7 +268,6 @@ books:
     finished: "2026-07-19"
     type: nonfiction
     isbn: "9780679745822"
-    blind: "How ▇▇▇▇’s ▇▇▇▇ Biography Turned Around My World in 80 Days"
     description: "Absolute, inarguable confirmation that there is something seriously wrong with Septimus Carr."
 
   - title: "Cranford"
@@ -321,7 +315,6 @@ books:
     status: read
     finished: "2026-05-28"
     isbn: "9780718185329"
-    blind: "▇▇▇▇’s \"▇▇▇▇\" Channels the Grand Silliness of Opera"
     description: "As self-indulgent as my reasons for reading it and as grand and silly as most 19th-century libretti but not without a certain gravity."
 
   - title: "The Bluest Eye"
@@ -358,7 +351,6 @@ books:
     status: read
     finished: "2026-04-25"
     isbn: "9780199560998"
-    blind: "\"▇▇▇▇\" may not be science, but it triumphs as political satire"
     description: "Its small-town reflection of national tragedy blasts through the author's intellectual interests like dynamite."
 
   - title: "The Trick of It"
@@ -386,7 +378,6 @@ books:
     status: read
     finished: "2026-04-13"
     isbn: "9780307278739"
-    blind: "▇▇▇▇ at the Height of His Powers"
     description: "Written with a confidence missing from the author's earlier works and a freshness lacking in the books that followed."
 
   - title: "Pulphead"
@@ -417,7 +408,6 @@ books:
     finished: "2026-04-01"
     type: nonfiction
     isbn: "9780061719523"
-    blind: "\"▇▇▇▇\" Is Three Good Books with Four Bad Titles"
     description: "Each section succeeds on its own terms, but its fractured contents can never quite agree which story they are telling."
 
   - title: "The Year Without Summer"
@@ -428,7 +418,6 @@ books:
     finished: "2026-03-27"
     type: nonfiction
     isbn: "9781250042750"
-    blind: "Scale problems in a study of 1816 by a historian father and his meteorologist son"
     description: "History and science synthesize into a narrative so ineluctably fascinating that the book's scale problems can’t spoil a solid nonfiction read."
 
   - title: "We Are Green and Trembling"
@@ -497,7 +486,6 @@ books:
     status: read
     finished: "2026-02-21"
     isbn: "9780375411144"
-    blind: "▇▇▇▇ Dramatizes the Tantalizing Drudgery of Research"
     description: "Its bold experimentation with form is exciting if you can get over its lack of comforting familiarity."
 
   - title: "What We Can Know"
@@ -508,7 +496,6 @@ books:
     finished: "2026-02-19"
     isbn: "9780593804728"
     cover: "/img/shelf/c-know.jpg"
-    blind: "\"▇▇▇▇\" Is a Damning Tell-all Biography of Our Reckless Generation"
     description: "A finely calibrated indictment of the present from the perspective of a compromised future."
 
   - title: "Master Class"
@@ -562,7 +549,6 @@ books:
     status: read
     finished: "2026-01-19"
     isbn: "9780345802934"
-    blind: "Literary Genius or Snake Oil Salesman?"
     description: "Sacrifices its own moral seriousness on the altar of empty narrative stunt."
 
   - title: "Absolutely on Music"
@@ -582,7 +568,6 @@ books:
     finished: "2026-01-13"
     isbn: "9780199536917"
     essay: "/posts/2026-12-02-false-impressions-in-zolas-l%C5%93uvre/"
-    blind: "▇▇▇▇’s fictionalized treatment of boyhood pal Paul Cézanne is too much ▇▇▇▇ and not enough Cézanne"
     description: "A tale of squalid reality and personal limitation crushing potential."
 
   - title: "Scenes of Clerical Life"
@@ -620,6 +605,7 @@ books:
     author: "Bob Dylan"
     year: 2004
     pages: 304
+    cover: "/img/dylan-cover.jpg"
     status: read
     finished: "2024-03-17"
     type: nonfiction

@@ -3,7 +3,7 @@
 {{ range partialCached "shelf-data.html" . "shelf" }}
   {{ $b := dict "id" .id "p" .p "s" .s }}
   {{ if ne .s "essay" }}{{ $b = merge $b (dict "t" .t) }}{{ end }}
-  {{ if or .out .bl }}{{ $b = merge $b (dict "x" 1) }}{{ end }}
+  {{ if .out }}{{ $b = merge $b (dict "x" 1) }}{{ end }}
   {{ $lite = $lite | append $b }}
 {{ end }}
 <link rel="stylesheet" href="{{ "css/shelf-strip.css" | relURL }}">
@@ -14,7 +14,7 @@
     <h2>Pick Books from Septimus's Shelves!</h2>
     <p>Septimus owns all these books, and he is not loaning them to the likes of you. But put your faves of his faves in your cart!</p>
     <a class="rl" href="{{ "/shelf/" | relURL }}#play">Compare today's eight books</a>
-    <a class="rl" href="{{ "/shelf/" | relURL }}#classics">Septimus ranks his books</a>
+    <a class="rl" href="{{ "/shelf/" | relURL }}#overall">Septimus ranks his books</a>
   </div>
 </div>
 <script id="shelf-daily-data" type="application/json">{{ $lite | jsonify | safeJS }}</script>
