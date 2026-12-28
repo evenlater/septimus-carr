@@ -14,7 +14,7 @@ const shop=b=>b.i&&!b.ns?'https://bookshop.org/book/'+b.i:'https://bookshop.org/
 const press=(box,at,v)=>box.querySelectorAll(`[${at}]`).forEach(x=>x.setAttribute('aria-pressed',x.getAttribute(at)==v));
 const phone=()=>innerWidth<560;
 const KEY='carr-shelf-1',HAND=8,HANDS=5;
-let view='play',cat='classics',yr='',show='read',when='',ord='rank',ranking=false,pin=null,hov=null,g=null,read=new Set,cart=[],tsort=null;
+let view='play',cat='overall',yr='',show='read',when='',ord='rank',ranking=false,pin=null,hov=null,g=null,read=new Set,cart=[],tsort=null;
 // ranked order for each list, from data/shelfranks.yaml
 const ranks={};
 for(const[c]of CATS)ranks[c]=ALL.filter(b=>b.r?.[c]).sort((a,b)=>a.r[c]-b.r[c]).map(b=>b.id);
@@ -162,7 +162,7 @@ const text=()=>{
   const round=(g.step>>1)+1,after=round+1==HANDS?'the final round':'Round '+(round+1);
   $('step').innerHTML=last()?'<b>Final round</b> Compare Bookshelves':`<b>Round ${round} of ${HANDS}</b> `+(wrapped()?'Game 2: Septimus Sez':'Game 1: Compare Bookshelves');
   if(wrapped()){
-    $('title').textContent='Do you agree with Septimus? Or do you like GOOD books?';
+    $('title').innerHTML='Do you agree with Septimus? Or do you like <i>good</i> books?';
     $('sub').textContent=g.pick?'Unwrapped.':'Septimus Sez: Based on his say-so, tap which you like best.';
     $('go').textContent=(g.pick?'Next: ':'Skip to ')+after;
     if(g.pick){

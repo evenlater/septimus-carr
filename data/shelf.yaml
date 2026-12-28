@@ -605,6 +605,7 @@ books:
     author: "Bob Dylan"
     year: 2004
     pages: 304
+    cover: "/img/dylan-cover.jpg"
     status: read
     finished: "2024-03-17"
     type: nonfiction
