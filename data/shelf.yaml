@@ -193,6 +193,7 @@ books:
     booker: true
     isbn: "9780802167194"
     description: "Vividly renders location through culture, the stasis of the past alleviated by flashes of modernity."
+    essay: "/posts/2026-09-15-john-of-john/"
 
   - title: "Black Bag"
     author: "Luke Kennard"
@@ -1049,7 +1050,7 @@ books:
     year: 2020
     pages: 430
     status: unread
-    essay: "/posts/2026-11-09-john-of-john-booker-win/"
+    essay: "/posts/2026-09-15-john-of-john/"
 
   - title: "Hollywood"
     author: "Gore Vidal"
