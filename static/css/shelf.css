@@ -192,3 +192,25 @@
 }
 #sc-shelf .foot{background:var(--plum);color:var(--pale);padding-block:26px 34px}
 #sc-shelf .foot .note{padding:0}
+
+/* Your Shelf (/shelf/yours/): a reader's own list */
+#sc-shelf a.tab{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid currentColor;border-radius:3px;text-decoration:none}
+#sc-shelf a.tab[aria-current]{background:var(--pale);color:var(--plum);border-color:var(--pale)}
+#sc-shelf.own .bar>div:first-child{flex:1 1 420px;max-width:760px}
+#sc-shelf.own select, #sc-shelf.own #add input, #sc-shelf.own textarea, #sc-shelf.own #url{min-height:44px;padding:8px 12px;border:1px solid #8E7BA3;border-radius:3px;background:var(--plum2);color:inherit;font:inherit}
+#sc-shelf.own select{max-width:260px}
+#sc-shelf .add{display:grid;gap:16px;max-width:760px;padding-block:8px 40px}
+#sc-shelf .add label{display:block;margin-bottom:6px}
+#sc-shelf .add input, #sc-shelf .add textarea{display:block;width:100%}
+#sc-shelf .add textarea{resize:vertical;line-height:1.5}
+#sc-shelf .add p{margin:0;color:#C8C0DC}
+#sc-shelf .add #hint{margin-top:6px}
+#sc-shelf .add #said{color:var(--gold)}
+#sc-shelf .add #said:empty, #sc-shelf.own [data-w]:empty{display:none}
+#sc-shelf .add #year{min-width:260px;font:500 23px/1.1 var(--head);border-color:var(--gold)}
+#sc-shelf.own ul.shelf{list-style:none;margin:0;padding:0 0 10px}
+#sc-shelf.own .shelf:not(.all){min-height:0}
+#sc-shelf.own .board{padding-block:8px}
+#sc-shelf.own #title{scroll-margin-top:68px}
+#sc-shelf.own .act{gap:10px}
+#sc-shelf.own #url{flex:1 1 100%}
