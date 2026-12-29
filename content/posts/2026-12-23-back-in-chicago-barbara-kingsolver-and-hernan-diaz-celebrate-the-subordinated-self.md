@@ -68,7 +68,7 @@ Was it something we said? These are Barbara Kingsolver’s condemnatory opening 
 
 "I have no interest in having a Voice."
 
-Hernan Diaz spits out the last word of that declaration in ironic contempt. It is October 11 at the Loop’s Studebaker Theater, and the novelist who shared the Pulitzer fiction category’s first ever tie with Kingsolver is speaking to NPR podcaster Greta Johnsen. Like Kingsolver, Diaz prefers to defer his own identity to that of his characters.
+Hernan Diaz spits out the last word of that declaration in ironic contempt. It is October 11 at the Loop’s Studebaker Theater, and the novelist who shared the Pulitzer fiction category’s first-ever tie with Kingsolver is speaking to *Happy To Be Here* podcaster Greta Johnsen. Like Kingsolver, Diaz prefers to defer his own identity to that of his characters.
 
 Kingsolver does this through warmhearted prioritization of her marginalized heroes. Diaz does it through the continual intellectual reinvention of his authorial self. Both spurn the spotlight in their own art because their conceptions of novelist and novel are distinctly political. They embed human interdependence into the very form and content of their fiction.
 
@@ -222,3 +222,5 @@ Kingsolver was right to start with Sandburg. He depicted our City as a single Se
 And having answered so I turn once more to those who sneer at this my city, and I give them back the sneer and say to them:<br>
 Come and show me another city with lifted head singing so proud to be alive and coarse and strong and cunning.<br>
 <cite>Carl Sandburg, "Chicago"</cite></blockquote>
+
+<span type="gloss"><b>Editorial Note:</b> An earlier version of this essay incorrectly identified Greta Johnsen as an NPR podcaster. Johnsen is the host of the independently produced podcast Happy To Be Here. I apologize for the error.</span>
