@@ -2,7 +2,7 @@
 // in the reader's browser, and a shared link carries its whole list after the #. Words are in data/shelfyours.yaml.
 {
 const $=i=>document.getElementById(i),words=JSON.parse($('own-words').textContent),{TONES}=scShelf;
-const KEY='carr-own-shelves-1',GUEST='carr-guest-shelf',MAX=150,LONG=160;
+const KEY='carr-own-shelves-1',GUEST='carr-guest-shelf',MAX=150,LONG=160,NOTE=1200;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const phone=()=>innerWidth<560;
@@ -12,14 +12,21 @@ const word=k=>`<span data-w="${k}">${fmt(words[k])}</span>`;
 document.querySelectorAll('[data-w]').forEach(e=>e.innerHTML=fmt(words[e.dataset.w]));
 scShelf.own={words,fmt}; // for the page where the words get written
 
-/* ---- shelves: {n: name, b: [[title, author], …], o: [places in b, best first]} ---- */
+/* ---- shelves: {n: name, b: [[title, author], …], o: [places in b, best first], p: the page made from it, if there is one} ----
+   p: {by: who ranked it, x: opening, c: color, q: true for no credit line, w: {place in b: [prize, note]}} */
 const clean=(s,n)=>String(s??'').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e\ufeff]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+const lines=s=>String(s??'').slice(0,NOTE*2).split(/\r\n?|\n/).map(l=>clean(l,NOTE)).filter(Boolean).join('\n').slice(0,NOTE);
+const paper=(p,at)=>{
+  if(!p||typeof p!='object')return{};
+  const w={};for(const i in p.w||{}){const k=at.get(+i),v=p.w[i];if(k==null||!Array.isArray(v))continue;const z=clean(v[0],60),m=lines(v[1]);if(z||m)w[k]=[z,m]}
+  return{p:{by:clean(p.by,60),x:lines(p.x),q:!!p.q,c:scShelf.COLORS.some(c=>c[0]==p.c)?p.c:scShelf.COLORS[0][0],w}};
+};
 const proper=x=>{ // whatever comes out of storage or a link is checked before it is used
   if(!x||!Array.isArray(x.b))return null;
   const at=new Map,b=[];
   x.b.slice(0,MAX).forEach((r,i)=>{const t=clean(Array.isArray(r)?r[0]:r,LONG);if(t){at.set(i,b.length);b.push([t,clean(Array.isArray(r)?r[1]:'',80)])}});
   const o=[...new Set((Array.isArray(x.o)?x.o:[]).map(i=>at.get(i)).filter(i=>i!=null))];
-  return b.length?{n:clean(x.n,60),b,o}:null;
+  return b.length?{n:clean(x.n,60),b,o,...paper(x.p,at)}:null;
 };
 let all={},cur=null,guest=null,view='add',fresh=true,link='',lib=null,autoName='';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const i in s.all||{}){const p=proper(s.all[i]);if(p)all[i]=p}cur=all[s.cur]?s.cur:Object.keys(all)[0]||null}catch{}
@@ -59,16 +66,17 @@ const asText=b=>b.map(([t,a])=>a?t+' | '+a:t).join('\n');
 const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const pack=async s=>{
-  const raw=new TextEncoder().encode(JSON.stringify([s.n,s.b.map(r=>r[1]?r:r[0]),s.o]));
+  const raw=new TextEncoder().encode(JSON.stringify([s.n,s.b.map(r=>r[1]?r:r[0]),s.o,...(s.p?[[s.p.by,s.p.c,Object.entries(s.p.w).map(([i,[z,m]])=>[+i,z,m]),s.p.x,+s.p.q]]:[])]));
   try{return'z'+b64(new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))}catch{return'j'+b64(raw)}
 };
 const unpack=async c=>{
   if(c.length>6e4)return null;
   let u=un64(c.slice(1));
   if(c[0]=='z'){const r=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),P=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;if((n+=value.length)>3e5)return null;P.push(value)}u=new Uint8Array(await new Blob(P).arrayBuffer())}
-  const[n,b,o]=JSON.parse(new TextDecoder().decode(u));return proper({n,b,o});
+  const[n,b,o,p]=JSON.parse(new TextDecoder().decode(u));
+  return proper({n,b,o,p:Array.isArray(p)?{by:p[0],c:p[1],x:p[3],q:p[4],w:Object.fromEntries((Array.isArray(p[2])?p[2]:[]).filter(Array.isArray).map(([i,z,m])=>[i,[z,m]]))}:null});
 };
-const relink=async()=>{const s=sh();link='';if(!s)return;const c=await pack(s);if(s==sh())link=location.origin+location.pathname+'#s='+c}; // ready before the click, because Safari won't copy after a wait
+const relink=async()=>{const s=sh(),at=location.origin+location.pathname+'#s=';link='';if(!s)return;const c=await pack(s);if(s==sh())link=at+c}; // ready before the click, because Safari won't copy after a wait
 
 /* ---- the shelf ---- */
 const tone=(s,i,was)=>{const k=(i*3+(i/8|0))%TONES.length;return k==was?(k+3)%TONES.length:k};
@@ -102,18 +110,55 @@ const drawRank=s=>{
 <div><h2>Your order <small id="saved" aria-live="polite"></small></h2><ul>${s.o.map((i,k)=>`<li><input data-no="${i}" value="${k+1}" inputmode="numeric" aria-label="Number for ${esc(s.b[i][0])}">${name(s.b[i])}<span class="mv"><button data-mv="-1" data-of="${i}" aria-label="Move ${esc(s.b[i][0])} up"${k?'':' disabled'}>↑</button><button data-mv="1" data-of="${i}" aria-label="Move ${esc(s.b[i][0])} down"${k<n-1?'':' disabled'}>↓</button><button data-mv="0" data-of="${i}" aria-label="Take ${esc(s.b[i][0])} off the list">×</button></span></li>`).join('')||'<li>Nothing yet.</li>'}</ul></div></div>`;
 };
 const place=(i,to)=>{const s=sh();s.o=s.o.filter(x=>x!=i);if(to!=null)s.o.splice(Math.max(0,Math.min(s.o.length,to)),0,i);const ok=save();drawRank(s);$('saved').textContent=ok?'Saved':"This browser won't save it";relink()};
+/* ---- a page to keep or send, made by shelf-page.js ---- */
+const FONTS=new URL('../fonts/',document.querySelector('script[src*="shelf-page"]').src).href;
+const opts=src=>({words:{...words,noname:title({})},home:location.origin+location.pathname,src}),page=src=>scShelf.page(sh(),opts(src)),near=f=>FONTS+f+'.woff2';
+const size=()=>{const d=$('sheet').contentDocument;$('sheet').style.height=guest&&d?.body?d.documentElement.scrollHeight+'px':''};
+let sheet='',soon;
+const drawPage=again=>{ // after the first time only the words and colors change, so the preview keeps its place
+  const h=page(near),d=$('sheet').contentDocument,m=again&&d?.querySelector('.ranked');
+  if(m){const shut=d.querySelector('.tog')?.checked===false;d.documentElement.style.cssText=h.attr;m.outerHTML=h.body;if(shut&&d.querySelector('.tog'))d.querySelector('.tog').checked=false;size();return}
+  URL.revokeObjectURL(sheet);$('sheet').src=sheet=URL.createObjectURL(new Blob([h.html],{type:'text/html'}));
+};
+$('sheet').onload=()=>{size();$('sheet').contentDocument?.fonts?.ready.then(size)};
+const drawForm=s=>{
+  $('by').value=s.p.by;$('lead').value=s.p.x;$('credit').checked=!s.p.q;
+  $('colors').innerHTML=scShelf.COLORS.map((c,i)=>{const n=esc(words.colors.split('\n')[i]?.trim()||c[0]);return`<label title="${n}" style="--c:${c[1]};--d:${c[3]}"><input type="radio" name="color" value="${c[0]}" aria-label="${n}"${c[0]==s.p.c?' checked':''}><span></span></label>`}).join('');
+  $('says').innerHTML=s.o.map((i,n)=>{const[z,m]=s.p.w[i]||['',''],t=esc(s.b[i][0]);return`<li><details${z||m||!n?' open':''}><summary>${n+1}. ${t}</summary><input data-of="${i}" data-at="0" maxlength="60" value="${esc(z)}" placeholder="${esc(words.prize)}" aria-label="Prize for ${t}"><textarea data-of="${i}" data-at="1" maxlength="${NOTE}" rows="2" placeholder="${esc(words.note)}" aria-label="Note about ${t}">${esc(m)}</textarea></details></li>`}).join('');
+};
+const typed=()=>{clearTimeout(soon);soon=setTimeout(async()=>{if(view!='page')return;save();await relink();drawPage(true)},250)};
+$('say').onsubmit=e=>e.preventDefault();
+$('say').oninput=e=>{
+  const p=sh().p,x=e.target,i=x.dataset.of;
+  if(x==$('by'))p.by=clean(x.value,60);
+  else if(x==$('lead'))p.x=lines(x.value);
+  else if(x==$('credit'))p.q=!x.checked;
+  else if(x.name=='color')p.c=x.value;
+  else if(i!=null){const v=p.w[i]||['',''];v[x.dataset.at]=x.dataset.at=='1'?lines(x.value):clean(x.value,60);v[0]||v[1]?p.w[i]=v:delete p.w[i]}
+  typed();
+};
+const give=(blob,ext)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=(title(sh()).normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'My-shelf')+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
+$('save').onclick=async()=>{const f=await scShelf.fonts(FONTS,JSON.stringify([sh(),words]));give(new Blob([page(f).html],{type:'text/html'}),'.html')};
+$('block').onclick=async()=>{$('pmsg').innerHTML=await copy(page(near).block,'')?word('copiedblock'):"This browser wouldn't copy it."}; // to go inside a page or post that already exists
+$('print').onclick=()=>{$('sheet').contentWindow.focus();$('sheet').contentWindow.print()};
+$('plink').onclick=async()=>{$('pmsg').innerHTML=link&&await copy(link,'')?word(link.length>8e3?'longlink':'copiedpage'):"This browser wouldn't copy it."};
+$('done').onclick=()=>show('shelf');
+$('page').onclick=()=>{const s=sh();if(!guest&&!s.p){s.p=paper({},new Map).p;save()}show(view=='page'?'shelf':'page')};
+
 const draw=()=>{
   const s=view=='add'?null:sh(),ids=Object.keys(all);
-  $('add').hidden=view!='add';$('shelf').hidden=$('act').hidden=!s;$('tools').hidden=!s||!!guest;
+  $('add').hidden=view!='add';$('shelf').hidden=!s||view=='page';$('act').hidden=!s;$('make').hidden=!s||view!='page';$('title').hidden=!!guest&&view=='page';$('tools').hidden=!s||!!guest;
   const named=s||(fresh?null:sh());$('title').innerHTML=named&&(named.n||view=='shelf')?esc(title(named)):word('heading');
-  $('sub').innerHTML=!s?word('intro'):view=='rank'?word('ranking'):guest?word('guest'):`${s.b.length} ${s.b.length==1?'title':'titles'}`+(s.o.length?s.o.length<s.b.length?`, ${s.o.length} ranked`:', best first from the left':'. Not ranked yet');
+  $('sub').innerHTML=!s?word('intro'):view=='rank'?word('ranking'):view=='page'&&!guest?word('page'):guest?word('guest'):`${s.b.length} ${s.b.length==1?'title':'titles'}`+(s.o.length?s.o.length<s.b.length?`, ${s.o.length} ranked`:', best first from the left':'. Not ranked yet');
   if(!s)return;
   $('pick').hidden=ids.length<2||view=='rank';$('pick').innerHTML=ids.map(i=>`<option value="${i}">${esc(title(all[i]))}</option>`).join('');$('pick').value=cur;
   $('rank').textContent=view=='rank'?'Done':'Rank this list';$('rank').setAttribute('aria-pressed',view=='rank');$('edit').hidden=view=='rank';
-  $('act').hidden=view=='rank';$('mine').hidden=$('back').hidden=!guest;$('link').hidden=$('copy').hidden=$('new').hidden=$('del').hidden=!!guest;
+  $('act').hidden=view=='rank'||view=='page'&&!guest;$('say').hidden=$('pacts').hidden=!!guest;$('make').className=guest?'whole':'';
+  $('page').hidden=guest?!s.p:!s.o.length;$('page').textContent=guest?view=='page'?'See it on the shelf':'See the page':s.p?'Go to your page':'Make it a page';$('mine').hidden=$('back').hidden=!guest;$('link').hidden=$('copy').hidden=$('new').hidden=$('del').hidden=!!guest;
   if(guest)$('back').textContent=ids.length?'Back to your shelves':'Make a shelf of your own';
   $('del').textContent='Delete this shelf';$('msg').textContent='';$('url').hidden=true;
-  view=='rank'?drawRank(s):drawShelf(s);relink();
+  if(view=='page'){$('pmsg').textContent='';if(!guest)drawForm(s);relink().then(()=>view=='page'&&s==sh()&&drawPage())}
+  else{view=='rank'?drawRank(s):drawShelf(s);relink()}
 };
 const show=v=>{view=v;draw();if($('title').getBoundingClientRect().top<60)$('title').scrollIntoView({block:'start'})};
 const form=isNew=>{fresh=isNew;const s=isNew?null:sh();$('name').value=s?s.n:'';$('titles').value=s?asText(s.b):'';$('put').textContent=s?'Save the titles':'Put them on the shelf';$('cancel').hidden=!Object.keys(all).length;$('said').textContent='';lib=null;$('when').hidden=true;show('add')};
@@ -123,7 +168,7 @@ $('add').onsubmit=e=>{
   e.preventDefault();const got=parse($('titles').value),b=got.slice(0,MAX),n=clean($('name').value,60);
   if(!b.length){$('said').innerHTML=word('empty');$('titles').focus();return}
   if(fresh)keep({n,b,o:[]});
-  else{const s=sh(),now=b.map(key),same=([t])=>b.findIndex(r=>r[0].toLowerCase()==t.toLowerCase());s.o=[...new Set(s.o.map(i=>{const k=now.indexOf(key(s.b[i]));return k<0?same(s.b[i]):k}).filter(i=>i>=0))];s.n=n;s.b=b;save()} // titles that are still there keep their place, even with a corrected author
+  else{const s=sh(),now=b.map(key),same=([t])=>b.findIndex(r=>r[0].toLowerCase()==t.toLowerCase()),to=i=>{const k=now.indexOf(key(s.b[i]));return k<0?same(s.b[i]):k};s.o=[...new Set(s.o.map(to).filter(i=>i>=0))];if(s.p)s.p.w=Object.fromEntries(Object.entries(s.p.w).map(([i,v])=>[to(+i),v]).filter(([i])=>i>=0));s.n=n;s.b=b;save()} // titles that are still there keep their place and their notes, even with a corrected author
   show(sh().o.length?'shelf':'rank');
   if(got.length>MAX)$('sub').insertAdjacentText('afterbegin',`A shelf holds ${MAX} titles, so the last ${got.length-MAX} were left off. `);
 };
@@ -174,12 +219,12 @@ $('shelf').addEventListener('click',e=>{
   if(m){const i=+m.dataset.of,d=+m.dataset.mv;place(i,d?sh().o.indexOf(i)+d:null);document.querySelector(`[data-mv="${d}"][data-of="${i}"]:not(:disabled)`)?.focus()}
 });
 $('shelf').addEventListener('change',e=>{const i=e.target.dataset?.no;if(i==null)return;const n=parseInt(e.target.value,10);n>0?place(+i,n-1):drawRank(sh())});
-let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!=ww){ww=innerWidth;if(view=='shelf')drawShelf(sh())}});
+let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!=ww){ww=innerWidth;if(view=='shelf')drawShelf(sh());if(view=='page')size()}});
 document.fonts?.ready.then(fit);
 addEventListener('hashchange',()=>{if(/^#s=/.test(location.hash))location.reload()}); // a shared link opened while this page is already up
 
 const start=()=>cur?show('shelf'):form(true);
 let sent=window.scGuest;if(!sent)try{sent=sessionStorage.getItem(GUEST)}catch{}
-if(sent)unpack(sent).catch(()=>null).then(g=>{if(g){guest=g;show('shelf')}else{leave();start();$('sub').innerHTML=word('badlink')}});
+if(sent)unpack(sent).catch(()=>null).then(g=>{if(g){guest=g;show(g.p&&g.o.length?'page':'shelf')}else{leave();start();$('sub').innerHTML=word('badlink')}});
 else start();
 }

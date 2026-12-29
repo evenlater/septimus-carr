@@ -27,10 +27,22 @@
   </form>
  </div>
  <div class="in"><div id="shelf"></div>
-  <div class="act" id="act" hidden><button class="main" id="mine" hidden>Rank these myself</button><button class="main" id="link">Copy the link</button><button id="copy">Copy the list</button><button id="new">Start another shelf</button><button id="back" hidden>Back to your shelves</button><button id="del">Delete this shelf</button><p id="msg" aria-live="polite"></p><input id="url" readonly aria-label="Link to this shelf" hidden></div></div>
+  <div class="act" id="act" hidden><button class="main" id="mine" hidden>Rank these myself</button><button class="main" id="page" hidden>Make it a page</button><button id="link">Copy the link</button><button id="copy">Copy the list</button><button id="new">Start another shelf</button><button id="back" hidden>Back to your shelves</button><button id="del">Delete this shelf</button><p id="msg" aria-live="polite"></p><input id="url" readonly aria-label="Link to this shelf" hidden></div>
+  <div id="make" hidden>
+   <form id="say">
+    <div><label for="by" data-w="byline">{{ $w.byline | plainify }}</label><input id="by" maxlength="60" autocomplete="off"></div>
+    <div><label for="lead" data-w="opening">{{ $w.opening | plainify }}</label><textarea id="lead" rows="2" maxlength="1200"></textarea></div>
+    <fieldset><legend data-w="color">{{ $w.color | plainify }}</legend><div id="colors"></div></fieldset>
+    <div><p data-w="saysomething">{{ $w.saysomething | plainify }}</p><ol id="says"></ol></div>
+    <label class="tick"><input type="checkbox" id="credit"><span data-w="credit">{{ $w.credit | plainify }}</span></label>
+   </form>
+   <div class="pv"><div class="row" id="pacts"><button class="main" id="save">Download the page</button><button id="block">Copy the HTML</button><button id="print">Print or save as PDF</button><button id="plink">Copy the link</button><button id="done">Back to the shelf</button><p id="pmsg" aria-live="polite"></p></div>
+   <iframe id="sheet" title="The page" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+  </div></div>
 </div>
 </div>
 <script id="own-words" type="application/json">{{ $w | jsonify | safeJS }}</script>
 <script src="{{ "js/shelf-daily.js" | relURL }}"></script>
+<script src="{{ "js/shelf-page.js" | relURL }}"></script>
 <script src="{{ "js/shelf-yours.js" | relURL }}"></script>
 {{ end }}

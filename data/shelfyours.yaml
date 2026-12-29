@@ -51,3 +51,52 @@ copied: |-
 # before a shelf is deleted
 delete: |-
   Your shelf lives only in this browser. Once you delete it from the browser, it is gone and forgotten. Like last year's Oscar winners!
+
+# --- the page a reader can make from a ranked shelf ---
+# These are plain placeholders. Write over them.
+# above the boxes, while they make it
+page: |-
+  Your ranking as a page you can keep, send or put on your own site. Every box is optional.
+byline: |-
+  Your name
+opening: |-
+  An opening line or two
+color: |-
+  Color
+# the six colors, one to a line, in this order: pale purple, white, pale pink, pale blue, pale green, dark purple
+colors: |-
+  Lilac
+  White
+  Rose
+  Sky
+  Sage
+  Plum
+# above the list of titles, which open when clicked
+saysomething: |-
+  Click a title to give it a prize or a note.
+# the gray words in the empty boxes. No tags here
+prize: |-
+  A prize (Best ending)
+note: |-
+  A note
+# the checkbox that keeps or drops the line at the bottom of their page
+credit: |-
+  Say where it was made
+# after they press "Copy the HTML"
+copiedblock: |-
+  Copied. Paste it into the HTML of a page or post on your own site, and it will use your site's fonts. For a page that stands alone, download it instead.
+# after they copy the page's link
+copiedpage: |-
+  Your link has been copied. Anyone who opens it sees this page.
+# the same, when the notes make the link very long
+longlink: |-
+  Your link has been copied, but your notes have made it very long, and some apps cut long links short. Downloading the page and sending the file is safer.
+# on the page itself. No tags in these. NAME turns into their name
+rankedby: |-
+  Ranked by NAME
+shownotes: |-
+  Show notes
+alsoread: |-
+  Not ranked:
+madeat: |-
+  Made at septimuscarr.com/shelf/yours
