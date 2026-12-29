@@ -91,7 +91,7 @@ const look=async b=>{
   try{if(b.i)u=await tryImg(OL+'isbn/'+b.i+'-L.jpg?default=false');if(!u)u=await byTitle(b)}catch{}
   if(!u)return;b.c=u;
   document.querySelectorAll(`[data-board="${b.id}"]`).forEach(x=>x.outerHTML=`<img class="cv" src="${u}" alt="">`);
-  if((hov||pin)==b.id)drawDock();if(cart.includes(b.id))drawCart();
+  if((hov||pin)==b.id)drawDock();if(hov==b.id)drawPeek();if(cart.includes(b.id))drawCart();
 };
 const spine=(b,big,n,rib,k)=>{
   const essay=b.s=='essay',h=big?(phone()?196:276):essay?212:196,len=b.t.length,lines=len>52?3:len>25?2:1;
@@ -195,7 +195,10 @@ const placed=b=>(byYear()&&list().no(b)?`Number ${list().no(b)} in ${$('title').
 const drawPeek=()=>{
   const b=by[hov],P=$('peek'),s=b&&$('shelf').querySelector(`[data-id="${b.id}"]`);P.hidden=!s||view!='play'||wrapped()||g.shown;if(P.hidden)return;
   P.innerHTML=(b.c?`<img class="cv" src="${b.c}" alt="">`:`<span class="blank" data-board="${b.id}" style="${css(b)}">${esc(b.t)}</span>`)+`<span><b>${esc(b.t)}</b>${esc(b.a)}</span>`;look(b);
-  const r=s.getBoundingClientRect(),o=P.parentNode.getBoundingClientRect(),w=P.offsetWidth,h=P.offsetHeight,edge=8;
+  putPeek(s);const i=P.querySelector('img');if(i&&!i.complete)i.onload=()=>{if(hov==b.id&&s.isConnected)putPeek(s)}; // a cover that arrives late makes the card wider
+};
+const putPeek=s=>{
+  const P=$('peek'),r=s.getBoundingClientRect(),o=P.parentNode.getBoundingClientRect(),w=P.offsetWidth,h=P.offsetHeight,edge=8;
   P.style.left=Math.max(edge,Math.min(o.width-w-edge,r.left-o.left+r.width/2-w/2))+'px';
   P.style.top=(r.top-h-10>60?r.top-h-10:r.bottom+22)-o.top+'px'; // above the spine, or below it when the menu bar is in the way
 };
