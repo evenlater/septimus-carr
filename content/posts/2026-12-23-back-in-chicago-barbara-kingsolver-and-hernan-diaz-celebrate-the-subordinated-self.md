@@ -223,4 +223,4 @@ And having answered so I turn once more to those who sneer at this my city, and 
 Come and show me another city with lifted head singing so proud to be alive and coarse and strong and cunning.<br>
 <cite>Carl Sandburg, "Chicago"</cite></blockquote>
 
-<span type="gloss"><b>Editorial Note:</b> An earlier version of this essay incorrectly identified Greta Johnsen as an NPR podcaster. Johnsen is the host of the independently produced podcast Happy To Be Here. I apologize for the error.</span>
+<span class="gloss"><b>Editorial Note:</b> An earlier version of this essay incorrectly identified Greta Johnsen as an NPR podcaster. Johnsen is the host of the independently produced podcast Happy To Be Here. I apologize for the error.</span>
