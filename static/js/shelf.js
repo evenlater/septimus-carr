@@ -146,6 +146,7 @@ const text=()=>{
   const lists=view=='lists',es=cat=='essays';
   $('tab-play').setAttribute('aria-pressed',!lists);$('tab-lists').setAttribute('aria-pressed',lists);
   $('score').hidden=lists||wrapped();$('step').hidden=lists;$('tools').hidden=$('filters').hidden=!lists;$('act').hidden=lists;
+  $('which').hidden=!lists;$('title').classList.toggle('unseen',lists); // on the lists, the list picker is the heading; the words stay for screen readers
   if(lists){
     $('title').textContent=NAME[cat]+(cat=='new'&&yr?' in '+yr:'')+(when?', read in '+when:'');
     $('years').hidden=cat!='new'||ranking;$('shows').hidden=es||cat=='booker'||ranking;$('ord').hidden=$('q').hidden=$('as-table').hidden=ranking;
@@ -154,7 +155,7 @@ const text=()=>{
     if($('shows').dataset.o!=opts){$('shows').innerHTML=opts;$('shows').dataset.o=opts}
     $('shows').value=when?'r'+when:show;$('ord').value=ord;
     const n=list().L.length,r=ranks[cat].length;
-    $('sub').textContent=ranking?"To rank these books, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.":`${n} ${es?'essays':n==1?'title':'titles'}`+(r||show=='tbr'||show=='ref'?'':cat=='overall'?'. Not ranked overall yet, so sorted by list':'. Not ranked yet, so newest first');
+    $('sub').textContent=ranking?"To rank these books, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.":`${n} ${es?'essays':n==1?'title':'titles'}`+(when?' read in '+when:'')+(r||show=='tbr'||show=='ref'?'':cat=='overall'?'. Not ranked overall yet, so sorted by list':'. Not ranked yet, so newest first');
     $('rank').textContent=ranking?'Done':'Rank this list';$('rank').setAttribute('aria-pressed',ranking);
     return;
   }
@@ -189,6 +190,15 @@ const status=b=>{
 };
 const long=b=>b.np?'':b.p.toLocaleString()+(b.s=='essay'?' words':' pages');
 const placed=b=>(byYear()&&list().no(b)?`Number ${list().no(b)} in ${$('title').textContent}. `:'')+CATS.filter(([c])=>ranks[c].includes(b.id)).map(([c,n])=>`Number ${ranks[c].indexOf(b.id)+1} in ${n}`).join('. ');
+// Game 1, before the reveal: point at a spine to see its cover and author. It must not hint at whether Septimus has read the
+// book, so no essay picture and no dates. After the reveal the panel under the shelf takes over.
+const drawPeek=()=>{
+  const b=by[hov],P=$('peek'),s=b&&$('shelf').querySelector(`[data-id="${b.id}"]`);P.hidden=!s||view!='play'||wrapped()||g.shown;if(P.hidden)return;
+  P.innerHTML=(b.c?`<img class="cv" src="${b.c}" alt="">`:`<span class="blank" data-board="${b.id}" style="${css(b)}">${esc(b.t)}</span>`)+`<span><b>${esc(b.t)}</b>${esc(b.a)}</span>`;look(b);
+  const r=s.getBoundingClientRect(),o=P.parentNode.getBoundingClientRect(),w=P.offsetWidth,h=P.offsetHeight,edge=8;
+  P.style.left=Math.max(edge,Math.min(o.width-w-edge,r.left-o.left+r.width/2-w/2))+'px';
+  P.style.top=(r.top-h-10>60?r.top-h-10:r.bottom+22)-o.top+'px'; // above the spine, or below it when the menu bar is in the way
+};
 const drawDock=()=>{
   const b=by[hov||pin],ok=b&&(view=='lists'||(wrapped()?g.pick:g.shown)),D=$('dock');D.hidden=!ok||ranking;if(!ok)return;
   D.classList.toggle('fix',view=='lists');$('d-x').hidden=view!='lists';
@@ -209,7 +219,7 @@ const drawTable=()=>{
   $('t-h').textContent=$('title').textContent;
   $('t-b').innerHTML=R.map(b=>`<tr><td class="num">${no(b)??''}</td><td><b>${esc(b.t)}</b>${esc(b.a)}${b.cap?`<br><i class="cap">${b.s=='essay'?fmt(b.cap):esc(b.cap)}</i>`:''}${b.u&&b.s!='tbr'?`<br><a href="${b.u}" target="_blank" rel="noopener">${b.s=='essay'?'Read it':'Essay: '+esc(b.e)}</a>`:''}</td><td class="num">${b.y}</td><td class="num">${long(b)}</td><td>${esc(status(b))}</td><td>${b.s=='essay'?'':`<button data-cart="${b.id}">${cart.includes(b.id)?'In cart':'Add to cart'}</button>`}</td></tr>`).join('');
 };
-const all=()=>{tidy();text();drawNote();drawShelf();drawDock();drawCart()};
+const all=()=>{tidy();text();drawNote();drawShelf();drawDock();drawPeek();drawCart();if(view=='play'&&!wrapped())hand().forEach(look)};
 const best=()=>{const H=hand();return(H.find(b=>b.h&&b.c)||H.find(b=>b.h||b.c)||H[0]).id};
 const firstPin=()=>{tidy();pin=view=='lists'?(innerWidth>820&&!ranking?list().L[0]?.id||null:null):wrapped()?g.pick:g.shown?best():null;hov=null};
 
@@ -225,13 +235,16 @@ $('shelf').addEventListener('click',e=>{
   if(view=='play'&&wrapped()&&!g.pick){
     g.pick=pin=id; // unwraps it; the cart is only ever filled by the Add to cart button
     $('shelf').querySelectorAll('.g').forEach(x=>{x.classList.add('open');x.classList.toggle('pin',x==s)});text();drawDock();drawCart();return}
-  if(view=='play'&&!wrapped()&&!g.shown){read.has(id)?read.delete(id):read.add(id);s.setAttribute('aria-pressed',read.has(id));save();return}
+  if(view=='play'&&!wrapped()&&!g.shown){read.has(id)?read.delete(id):read.add(id);s.setAttribute('aria-pressed',read.has(id));save();if(!mouse){hov=read.has(id)?id:null;drawPeek()}return}
   pin=id;hov=null;$('shelf').querySelectorAll('.pin').forEach(x=>x.classList.remove('pin'));s.classList.add('pin');drawDock();
 });
-const over=(e,ok)=>{const s=e.target.closest('[data-id]');if(s&&ok(s)&&s.dataset.id!=hov){hov=s.dataset.id;drawDock()}};
+const over=(e,ok)=>{const s=e.target.closest('[data-id]');if(s&&ok(s)&&s.dataset.id!=hov){hov=s.dataset.id;drawDock();drawPeek()}};
+let mouse=true;addEventListener('pointerdown',e=>{mouse=e.pointerType=='mouse';if(!mouse&&!e.target.closest('#shelf')&&!$('peek').hidden){hov=null;drawPeek()}},true); // no hover on a phone: a tap shows the card, a tap elsewhere puts it away
 $('shelf').addEventListener('pointerover',e=>over(e,()=>e.pointerType=='mouse'));
 $('shelf').addEventListener('focusin',e=>over(e,s=>s.matches(':focus-visible')));
-$('shelf').addEventListener('pointerleave',()=>{if(hov){pin??=hov;hov=null;drawDock()}});
+$('shelf').addEventListener('pointerleave',e=>{if(hov&&e.pointerType=='mouse'){pin??=hov;hov=null;drawDock();drawPeek()}});
+$('shelf').addEventListener('focusout',()=>{if(!$('peek').hidden){hov=null;drawPeek()}});
+addEventListener('keydown',e=>{if(e.key=='Escape')$('peek').hidden=true});
 $('go').onclick=()=>{
   const next=wrapped()||g.shown; // moving to another game, so bring its heading back into view
   if(!wrapped()&&!g.shown){g.shown=true;const t=tally();t.you>t.him?g.you++:t.you<t.him?g.him++:g.draw++}
