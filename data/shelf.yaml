@@ -549,7 +549,7 @@ books:
     pages: 1157
     status: read
     finished: "2026-01-19"
-    isbn: "9780345802934"
+    isbn: "9780307476463"
     description: "Sacrifices its own moral seriousness on the altar of empty narrative stunt."
 
   - title: "Absolutely on Music"
@@ -694,6 +694,7 @@ books:
     pages: 168
     status: needed
     finished: "2026-10-06"
+    isbn: "9780060841959"
     type: nonfiction
     essay: "/posts/2026-11-23-madame-bovaries/"
     description: "A compendium of critical thought with the same accessible enthusiasm the author applies to his own novels."
@@ -851,6 +852,7 @@ books:
     year: 1986
     pages: 165
     status: unread
+    isbn: "9780060093747"
     type: nonfiction
 
   - title: "To the Lighthouse"
@@ -900,6 +902,7 @@ books:
     year: 1992
     pages: 214
     status: unread
+    isbn: "9780679767398"
     essay: "/posts/2026-09-21-abandoning-a-cat/"
 
   - title: "The Inner Voice"
@@ -949,12 +952,14 @@ books:
     year: 1958
     pages: 296
     status: unread
+    isbn: "9780141186696"
 
   - title: "The Rings of Saturn"
     author: "W.G. Sebald"
     year: 1995
     pages: 296
     status: unread
+    isbn: "9780811226158"
 
   - title: "Pale Fire"
     author: "Vladimir Nabokov"
@@ -980,6 +985,7 @@ books:
     year: 1967
     pages: 323
     status: unread
+    isbn: "9780060995058"
 
   - title: "A Very Long Engagement"
     author: "Sébastien Japrisot"
@@ -1017,6 +1023,7 @@ books:
     year: 1982
     pages: 353
     status: unread
+    isbn: "9780375718946"
     essay: "/posts/2026-09-21-abandoning-a-cat/"
 
   - title: "Mysteries of the Court of Louis Napoleon"
@@ -1064,6 +1071,7 @@ books:
     year: 2005
     pages: 441
     status: unread
+    isbn: "9781400097036"
 
   - title: "The Figure in the Carpet and other Stories"
     author: "Henry James"
