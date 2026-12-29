@@ -1,0 +1,129 @@
+# Septimus's own notes on his essays. A note shows when a reader clicks the essay on the shelf, and in the table view.
+# The introduction above the whole list is "essays" in shelfnotes.yaml. The order is "essays" in shelfranks.yaml.
+#
+# Write on the lines under an essay and start each line with two spaces. Apostrophes and quotation marks are fine there.
+# Leave an essay blank and nothing shows. Tags that work: <b> <i> <em> <strong> <u>. Example:
+#
+#   /posts/2026-03-18-six-chekhovs/: |   # Six Chekhovs
+#     Your first line.
+#     Your second line.
+#
+# A new essay needs an entry of its own: copy one, change the address and leave the | where it is.
+
+/posts/2026-01-19-1q84/: |   # Wrestling with Murakami’s "1Q84"
+
+
+/posts/2026-02-19-what-we-can-know/: |   # Who Cares About These Awful People?
+
+
+/posts/2026-02-22-biographers-tale/: |   # "The Biographer's Tale" Is Not Your "Possession"
+
+
+/posts/2026-02-27-lisbon-traviata/: |   # Opera as Obsession
+
+
+/posts/2026-03-14-hardboiled/: |   # Splitting the Baby
+
+
+/posts/2026-03-18-six-chekhovs/: |   # Six Chekhovs
+
+
+/posts/2026-03-22-green-and-trembling/: |   # Mapping Dual Injustices in "We Are Green And Trembling"
+
+
+/posts/2026-03-28-year-without-a-summer-1816/: |   # Laying Blame for 'The Year Without Summer'
+
+
+/posts/2026-04-02-clockwork/: |   # Not About Newton
+
+
+/posts/2026-04-14-pulphead/: |   # Sleeping Through the Alarm
+
+
+/posts/2026-04-15-after-dark/: |   # Defying the Caveman Brain "After Dark"
+
+
+/posts/2026-04-21-emperor-galilean/: |   # Henrik Ibsen and the Two Christianities
+
+
+/posts/2026-04-27-rougons/: |   # Émile Zola Survives the Allure of the DNF Sirens
+
+
+/posts/2026-05-13-onegin/: |   # Pushkin Versus Tchaikovsky
+
+
+/posts/2026-05-20-god-help-the-child/: |   # In Defense of Latter Morrison
+
+
+/posts/2026-05-29-risotto-night/: |   # Queen of the Risotto Night at Verdi’s
+
+
+/posts/2026-06-09-hornby-frayn/: |   # Shallow Lads and Narcissistic Dons
+
+
+/posts/2026-06-19-bella-vita-brutta-morte-a-pandemic-haunted-opera/: |   # Bella Vita, Brutta Morte—A Pandemic-Haunted Opera
+
+
+/posts/2026-07-01-stoppard/: |   # Commemorating the Commemoration of Sir Tom Stoppard
+
+
+/posts/2026-07-06-dylan-thompson/: |   # Bob Dylan, Richard Thompson, and the Marital Therapy of Memoir
+
+
+/posts/2026-07-12-romola/: |   # Frumsplaining to George Eliot
+
+
+/posts/2026-07-21-brahms/: |   # Singing Brahms His Own Lullaby
+
+
+/posts/2026-07-27-poisonwood-ambassadors/: |   # The Poisonwood Ambassadors
+
+
+/posts/2026-08-07-floating-commendatore/: |   # Ishiguro & Murakami Float Ideas on the River of Metaphor
+
+
+/posts/2026-08-14-de-kretser-batuman/: |   # A Tale Told by an "Idiot", Full of "Theory & Practice"—What Does it Signify?
+
+
+/posts/2026-09-09-mrs-gaskell-and-the-mysterious-case-of-george-eliot/: |   # Mrs. Gaskell and the Mysterious Case of George Eliot’s Sudden Genius
+
+
+/posts/2026-09-15-john-of-john/: |   # The Mounting Cost of Staying in Douglas Stuart’s "John of John"
+
+
+/posts/2026-09-21-abandoning-a-cat/: |   # Haruki Murakami Reveals the Reality Behind His Magic
+
+
+/posts/2026-10-06-ply-partita-review/: |   # The Lost Self in "Partita" and "Ply"
+
+
+/posts/2026-10-25-imprecise-peculiarity-at-the-end-of-everything/: |   # Imprecise Peculiarity and Painstaking Banality at "The End of Everything"
+
+
+/posts/2026-10-31-elizabeth-strout-tries-the-patience-of-everyday-saints/: |   # Elizabeth Strout Tries the Patience of Everyday Saints
+
+
+/posts/2026-11-06-black-bag/: |   # The Alphas, Betas, and Gammas of Masculinity in "Black Bag"
+
+
+/posts/2026-11-07-may-we-feed-the-king/: |   # The Poet as Novelist and Historian in "May We Feed the King"
+
+
+/posts/2026-11-09-disappearers-marlon-james/: |   # Is "The Disappearers" the "Beloved" of the Gay Experience?
+
+
+/posts/2026-11-09-john-of-john-booker-win/: |   # Staying is "The Longest Journey" in "John of John"
+
+
+/posts/2026-11-23-madame-bovaries/: |   # Three Madames Bovary Who Failed to Read the Source Material
+
+
+/posts/2026-12-02-false-impressions-in-zolas-l%C5%93uvre/: |   # False Impressions in Émile Zola’s "L’Œuvre"
+
+
+/posts/2026-12-19-nick-hornby-cash-out-leicester-chicago-cubs/: |   # Hornby’s "Cash Out" Captures the Grandiose Ephemerality of Championships
+
+
+/posts/2026-12-23-back-in-chicago-barbara-kingsolver-and-hernan-diaz-celebrate-the-subordinated-self/: |   # Back in Chicago, Kingsolver and Diaz Celebrate the Subordinated Self
+
+
