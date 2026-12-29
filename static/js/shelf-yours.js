@@ -164,11 +164,17 @@ const show=v=>{view=v;draw();if($('title').getBoundingClientRect().top<60)$('tit
 const form=isNew=>{fresh=isNew;const s=isNew?null:sh();$('name').value=s?s.n:'';$('titles').value=s?asText(s.b):'';$('put').textContent=s?'Save the titles':'Put them on the shelf';$('cancel').hidden=!Object.keys(all).length;$('said').textContent='';lib=null;$('when').hidden=true;show('add')};
 
 /* ---- buttons ---- */
+const typo=(a,b)=>{ // is b the same title as a with a slip corrected? A different number means a different book
+  a=a.toLowerCase();b=b.toLowerCase();if(a.replace(/\D/g,'')!=b.replace(/\D/g,''))return false;
+  let D=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const N=[i];for(let j=1;j<=b.length;j++)N[j]=Math.min(D[j]+1,N[j-1]+1,D[j-1]+(a[i-1]!=b[j-1]));D=N}
+  return D[b.length]<=Math.max(a.length,b.length)/5;
+};
 $('add').onsubmit=e=>{
   e.preventDefault();const got=parse($('titles').value),b=got.slice(0,MAX),n=clean($('name').value,60);
   if(!b.length){$('said').innerHTML=word('empty');$('titles').focus();return}
   if(fresh)keep({n,b,o:[]});
-  else{const s=sh(),now=b.map(key),same=([t])=>b.findIndex(r=>r[0].toLowerCase()==t.toLowerCase()),to=i=>{const k=now.indexOf(key(s.b[i]));return k<0?same(s.b[i]):k};s.o=[...new Set(s.o.map(to).filter(i=>i>=0))];if(s.p)s.p.w=Object.fromEntries(Object.entries(s.p.w).map(([i,v])=>[to(+i),v]).filter(([i])=>i>=0));s.n=n;s.b=b;save()} // titles that are still there keep their place and their notes, even with a corrected author
+  else{const s=sh(),now=b.map(key),same=([t])=>b.findIndex(r=>r[0].toLowerCase()==t.toLowerCase()),at=s.b.map(r=>{const k=now.indexOf(key(r));return k<0?same(r):k}),to=i=>at[i];s.b.forEach((r,i)=>{if(at[i]<0)at[i]=b.findIndex((x,k)=>!at.includes(k)&&typo(r[0],x[0]))});s.o=[...new Set(s.o.map(to).filter(i=>i>=0))];if(s.p)s.p.w=Object.fromEntries(Object.entries(s.p.w).map(([i,v])=>[to(+i),v]).filter(([i])=>i>=0));s.n=n;s.b=b;save()} // titles that are still there keep their place and their notes, even with a corrected author or a small fix to the title
   show(sh().o.length?'shelf':'rank');
   if(got.length>MAX)$('sub').insertAdjacentText('afterbegin',`A shelf holds ${MAX} titles, so the last ${got.length-MAX} were left off. `);
 };
