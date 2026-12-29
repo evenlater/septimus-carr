@@ -10,6 +10,8 @@ scShelf.tones(ALL);
 const css=(b,k=b.tone)=>{const[c,t,r]=TONES[k];return`--c:${c};--t:${t};--r:${r}`};
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Septimus's notes may use <b> <i> <em> <strong> <u>; any other tag shows as typed
+const fmt=s=>esc(s).replace(/&#60;(\/?(?:b|i|em|strong|u))&#62;/gi,'<$1>');
 const shop=b=>b.i&&!b.ns?'https://bookshop.org/book/'+b.i:'https://bookshop.org/search?keywords='+encodeURIComponent(b.t+' '+b.a.replace(/^on /,''));
 const press=(box,at,v)=>box.querySelectorAll(`[${at}]`).forEach(x=>x.setAttribute('aria-pressed',x.getAttribute(at)==v));
 const phone=()=>innerWidth<560;
@@ -192,7 +194,7 @@ const drawDock=()=>{
   D.classList.toggle('fix',view=='lists');$('d-x').hidden=view!='lists';
   look(b);const alt=esc(b.t),es=b.s=='essay',pl=placed(b);
   $('d-pics').innerHTML=(b.h?`<img class="hero" src="${b.h}" alt="Essay image for ${alt}">`:'')+(b.c?`<img class="cov" src="${b.c}" alt="Cover of ${alt}">`:'')||`<div class="blank" style="${css(b)}">${alt}</div>`;
-  $('d-text').innerHTML=`<h2>${alt}</h2><p>${esc(b.a)}${es?'':', '+b.y+(b.tr?'. Translated by '+esc(b.tr):'')}. ${long(b)}</p>`.replace(/([?!.])\. /,'$1 ')+`<p class="st">${esc(status(b)+(pl?'. '+pl:''))}</p>`+(b.cap?`<p class="cap">${esc(b.cap)}</p>`:'')+(b.u&&!es?`<p><a href="${b.u}" target="_blank" rel="noopener">${b.s=='tbr'?'Same author':'Essay'}: ${esc(b.e)}</a></p>`:'');
+  $('d-text').innerHTML=`<h2>${alt}</h2><p>${esc(b.a)}${es?'':', '+b.y+(b.tr?'. Translated by '+esc(b.tr):'')}. ${long(b)}</p>`.replace(/([?!.])\. /,'$1 ')+`<p class="st">${esc(status(b)+(pl?'. '+pl:''))}</p>`+(b.cap?`<p class="cap${es?' mine':''}"${es?' tabindex="0"':''}>${es?fmt(b.cap):esc(b.cap)}</p>`:'')+(b.u&&!es?`<p><a href="${b.u}" target="_blank" rel="noopener">${b.s=='tbr'?'Same author':'Essay'}: ${esc(b.e)}</a></p>`:'');
   $('d-do').innerHTML=es?`<a href="${b.u}" target="_blank" rel="noopener">Read the essay</a>`:`<button class="main" data-cart="${b.id}">${cart.includes(b.id)?'Remove from cart':'Add to cart'}</button>`+(view=='lists'&&!b.out?`<button data-read="${b.id}" aria-pressed="${read.has(b.id)}">I've read it</button>`:'')+`<a href="${esc(shop(b))}" target="_blank" rel="noopener">Bookshop.org</a>`;
 };
 const drawCart=()=>{
@@ -205,7 +207,7 @@ const drawTable=()=>{
   const{L,no}=list();let R=[...L];
   if(tsort){const[k,d]=tsort,v=b=>k=='rank'?no(b)??999:k=='t'?b.t.replace(/^(The|A|An) /,''):b[k];R.sort((a,b)=>(v(a)>v(b)?1:v(a)<v(b)?-1:0)*d)}
   $('t-h').textContent=$('title').textContent;
-  $('t-b').innerHTML=R.map(b=>`<tr><td class="num">${no(b)??''}</td><td><b>${esc(b.t)}</b>${esc(b.a)}${b.cap?`<br><i>${esc(b.cap)}</i>`:''}${b.u&&b.s!='tbr'?`<br><a href="${b.u}" target="_blank" rel="noopener">${b.s=='essay'?'Read it':'Essay: '+esc(b.e)}</a>`:''}</td><td class="num">${b.y}</td><td class="num">${long(b)}</td><td>${esc(status(b))}</td><td>${b.s=='essay'?'':`<button data-cart="${b.id}">${cart.includes(b.id)?'In cart':'Add to cart'}</button>`}</td></tr>`).join('');
+  $('t-b').innerHTML=R.map(b=>`<tr><td class="num">${no(b)??''}</td><td><b>${esc(b.t)}</b>${esc(b.a)}${b.cap?`<br><i class="cap">${b.s=='essay'?fmt(b.cap):esc(b.cap)}</i>`:''}${b.u&&b.s!='tbr'?`<br><a href="${b.u}" target="_blank" rel="noopener">${b.s=='essay'?'Read it':'Essay: '+esc(b.e)}</a>`:''}</td><td class="num">${b.y}</td><td class="num">${long(b)}</td><td>${esc(status(b))}</td><td>${b.s=='essay'?'':`<button data-cart="${b.id}">${cart.includes(b.id)?'In cart':'Add to cart'}</button>`}</td></tr>`).join('');
 };
 const all=()=>{tidy();text();drawNote();drawShelf();drawDock();drawCart()};
 const best=()=>{const H=hand();return(H.find(b=>b.h&&b.c)||H.find(b=>b.h||b.c)||H[0]).id};
@@ -214,8 +216,8 @@ const firstPin=()=>{tidy();pin=view=='lists'?(innerWidth>820&&!ranking?list().L[
 /* ---- notes above each list and at the foot of the page, from data/shelfnotes.yaml; blank ones stay hidden ---- */
 const slotNow=()=>view=='play'?'play':show=='ref'?'needed':show=='tbr'&&cat!='essays'&&cat!='booker'?'tbr':cat;
 // "ranked" shows on every ranked list, but only while the books really do run best first from the left
-const rankedNote=()=>words.ranked&&!words[cat]&&view=='lists'&&cat!='essays'&&(show=='read'||show=='both')&&ord=='rank'&&ranks[cat].length?`<p>${esc(words.ranked)}</p>`:'';
-const drawNote=()=>{const put=(el,k)=>{el.innerHTML=k!='about'&&ranking?'':(el.id=='note'?rankedNote():'')+(words[k]?`<p>${esc(words[k])}</p>`:'');el.hidden=!el.innerHTML};put($('note'),slotNow());put($('about'),'about');$('foot').hidden=!words.about};
+const rankedNote=()=>words.ranked&&!words[cat]&&view=='lists'&&cat!='essays'&&(show=='read'||show=='both')&&ord=='rank'&&ranks[cat].length?`<p>${fmt(words.ranked)}</p>`:'';
+const drawNote=()=>{const put=(el,k)=>{el.innerHTML=k!='about'&&ranking?'':(el.id=='note'?rankedNote():'')+(words[k]?`<p>${fmt(words[k])}</p>`:'');el.hidden=!el.innerHTML};put($('note'),slotNow());put($('about'),'about');$('foot').hidden=!words.about};
 
 $('cats').innerHTML=CATS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
 $('shelf').addEventListener('click',e=>{
