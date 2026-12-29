@@ -6,21 +6,20 @@
  <div class="in">
   <div class="head"><div class="row"><button id="tab-play" aria-pressed="true">Games</button><button id="tab-lists" aria-pressed="false">Ranked Lists</button><a class="tab" href="{{ "/shelf/yours/" | relURL }}">Your Shelf</a><button id="tab-cart">Cart: 0</button></div></div>
   <div class="bar">
-   <div><p id="step" class="step"></p><h1 id="title">Let's compare bookshelves!</h1><p id="sub">Septimus owns all of these books. Some he's read, and some continue to haunt him in his sleep. Click the spines of the ones you've read, and let's see which of us is well read and which will continue to flagellate himself for wasting valuable childhood reading time on <i>Groo the Wanderer</i> comics.</p></div>
+   <div><p id="step" class="step"></p><h1 id="title">Let's compare bookshelves!</h1><div class="which" id="which" hidden><label for="cats">Select list:</label><select id="cats"></select></div><p id="sub">Septimus owns all of these books. Some he's read, and some continue to haunt him in his sleep. Click the spines of the ones you've read, and let's see which of us is well read and which will continue to flagellate himself for wasting valuable childhood reading time on <i>Groo the Wanderer</i> comics.</p></div>
    <div class="score" id="score"><span><b id="s-you">0</b>You</span><span><b id="s-him">0</b>Septimus</span><span><b id="s-draw">0</b>Draws</span></div>
    <div class="row" id="tools" hidden><button id="as-table">See it as a table</button><button id="rank">Rank this list</button></div>
   </div>
   <div id="note" class="note" hidden></div>
   <div class="filters" id="filters" hidden>
-   <div class="row"><select id="cats" aria-label="List"></select>
-    <select id="years" aria-label="Year released"><option value="">Released any year</option><option value="2025">Released in 2025</option><option value="2026">Released in 2026</option><option value="2027">Released in 2027</option></select>
+   <div class="row"><select id="years" aria-label="Year released"><option value="">Released any year</option><option value="2025">Released in 2025</option><option value="2026">Released in 2026</option><option value="2027">Released in 2027</option></select>
     <select id="shows" aria-label="Show"></select>
     <select id="ord" aria-label="Order"><option value="rank">By rank</option><option value="p">By length</option><option value="d">By date finished</option><option value="y">By year published</option></select>
     <input id="q" type="search" placeholder="Title or author" aria-label="Search this list by title or author"></div>
   </div>
  </div>
 
- <div class="in"><div class="shelf" id="shelf"></div>
+ <div class="in stage"><div class="shelf" id="shelf"></div><div class="peek" id="peek" aria-hidden="true" hidden></div>
   <div class="act" id="act"><button class="main" id="go">Reveal</button><p id="msg" aria-live="polite" aria-atomic="true"></p></div></div>
 </div>
 
