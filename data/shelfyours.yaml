@@ -19,22 +19,22 @@ hint: |-
 years: |-
   Select a year
 goodreads: |-
-  On Goodreads? On a computer, <a href="https://www.goodreads.com/review/import">open their export page</a> and download your library file, then choose it here. You can bring in everything you've marked as read, or just one year.
+  Perhaps you, like <a href="https://www.goodreads.com/user/show/186362129-septimus-carr" target="_blank">Septimus Carr</a>, are a Goodreads user. If so, you can user Your Shelf to <b>rank your imported GR books</b>! On a computer, <a href="https://www.goodreads.com/review/import">open their export page</a> and download your library file, then choose it here. You can bring in everything you've marked as read, or just one year.
 privacy: |-
-  Your list stays in this browser. Nobody will see, sell or, as in our case, care about your data. When Silicon Valley tries to sell <i>our</i> data, they receive boiler plate rejection letters. <i>Adjusts tie.</i> No respect, I tell ya!
+  Your list stays in this browser. Nobody will see, sell, or (in our case) care about your data. When Silicon Valley tries to sell <i>our</i> data, they receive boiler plate rejection letters. <i>Adjusts tie.</i> No respect, I tell ya!
 
   If you click our "Copy the link" button, you get a link that contains your data. That's what feeds the pretty bookshelf you get on this site. Nothing is saved.
 
 # --- only sometimes ---
 # while someone is ranking
 ranking: |-
-  To rank these titles, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.
+  To rank these titles, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; this is not Calvinism.
 # when someone opens a shared shelf
 guest: |-
-  This shelf belongs to one of our readers. It has nothing to do with Septimus Carr's lists.
+  I'm Septimus Carr, and I approved this shelf. But it belongs to one of my readers. 
 # when a shared link is broken
 badlink: |-
-  That link is incomplete, so its shelf can't be shown. Ask for it again, or make one of your own.
+  Uh-uh. That link isn’t valid. Try again!
 # when they press the gold button with no titles
 empty: |-
   Come on, enter <i>something!</i>
@@ -56,13 +56,13 @@ delete: |-
 # These are plain placeholders. Write over them.
 # above the boxes, while they make it
 page: |-
-  Your ranking as a page you can keep, send or put on your own site. Every box is optional.
+  Publish your list in glorious Technicolor! Create HTML you can paste to your own site! The only limit is your imagination! And our website design!
 byline: |-
   Your name
 opening: |-
-  An opening line or two
+  Introduce your list. Explain the items! Explain your choices! You got a lot of ‘splaining to do!
 color: |-
-  Color
+  Pick a color scheme. Try not to emulate the drapes in "The Sound of Music."
 # the six colors, one to a line, in this order: pale purple, white, pale pink, pale blue, pale green, dark purple
 colors: |-
   Lilac
@@ -73,24 +73,24 @@ colors: |-
   Plum
 # above the list of titles, which open when clicked
 saysomething: |-
-  Click a title to give it a prize or a note.
+  Write some text about this choice. 
 # the gray words in the empty boxes. No tags here
 prize: |-
-  A prize (Best ending)
+  Award a prize (e.g., "Funniest e.g.")
 note: |-
-  A note
+  A note on this selection. 
 # the checkbox that keeps or drops the line at the bottom of their page
 credit: |-
-  Say where it was made
+  Credit Septimus. Or don’t. It’s your choice, but we are petty and well-connected.
 # after they press "Copy the HTML"
 copiedblock: |-
-  Copied. Paste it into the HTML of a page or post on your own site, and it will use your site's fonts. For a page that stands alone, download it instead.
+  Copied. Now just drop this HTML into a post or page on a website of your choice! The neat thing is that it will adopt your site's fonts. Not that you can beat plum and gold.
 # after they copy the page's link
 copiedpage: |-
   Your link has been copied. Anyone who opens it sees this page.
 # the same, when the notes make the link very long
 longlink: |-
-  Your link has been copied, but your notes have made it very long, and some apps cut long links short. Downloading the page and sending the file is safer.
+  Your link has been copied, but your notes have made it very long, and some apps cut long links short. Experiment like Pola the Scientist in Hernan Diaz's "Ply.'
 # on the page itself. No tags in these. NAME turns into their name
 rankedby: |-
   Ranked by NAME

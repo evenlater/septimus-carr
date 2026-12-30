@@ -221,6 +221,7 @@ books:
     status: read
     finished: "2026-08-26"
     isbn: "9780241972038"
+    cover: "/img/shelf/a_month_in_the_country_cover.jpg"
     description: "Reveals the double-sided coin of judgment and grace through the opposed perspectives of apostle and apostate."
 
   - title: "The Things We Never Say"
@@ -325,6 +326,7 @@ books:
     status: read
     finished: "2026-05-17"
     isbn: "9780671742928"
+    cover: "/img/shelf/the_bluest_eye_cover.jpg" 
     description: "Formal inventiveness, heightened lyrical expressiveness, and raw power in a slim volume."
 
   - title: "Yevgeny Onegin"
@@ -549,7 +551,7 @@ books:
     pages: 1157
     status: read
     finished: "2026-01-19"
-    isbn: "9780307476463"
+    isbn: "0345802934"
     description: "Sacrifices its own moral seriousness on the altar of empty narrative stunt."
 
   - title: "Absolutely on Music"
