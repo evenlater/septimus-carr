@@ -6,9 +6,9 @@ draft: false
 feature: false
 categories: ["Notes"]
 authors: ["Septimus Carr"]
-image: "\img\oprah_good_version.png"
-imageMobile: "\img\oprah_good_version.png"
-imageHero: "\img\oprah_good_version.png"
+image: "/img/oprah_good_version.png"
+imageMobile: "/img/oprah_good_version.png"
+imageHero: "/img/oprah_good_version.png"
 imageFit: ""
 imagePosition: "Top"
 imageAlt: ""
