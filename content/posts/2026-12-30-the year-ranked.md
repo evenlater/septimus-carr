@@ -1,6 +1,6 @@
 ---
-title: "And you get a ballot! And you get a ballot!" — 2026, a Year in Review" 
-subtitle: "In which Septimus learns that other people like to rank things, too. If that's you, you're going to love this one."
+title: "\"And you get a ballot! And you get a ballot!\" — 2026, a Year in Review" 
+subtitle: "In which Septimus learns that other people like to rank things, too."
 date: 2026-12-30
 draft: false
 feature: false
