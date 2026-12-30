@@ -13,6 +13,7 @@ imageFit: ""
 imagePosition: "Top"
 imageAlt: ""
 photoCredit: 'Composite by Septimus Carr in Canva. Photo courtesy Harpo Productions.'
+links:
   substack: ""
   medium: ""
 ---
