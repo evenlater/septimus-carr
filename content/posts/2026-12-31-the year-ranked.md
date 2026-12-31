@@ -443,9 +443,9 @@ I was the sole presenter at the Korfy Awards, which were hastily revealed to an 
 <img src="/img/ballot.jpg" alt="A photo of an original Korfy Award ballot." width="600" style="display: block; margin: 0 auto;"><br>
 <span class="gloss">Photo by Septimus Carr. An original Korfy Award ballot. If you don’t want to do it, don’t.</span>
 
-Today’s show, and the past blogural year, were made possible by my twin brother, who reads more of my words than anyone should have to, as does my father. Thanks also to Stuart Chase at The Parallel and the editors at Counter Arts, Music For Thought, Age of Empathy, The Howling Owl, and Books Are Our Superpower. Big shout-out to the four Substack subscribers I pay to read this stuff, and to anyone on any platform who has taken time to glance it. This year and the coming year have and will be more interesting for the generosity of Angela Rose and Kathryn Zuckerman at Knopf, Gabby Nugent at Riverhead Books, Lindsay Prevette at Harper, and Elena Hershey at Doubleday & Pantheon. Also Alexander Attea, Louise Yingduo Liu, and Nicole Rizzo Quintos. Relax. I’m not ranking any of them.
+Today’s show, and the past blogural year, were made possible by my twin brother, who reads more of my words than anyone should have to, as does my father. Thanks also to Stuart Chase at The Parallel and the editors at Counter Arts, Music For Thought, Age of Empathy, The Howling Owl, and Books Are Our Superpower. This year and the coming year have and will be more interesting for the generosity of Angela Rose and Kathryn Zuckerman at Knopf, Gabby Nugent at Riverhead Books, Lindsay Prevette at Harper, and Elena Hershey at Doubleday & Pantheon. Also Alexander Attea, Louise Yingduo Liu, and Nicole Rizzo Quintos. Relax. I’m not ranking any of them.
 
-If you rank, rank responsibly. And please consider using the easy and fun ranking interface at https://septimuscarr.com/shelf/yours/ for all your New Years ranking fun. You can even export your Goodreads list, paste it into my site, and use my easy and fun interface to rank. More on this below if you’re interested.
+If you rank, rank responsibly. And please consider using the easy and fun ranking interface at https://septimuscarr.com/shelf/yours/ for all your New Years ranking fun. You can even export your Goodreads list and paste it into my site, which will not ever retain any data at all. Your Shelf is part of <a href="https://septimuscarr.com/shelf/" target="_blank"><b>Septimus’s Shelf.</b></a>, which also features games, my rankings, and a great way to buy the books you learn about from me. All sales go through <a href="https://bookshop.org" target="_blank">Bookshop.org</a>, which supports independent booksellers.
 
 Any resemblance to actual persons, living or dead, events or localities is entirely coincidental. Some names are identifiably real, but the personalities are not intended as faithful representations of the originals, or even good writing. 
 
@@ -454,21 +454,6 @@ Thanks, as always, to my editor on Medium’s Counter Arts, Ms. Sadie Seroxcat. 
 >No fair! I’m putting you in <em>Last Place!!!</em>
 
 I’m Septimus Carr. Back next year with more stories of *This Ranking Life.*
-
-
-*Two more things. First, my* Top Ten Reads of 2026 Overall *appear below for anyone who is interested. Second, to celebrate the New Year, I'd like to call your attention to a new public service offered free of charge by Septimus Carr.*
-
-*My website now includes *<a href="https://septimuscarr.com/shelf/" target="_blank"><b>Septimus’s Shelf.</b></a> *All of the rankings on this page were created there, and you can view endless ranking combinations of my reading and writing there. Lucky you.*
-
-*You can also play games based on my personal bookshelves and essays.*
-
-*You can shop for books there. Just put your favorites in your cart and click the link to* <a href="https://bookshop.org" target="_blank">Bookshop.org</a>, *which sends profits to independent booksellers. We'll even keep track of your page count.*
-
-*I am especially pleased to introduce *<a href="https://septimuscarr.com/shelf/yours/" target="_blank"><b>Your Shelf</b></a>. *It merges my nocturnal blog life with my daytime identity, that of a mild-mannered software developer with SQL skillz. You may have about as much interest in my year-end sorting of the books I’ve read as you have in the chemical composition of my flop sweat. (Sodium, Potassium, Calcium, and Magnesium. Ha. Now you know anyway.)*
-
-*But maybe you want a slick and simple graphical interface to help you rank your Goodreads books for the year. Or the movies you saw this year. Or your Star Wars figure collection. Or maybe you’re dying to rank the epigraphs you use to introduce your essays! Then print as PDF, HTML, or simply HTML code and plunk it into your website as I have done here.*
-
-*Again, there is no charge for these things, and it is the easiest and most fun way on the internet to rank!*
 
 <style>
 .ranked{color:var(--ink);background:var(--page);font-size:19px;line-height:1.5;font-family:inherit;text-align:left;-webkit-text-size-adjust:100%}
