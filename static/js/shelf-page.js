@@ -3,6 +3,8 @@
 //                                 paste into a page or post that already exists: it takes that site's fonts, every rule
 //                                 in it starts with .ranked, and it has no blank lines, which would break it in Markdown.
 //                                 Neither has any scripts.
+//   scShelf.post(shelf, options)  the same list as {html, text}, for editors like Substack's and Medium's: no colors, only bold, italics and links
+//   scShelf.pictures(shelf, options, fonts)  the same list as PNG pictures, ten or so titles to each: [{from, to, blob}]
 //   scShelf.fonts(address, page)  the fonts that page needs, ready to go inside it
 // Colors are here; words are in data/shelfyours.yaml.
 {
@@ -137,6 +139,41 @@ ${faces(o.src)}
 </body>
 </html>
 `};
+};
+
+scShelf.post=(s,o)=>{
+  const w=o.words,p=s.p||{},by=byline(s,w),rest=left(s);
+  const html=`<h2>${esc(s.n||w.noname)}</h2>${by?`<p><em>${line(by)}</em></p>`:''}${text(p.x)}`+s.o.map((i,n)=>{
+    const[t,a]=s.b[i],[z,m]=say(s,i);return`<p><strong>${n+1}. ${esc(t)}</strong>${a?', '+esc(a):''}${z?` <em>(${line(z)})</em>`:''}</p>${text(m)}`}).join('')
+    +(rest.length?`<p><strong>${esc(w.alsoread)}</strong> ${esc(rest.join('; '))}</p>`:'')+(p.q?'':`<p><a href="${esc(o.home)}">${esc(w.madeat)}</a></p>`);
+  const d=new DOMParser().parseFromString(html.replace(/<br>/g,'\n'),'text/html');
+  return{html,text:[...d.body.children].map(e=>e.textContent).join('\n\n')};
+};
+
+/* Pictures: the page is laid out in a hidden frame to find its height, then drawn by the browser itself, by way of an SVG */
+const WIDE=600,SHARP=2.5,EACH=10; // narrow, so the words are still readable when a phone shrinks the picture
+const draw=async(ranked,css)=>{
+  const f=document.createElement('iframe');f.style.cssText=`position:fixed;left:-9999px;top:0;width:${WIDE}px;height:600px;border:0;visibility:hidden`;f.setAttribute('sandbox','allow-same-origin');
+  f.srcdoc=`<!DOCTYPE html><style>body{margin:0}${css}</style>${ranked.outerHTML}`;
+  await new Promise(y=>{f.onload=y;document.body.append(f)});
+  const d=f.contentDocument;await Promise.all([...d.fonts].map(x=>x.load().catch(()=>{})));
+  const high=Math.ceil(d.querySelector('.ranked').getBoundingClientRect().height);f.remove();
+  const x=document.createElement('div'),st=document.createElement('style');st.textContent=css;x.append(st,document.importNode(ranked,true));
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE}" height="${high}"><foreignObject width="${WIDE}" height="${high}">${new XMLSerializer().serializeToString(x)}</foreignObject></svg>`;
+  const i=new Image;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await i.decode();
+  const c=document.createElement('canvas'),k=Math.min(SHARP,16000/high);c.width=WIDE*k;c.height=high*k;const ink=c.getContext('2d');ink.fillStyle=ranked.style.getPropertyValue('--page');ink.fillRect(0,0,c.width,c.height);ink.drawImage(i,0,0,c.width,c.height);
+  return new Promise((y,n)=>c.toBlob(b=>b?y(b):n(),'image/png'));
+};
+scShelf.pictures=async(s,o,src)=>{
+  const css=STYLE.replace(/@media print\{[^]*$/,'')+'.ranked .bar{height:8px}.ranked a{text-decoration:none}'+faces(src),n=s.o.length,out=[];
+  const body=scShelf.page(s,{...o,src}).body;
+  for(let a=0;a<n;){
+    const z=n-a<=EACH+2?n:a+EACH,r=new DOMParser().parseFromString(body,'text/html').querySelector('.ranked'),cut=q=>r.querySelectorAll(q).forEach(e=>e.remove());
+    cut('.tog,.bar label');[...r.querySelectorAll('li')].forEach((e,i)=>{if(i<a||i>=z)e.remove()});
+    if(a)cut('.name,.by,.lead,.ribbon');if(z<n)cut('.rest,.made'); // the heading goes on the first one, the closing lines on the last
+    out.push({from:a+1,to:z,blob:await draw(r,css)});a=z;
+  }
+  return out;
 };
 
 const url=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result.replace(/^data:[^;,]*/,'data:font/woff2'));r.onerror=n;r.readAsDataURL(b)});
