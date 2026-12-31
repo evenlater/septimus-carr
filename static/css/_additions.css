@@ -555,3 +555,10 @@
 .auth-shelf .mention-title small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.45; color: #6B5F55; max-width: 620px; }
 .auth-cover { flex: 0 0 46px; min-height: 62px; display: flex; align-items: center; }
 .auth-cover img { width: 46px; height: auto; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+
+/* A picture in a post with a set width, such as width="800", shrinks to the column on phones and tablets, in proportion.
+   Above 1000px there is room for the widest ones, so those stay as they are. One with no set width never outgrows the column. */
+@media (max-width: 1000px) {
+  .article-body img { max-width: 100%; height: auto; }
+}
+.article-body img:not([width]) { max-width: 100%; height: auto; }
