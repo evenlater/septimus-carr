@@ -253,7 +253,10 @@ document.fonts?.ready.then(fit);
 addEventListener('hashchange',()=>{if(/^#s=/.test(location.hash))location.reload()}); // a shared link opened while this page is already up
 
 const start=()=>cur?show('shelf'):form(true);
+// one of Septimus's own lists, sent here by the button at /shelf/?publish. A copy that hasn't been touched since last time is opened again, not added twice
+let own=null;try{own=proper(JSON.parse(sessionStorage.getItem('carr-picks')));sessionStorage.removeItem('carr-picks')}catch{}
 let sent=window.scGuest;if(!sent)try{sent=sessionStorage.getItem(GUEST)}catch{}
-if(sent)unpack(sent).catch(()=>null).then(g=>{if(g){guest=g;show(g.p&&g.o.length?'page':'shelf')}else{leave();start();$('sub').innerHTML=word('badlink')}});
+if(own&&!window.scGuest){leave();const j=JSON.stringify(own),had=Object.keys(all).find(i=>JSON.stringify(all[i])==j);if(had){cur=had;save()}else keep(own);show('page')}
+else if(sent)unpack(sent).catch(()=>null).then(g=>{if(g){guest=g;show(g.p&&g.o.length?'page':'shelf')}else{leave();start();$('sub').innerHTML=word('badlink')}});
 else start();
 }
