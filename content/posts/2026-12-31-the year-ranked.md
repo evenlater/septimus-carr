@@ -7,8 +7,8 @@ feature: true
 categories: ["Notes"]
 authors: ["Septimus Carr"]
 image: "/img/the-ranking-life.png"
-imageMobile: "/img/the-ranking-life2.png"
-imageHero: "/img/the-ranking-life.png"
+imageMobile: "/img/the-ranking-life.png"
+imageHero: "/img/the-ranking-life2.png"
 imageFit: ""
 imagePosition: "Bottom"
 imageAlt: "The River Avon in Stratford-upon-Avon and Professor Korf's logo for The Korfy Awards."
