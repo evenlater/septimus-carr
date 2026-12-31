@@ -457,17 +457,19 @@ The waiters are pouring wine at Marlowe’s. It’s a *prix fixe* menu, so at le
 
 “Septimus.” I sound the name to myself as mellow Merlot slides painfully past my swollen glands. “I really like that name.”
 
-That night, Jennings gives an unforgettable Korfy-winning performance peeling back empty onion layers of selfhood. (There’s a lengthy excerpt of Ibsen’s famous onion soliloquy in my essay “Back in Chicago, Kingsolver and Diaz Celebrate the Subordinated Self,” December 23.)  When Corey excitedly taps my shoulder in the middle of the first act to alert me that Prince Charles himself is slumbering like a tranquilized buffalo in the row behind us, it takes effort to be interested in the future king. Corey’s assigned review of *Peer Gynt* the next morning was more encompassing of both memories, play and prince, by paraphrasing Ibsen’s Troll King: “Prince Charles is himself, and that’s enough.”
+That night, Jennings gives an unforgettable Korfy-winning performance peeling back empty onion layers of selfhood. (There’s a lengthy excerpt of Ibsen’s famous onion soliloquy in my <a href="https://septimuscarr.com/posts/2026-12-23-back-in-chicago-barbara-kingsolver-and-hernan-diaz-celebrate-the-subordinated-self/" target="_blank">essay</a> “Back in Chicago, Kingsolver and Diaz Celebrate the Subordinated Self,” December 23.)  When Corey excitedly taps my shoulder in the middle of the first act to alert me that Prince Charles himself is slumbering like a tranquilized buffalo in the row behind us, it takes effort to be interested in the future king.
 
-After the show, we excitedly peer through an external window at the Prince’s royal bald spot. Eleven years hence, Jennings will play Charles in the Oscar-winning The Queen. 
+Corey’s assigned review of *Peer Gynt* the next morning was more encompassing of both memories, play and prince, by paraphrasing Ibsen’s Troll King: “Prince Charles is himself, and that’s enough.”
 
-Incidentally, honorable mention goes to Alastair Macaulay in the *Financial Times* for choosing a particularly salient trio of lines from Barton’s adaptation of Ibsen’s verse.
+After the show, we excitedly peer through an external window at the Prince’s royal bald spot. Eleven years hence, Jennings will play Charles in the Oscar-winning *The Queen.* 
+
+Not for nothing, honorable mention goes to Alastair Macaulay in the *Financial Times* for choosing a particularly salient trio of lines from Barton’s adaptation of Ibsen’s verse.
 
 >Barton … has homed in on the beautiful choral lines near the end (“We are thoughts. You should have thought us…”), and he adds a prologue of Peer’s birth (chorus: “We are the thoughts you must think…”), and an epilogue (Peer: “I am the thoughts I made myself shun …”).
  
 I was the sole presenter at the Korfy Awards, which were hastily revealed to an engaged audience during a layover at Amsterdam Airport Schiphol. *Arcadia* won Best Play and led all shows with four awards and ten nominations in eleven categories. I know this, because, not long after touchdown, Korf typed it all up on a primitive Mac and applied a set designer’s flair to the exuberant cover logo.
 
-“... and with 52 points," I announce at the KLM gate with every scrapbook viewiing, “Best Actress goes to Maggie Smith...“
+“... and with 52 points," I announce at the KLM gate with every scrapbook viewing, “Best Actress goes to Maggie Smith...“
 
 “Which one was Maggie Smith?" someone wonders aloud.
 
@@ -489,7 +491,7 @@ Maggie Smith played old ladies for another 29 years.
 
 Today’s show, and the past blogural year, were made possible by my twin brother, who reads more of my words than anyone should have to, as does my father. Thanks also to Stuart Chase at The Parallel and the editors at Counter Arts, Music For Thought, Age of Empathy, The Howling Owl, and Books Are Our Superpower. This year and the coming year have been and will be more interesting for the generosity of Angela Rose and Kathryn Zuckerman at Knopf, Gabby Nugent at Riverhead Books, Lindsay Prevette at Harper, and Elena Hershey at Doubleday & Pantheon. Also Alexander Attea, Louise Yingduo Liu, and Nicole Rizzo Quintos. Relax. I’m not ranking any of them.
 
-If you rank, rank responsibly. And please consider using the easy and fun ranking interface at https://septimuscarr.com/shelf/yours/ for all your New Year’s ranking fun. You can even export your Goodreads list and paste it into my site, which will not ever retain any data at all. Your Shelf is part of <a href="https://septimuscarr.com/shelf/" target="_blank"><b>Septimus’s Shelf</b></a>, which also features games, my rankings, and a great way to buy the books you learn about from me. All sales go through <a href="https://bookshop.org" target="_blank">Bookshop.org</a>, which supports independent booksellers.
+If you rank, rank responsibly. And please consider using the easy and fun ranking interface at https://septimuscarr.com/shelf/yours/ for all your New Year’s ranking fun. You can even export your Goodreads list and paste it into my site, which will not ever retain any data at all. Your Shelf is part of <a href="https://septimuscarr.com/shelf/" target="_blank"><b>Septimus’s Shelf</b></a>, which also features games, my rankings, and a great way to buy the books I post about here. All sales go through <a href="https://bookshop.org" target="_blank">Bookshop.org</a>, which supports independent booksellers.
 
 Any resemblance to actual persons, living or dead, events or localities is entirely coincidental. Some names are identifiably real, but the personalities are not intended as faithful representations of the originals, or even good writing. 
 
