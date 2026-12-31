@@ -12,7 +12,7 @@ imageHero: "/img/oprah_favorite_things.png"
 imageFit: "contain"
 imagePosition: "Oprah Winfrey presents Septimus's Shelf."
 imageAlt: ""
-photoCredit: '<em>"And you get a ballot! And you get a ballot!"</em> Photo of Oprah Winfrey courtesy Harpo Productions. We assume Oprah would rather, we don’t know, let Steadman in on Girl’s Night with Gayle than endorse Septimus Carr.'
+photoCredit: '<em>"And you get a ballot! And you get a ballot!"</em> Photo of Oprah Winfrey courtesy Harpo Productions. We assume Oprah would rather, we don’t know, let Stedman in on Girl’s Night with Gayle than endorse Septimus Carr.'
 links:
   substack: ""
   medium: ""
@@ -25,7 +25,7 @@ My senior year in college, I learned a valuable lesson about the improbable soci
 
 So perhaps it is  not surprising that 31 years ago, it took an immobilizing post-exertional flareup of mononucleosis 3,877 miles across the Atlantic to teach me that ranking was a passion best experienced in community.
 
-If you’re still reading this, if your mind is drifting toward things you could rank, you may be like me. You may be a Ranker. But when you can't attend a family gathering without trying to figure out where Aunt Penelope stands in the larger numerical context oft Carr aunts, a chasm can open up between you and your loved ones. For there is often rancor when you are a Ranker. What happens when the most important person in your life turns your love of ranking against you?
+If you’re still reading this, if your mind is drifting toward things you could rank, you may be like me. You may be a Ranker. But when you can't attend a family gathering without trying to figure out where Aunt Penelope stands in the larger numerical context of Carr aunts, a chasm can open up between you and your loved ones. For there is often rancor when you are a Ranker. What happens when the most important person in your life turns your love of ranking against you?
 
 From <a href="https://septimuscarr.com" target="_blank">SeptimusCarr.com</a>, it’s *This Ranking Life.* I’m Septimus Carr. Stay with us.
 
@@ -229,7 +229,7 @@ If you read my review of Marlon James’s *The Disappearers*, you remember that 
 
 I entered adolescence bearing a certain degree of hidden shame at the inner fervor with which I greeted ranking opportunities. A tortured core that never forgot the day when Owen Justice snatched my line-ruled personal Oscar picks right out of my hands, studied them with a skeptical smirk, and rendered his verdict with devastating clarity: “The nominees in every category all come from the same seven films!” I snatched the papers back and whispered my defense. *“I’m not allowed to see R-rated films.”*
 
-As those of you who read my October 5 review of Barbara Kingsolver’s *Partita* and Hernan Dianz’s *Ply* will recall, my ranking instinct was reinforced in my teen years by high school speech team competitions. Oh, the ecstasies of its endless arithmetic orderings!
+As those of you who read my October 5 review of Barbara Kingsolver’s *Partita* and Hernan Diaz’s *Ply* will recall, my ranking instinct was reinforced in my teen years by high school speech team competitions. Oh, the ecstasies of its endless arithmetic orderings!
   
 I would part with sleep at some absurdly sunless wee small hour and perform my eight-minute comic one-man-show three to five times over the course of a single Saturday tournament. Each performance was pitted against five other multi-character scenes of a similar nature, and one to three judges would scribble constructive feedback on letter-sized critique sheets before affixing our efforts with an indelible *rank.* 
 
@@ -241,11 +241,11 @@ Awards followed finals, but that only gave you a trophy and a bottom line. The r
 
 But though I bonded with my teammates over our assorted individual successes and failures, there was always a hollow solipsism to the enterprise. There was a certain secret ennui whenever you had to watch a teammate’s final round because you simply didn’t measure up in your own event. But even the triumphs were solitary. At the culmination of an unendurably handwringing wait in a crowded auditorium, if the hosting school’s head coach read your name (“In First Place, Septimus Carr from Haruki Murakami High!”), you had to walk that lonesome aisleway, you had to walk it for yourself. Nobody else could walk it for you, you had to walk it for yourself.
 
-## Act Three. Hide It Under a Bushell, No.
+## Act Three. Hide It Under a Bushel, No.
 
 When you find the one thing in life that lights up your face from behind your eyes, when that thing is not fully valued by society, it can hurt. It can make you want to hide. In the next segment of our program, we’ll see how shame can keep you quiet.
 
-I’m Septimus Carr. We’re thinking about ranking today. Act Three. Hide It Under a Bushell, No.
+I’m Septimus Carr. We’re thinking about ranking today. Act Three. Hide It Under a Bushel, No.
 
 The viral onset of the dreaded “kissing disease” claimed me around New Years 1995. I spent the balance of my winter break slumbering like a tranquilized buffalo in the attic of my parents’ centenarian house, with Jeff Buckley’s “So Real” playing on repeat. *“And I couldn't awake from the nightmare, that sucked me in and pulled me under…”*  
 
@@ -259,7 +259,7 @@ The night we saw *Les Miserables,* a searing pain was starting to clasp my swell
 
 “Thomasina is the kind of girl you bring home and show off to your parents.”
 
-“True, but *Epinine* would know how to show you a good time.”
+“True, but *Éponine* would know how to show you a good time.”
 
 My confidence buoyed by this bastardized form of my favorite pastime, I hazarded rejection over a reputedly healing Hot Toddy at the hotel pub. 
 
@@ -282,7 +282,7 @@ That afternoon, I force my besieged immune system to walk all over Stratford, pr
 
 I have never forgotten the perspicacious glow of critical thought in these reviews.
 
->At first, Alex Jennings’s cocky, fast-talking Peer has a lot in common with Synge’s Playboy. … As in Synge, you are on his side while also waiting for him to be caught out. Then an amazing happens. Peer Gynt is the fable of a fantasist. Past productions have shown a dreamer overtaken by external events. On [director John] Barton’s stage, the distinction between the real and the imaginary disappears.<br>
+>At first, Alex Jennings’s cocky, fast-talking Peer has a lot in common with Synge’s Playboy. … As in Synge, you are on his side while also waiting for him to be caught out. Then an amazing thing happens. Peer Gynt is the fable of a fantasist. Past productions have shown a dreamer overtaken by external events. On [director John] Barton’s stage, the distinction between the real and the imaginary disappears.<br>
 <cite>Irving Wardle, <em>Independent on Sunday.</em> August 5, 1994.</cite>
 
 The critics are hardly unanimous in their assessments, but the dissenters are no less memorable in their wordcraft.
@@ -424,13 +424,13 @@ The waiters are pouring wine at Marlowe’s. It’s a *prix fixe* menu, so at le
 
 *“We shouldn’t even be able to vote for* Neville’s Island!” I hear one voice shout at another. *“There were, like, six of us that saw it!”*
 
-*“Toby Stephens had so much more complexity in* Coriolanus *than Alexander Hodge did as Septimus in * Arcadia!”
+*“Toby Stephens had so much more complexity in* Coriolanus *than Alexander Hanson did as Septimus in * Arcadia!”
 
 “Septimus.” I sound the name to myself as mellow Merlot slides painfully past my swollen glands. “I really like that name.”
 
-That night, Jennings gives an unforgettable Korfy-winning performance peeling back empty onion layers of selfhood. (There’s a lengthy excerpt of Ibsen’s famous onion soliloquy in my essay “Back in Chicago, Kingsolver and Diaz Celebrate the Subordinated Self,” December 23.)  When Corey excitedly taps my shoulder in the middle of the first act to alert me that Prince Charles himself is slumbering like a tranquilized buffalo in the row behind us, it takes effort to be interested in the future king. Corey’s review assigned review of *Peer Gynt* the next morning concludes, “Prince Charles is himself, and that’s enough.”
+That night, Jennings gives an unforgettable Korfy-winning performance peeling back empty onion layers of selfhood. (There’s a lengthy excerpt of Ibsen’s famous onion soliloquy in my essay “Back in Chicago, Kingsolver and Diaz Celebrate the Subordinated Self,” December 23.)  When Corey excitedly taps my shoulder in the middle of the first act to alert me that Prince Charles himself is slumbering like a tranquilized buffalo in the row behind us, it takes effort to be interested in the future king. Corey’s assigned review of *Peer Gynt* the next morning concludes, “Prince Charles is himself, and that’s enough.”
 
-After the show, we excitedly peer through an external window at the Prince’s royal bald spot. Six years hence, Jennings will play Charles in the Oscar-winning The Queen. 
+After the show, we excitedly peer through an external window at the Prince’s royal bald spot. Eleven years hence, Jennings will play Charles in the Oscar-winning The Queen. 
 
 Incidentally, honorable mention goes to Alastair Macaulay in the *Financial Times* for choosing a particularly salient trio of lines from Barton’s adaptation of Ibsen’s verse.
 
@@ -447,13 +447,13 @@ Today’s show, and the past blogural year, were made possible by my twin brothe
 
 If you rank, rank responsibly. And please consider using the easy and fun ranking interface at https://septimuscarr.com/shelf/yours/ for all your New Years ranking fun. You can even export your Goodreads list, paste it into my site, and use my easy and fun interface to rank. More on this below if you’re interested.
 
-Any resemblance to actual persons, living or dead, events or localities is entirely coincidental. Some names are identifiably real, but the personalities are not intended as faithful represetnations of the originals, or even good writing. 
+Any resemblance to actual persons, living or dead, events or localities is entirely coincidental. Some names are identifiably real, but the personalities are not intended as faithful representations of the originals, or even good writing. 
 
 Thanks, as always, to my editor on Medium’s Counter Arts, Ms. Sadie Seroxcat. Every time I submit one of my essays, she reads it and puts the following note at the top.
 
 >No fair! I’m putting you in <em>Last Place!!!</em>
 
-I’m Septimus Carr. Back next year with more stories of *The Ranking Life.*
+I’m Septimus Carr. Back next year with more stories of *This Ranking Life.*
 
 
 *Two more things. First, my* Top Ten Reads of 2026 Overall *appear below for anyone who is interested. Second, to celebrate the New Year, I'd like to call your attention to a new public service offered free of charge by Septimus Carr.*
@@ -466,7 +466,7 @@ I’m Septimus Carr. Back next year with more stories of *The Ranking Life.*
 
 *I am especially pleased to introduce *<a href="https://septimuscarr.com/shelf/yours/" target="_blank"><b>Your Shelf</b></a>. *It merges my nocturnal blog life with my daytime identity, that of a mild-mannered software developer with SQL skillz. You may have about as much interest in my year-end sorting of the books I’ve read as you have in the chemical composition of my flop sweat. (Sodium, Potassium, Calcium, and Magnesium. Ha. Now you know anyway.)*
 
-*But maybe you want a slick and simple graphical interface to help you rank your Goodreads books for the year. Or the movies you saw this year. Or your Star Wars figure collection. Or maybe your dying to rank the epigraphs you use to introduce your essays! Then print as PDF, HTML, or simply HTML code and plunk it into your website as I have done here.*
+*But maybe you want a slick and simple graphical interface to help you rank your Goodreads books for the year. Or the movies you saw this year. Or your Star Wars figure collection. Or maybe you’re dying to rank the epigraphs you use to introduce your essays! Then print as PDF, HTML, or simply HTML code and plunk it into your website as I have done here.*
 
 *Again, there is no charge for these things, and it is the easiest and most fun way on the internet to rank!*
 
