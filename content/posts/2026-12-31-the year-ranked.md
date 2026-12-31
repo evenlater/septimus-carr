@@ -440,7 +440,7 @@ I was the sole presenter at the Korfy Awards, which were hastily revealed to an 
 
 *fin*
 
-<img src="/img/ballot.jpg"="A photo of an original Korfy Award ballot." width="600" style="display: block; margin: 0 auto;"><br>
+<img src="/img/ballot.jpg" alt="A photo of an original Korfy Award ballot." width="600" style="display: block; margin: 0 auto;"><br>
 <span class="gloss">Photo by Septimus Carr. An original Korfy Award ballot. If you don’t want to do it, don’t.</span>
 
 Today’s show, and the past blogural year, were made possible by my twin brother, who reads more of my words than anyone should have to, as does my father. Thanks also to Stuart Chase at The Parallel and the editors at Counter Arts, Music For Thought, Age of Empathy, The Howling Owl, and Books Are Our Superpower. Big shout-out to the four Substack subscribers I pay to read this stuff, and to anyone on any platform who has taken time to glance it. This year and the coming year have and will be more interesting for the generosity of Angela Rose and Kathryn Zuckerman at Knopf, Gabby Nugent at Riverhead Books, Lindsay Prevette at Harper, and Elena Hershey at Doubleday & Pantheon. Also Alexander Attea, Louise Yingduo Liu, and Nicole Rizzo Quintos. Relax. I’m not ranking any of them.
