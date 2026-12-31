@@ -61,8 +61,8 @@ const tidy=()=>{if(show=='ref'&&!any('ref'))show='read';if(when&&(show!='read'||
 // Overall: a book not ranked there yet sits with its own list, in that list's order
 const HOME=['new','contemporary','classics','nonfiction','plays'],home=b=>HOME.find(c=>b.k?.includes(c));
 const spot=b=>{const c=home(b),i=ranks[c]?.indexOf(b.id)??-1;return HOME.indexOf(c)*1e3+(i<0?999:i)};
-const list=()=>{
-  const q=$('q').value.trim().toLowerCase(),R=ranks[cat],es=cat=='essays';
+const list=(q=$('q').value.trim().toLowerCase())=>{
+  const R=ranks[cat],es=cat=='essays';
   let L=es?ALL.filter(b=>b.s=='essay'):BOOKS.filter(b=>(cat=='overall'||b.k?.includes(cat))&&(show=='both'||b.s==show));
   if(cat=='new'&&yr)L=L.filter(b=>b.y==yr);
   if(when)L=L.filter(b=>readIn(b)==when);
@@ -71,6 +71,15 @@ const list=()=>{
   const no=b=>{const i=of.indexOf(b.id);return i<0?null:i+1};
   const cmp={rank:(a,b)=>(no(a)??999)-(no(b)??999)||(a.s>b.s?1:a.s<b.s?-1:0)||(cat=='overall'&&a.s=='read'?spot(a)-spot(b):0)||(b.d||'').localeCompare(a.d||'')||a.p-b.p,p:(a,b)=>a.p-b.p,d:(a,b)=>(b.d||'').localeCompare(a.d||'')||a.p-b.p,y:(a,b)=>a.y-b.y}[ranking?'rank':ord];
   return{L:L.sort(cmp),no,q};
+};
+/* At /shelf/?publish, each list with a ranking gets a "Make it a page" button. It opens the list in Your Shelf (/shelf/yours/),
+   with Septimus's own order, notes and essay links filled in, to download, copy or print. Readers don't see the button. */
+const PUBLISH=new URLSearchParams(location.search).has('publish');
+const picks=()=>{
+  const{L,no}=list(''),R=L.filter(b=>no(b)).sort((a,b)=>no(a)-no(b)),B=[...R,...L.filter(b=>!no(b)&&(b.s=='read'||b.s=='essay'))]; // the search box doesn't count
+  const link=(b,w)=>`<a href="${new URL(b.u,$('publish').dataset.home)}">${w}</a>`;
+  const note=b=>(b.s=='essay'?[b.a&&`<i>${b.a}</i>`,b.cap,link(b,'Read it')]:[b.cap,b.u&&'Essay: '+link(b,b.e)]).filter(Boolean).join('\n');
+  return{n:$('title').textContent,b:B.map(b=>[b.t,b.s=='essay'?'':b.a]),o:R.map((_,i)=>i),p:{by:'Septimus Carr',x:'',w:Object.fromEntries(R.map((b,i)=>[i,['',note(b)]]))}};
 };
 const board=b=>`<span class="board" data-board="${b.id}">${b.h?`<img src="${b.h}" alt="">`:''}<b>${esc(b.t)}</b><small>${esc(b.a)}</small></span>`;
 const front=b=>(look(b),b.c?`<img class="cv" src="${b.c}" alt="">`:board(b));
@@ -157,6 +166,7 @@ const text=()=>{
     const n=list().L.length,r=ranks[cat].length;
     $('sub').textContent=ranking?"To rank these books, simply click the adjacent gold buttons next to the titles in your order of preference. Rank as few or as many as you wish. There are arrows to move books up and down your list. Or you can type a new number. The list is saved by default; This is not Calvinism.":`${n} ${es?'essays':n==1?'title':'titles'}`+(when?' read in '+when:'')+(r||show=='tbr'||show=='ref'?'':cat=='overall'?'. Not ranked overall yet, so sorted by list':'. Not ranked yet, so newest first');
     $('rank').textContent=ranking?'Done':'Rank this list';$('rank').setAttribute('aria-pressed',ranking);
+    $('publish').hidden=!PUBLISH||ranking||!r;
     return;
   }
   $('s-you').textContent=g.you;$('s-him').textContent=g.him;$('s-draw').textContent=g.draw;
@@ -269,6 +279,7 @@ $('shows').onchange=()=>{const v=$('shows').value;when=/^r\d/.test(v)?v.slice(1)
 $('ord').onchange=()=>{ord=$('ord').value;refresh()};
 $('q').oninput=()=>{hov=null;text();drawShelf()};
 $('rank').onclick=()=>{ranking=!ranking;if(ranking){show='read';yr=when='';$('q').value=''}firstPin();all();mark()};
+$('publish').onclick=()=>{sessionStorage.setItem('carr-picks',JSON.stringify(picks()));location.href=document.querySelector('a.tab').href};
 $('d-x').onclick=()=>{pin=hov=null;drawShelf();drawDock()};
 $('as-table').onclick=()=>{tsort=null;drawTable();$('dlg').showModal()};
 $('t-x').onclick=()=>$('dlg').close();
