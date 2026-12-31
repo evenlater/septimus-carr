@@ -562,3 +562,14 @@
   .article-body img { max-width: 100%; height: auto; }
 }
 .article-body img:not([width]) { max-width: 100%; height: auto; }
+
+/* A word or address too long for the line, like Marlon James's "ratatatatat" or a pasted link, breaks instead of running off the page. */
+.article-body { overflow-wrap: break-word; }
+/* YouTube videos shrink with the column and keep their shape. */
+.article-body iframe[src*="youtube"] { max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
+/* The three Related Essays cards fit side by side on the narrowest phones. */
+@media (max-width: 380px) {
+  .related   { padding-inline: 20px; }
+  .rel-grid  { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .rel-title { font-size: 14.5px; overflow-wrap: break-word; hyphens: auto; }
+}
