@@ -3,16 +3,16 @@ title: "\"This Ranking Life,\" 2026 Year-End Edition"
 subtitle: "In which Septimus learns that other people like to rank things, too."
 date: 2026-12-31
 draft: false
-feature: false
+feature: true
 categories: ["Notes"]
 authors: ["Septimus Carr"]
-image: "/img/oprah_favorite_things.png"
-imageMobile: "/img/oprah_favorite_things.png"
-imageHero: "/img/oprah_favorite_things.png"
-imageFit: "contain"
-imagePosition: "Oprah Winfrey presents Septimus's Shelf."
-imageAlt: ""
-photoCredit: '<em>"And you get a ballot! And you get a ballot!"</em> Photo of Oprah Winfrey by Harpo Productions. We assume Oprah would rather, we don’t know, let Stedman in on Girls’ Night with Gayle than endorse Septimus Carr.'
+image: "/img/the-ranking-life.png"
+imageMobile: "/img/the-ranking-life2.png"
+imageHero: "/img/the-ranking-life.png"
+imageFit: ""
+imagePosition: "Bottom"
+imageAlt: "The River Avon in Stratford-upon-Avon and Professor Korf's logo for The Korfy Awards."
+photoCredit: 'Photo of River Avon in Stratford-upon-Avon, ID <a href="https://www.dreamstime.com/stock-images-canal-image3254464">3254464</a>. The Korfy Awards logo by James Korf, 1995, photographed by Septimus Carr. He also did the composite in Canva.'
 links:
   substack: ""
   medium: ""
@@ -495,8 +495,10 @@ If you rank, rank responsibly. And please consider using the easy and fun rankin
 
 Any resemblance to actual persons, living or dead, events or localities is entirely coincidental. Some names are identifiably real, but the personalities are not intended as faithful representations of the originals, or even good writing. 
 
+Also, we would like to thank Ira Glass and *This American Life.* No reason.
+
 Thanks, as always, to my editor on Medium’s Counter Arts, Ms. Sadie Seroxcat. Every time I submit one of my essays, she reads it and puts the following note at the top.
 
->No fair! I’m putting you in <em>Last Place!!!</em>
+>No fair! I’m putting you in Last Place!!!
 
 I’m Septimus Carr. Back next year with more stories of *This Ranking Life.*
