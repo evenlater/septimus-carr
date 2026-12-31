@@ -12,7 +12,7 @@ imageHero: "/img/oprah_favorite_things.png"
 imageFit: "contain"
 imagePosition: "Oprah Winfrey presents Septimus's Shelf."
 imageAlt: ""
-photoCredit: '<em>"And you get a ballot! And you get a ballot!"</em> Photo of Oprah Winfrey courtesy Harpo Productions. We assume Oprah would rather, we don’t know, let Stedman in on Girls’ Night with Gayle than endorse Septimus Carr.'
+photoCredit: '<em>"And you get a ballot! And you get a ballot!"</em> Photo of Oprah Winfrey by Harpo Productions. We assume Oprah would rather, we don’t know, let Stedman in on Girls’ Night with Gayle than endorse Septimus Carr.'
 links:
   substack: ""
   medium: ""
@@ -23,15 +23,13 @@ links:
 
 My senior year in college, I learned a valuable lesson about the improbable social virtues of ranking every goddamn cultural experience on offer in exhaustingly minute detail. Oh, I had long been acquainted with the <a href="https://www.merriam-webster.com/dictionary/ratiocination" target="_blank">ratiocinative</a> pleasures of numerical taxonomies. The four readers I pay to subscribe to my Substack know that the urge to enumerate is a deep-running motif in my 2026 catalog of 40 multi-thousand-word book reviews cum personal essays cum comparative literary analyses I’ve compiled under this pen name over the course of this, my inaugural blogural year. (This is number 41.) 
 
-So perhaps it is  not surprising that 31 years ago, it took an immobilizing post-exertional flareup of mononucleosis 3,877 miles across the Atlantic to teach me that ranking requires supervision, or at any rate, community. If you’re always alone, you might have a problem.
+So perhaps it is  not surprising that 31 years ago, it took an immobilizing post-exertional flareup of mononucleosis 3,877 miles across the Atlantic to teach me that, while  ranking can be great fun when practiced responsibly, it must be undertaken with caution. If you always rank alone, you might have a problem.
 
 If you’re still reading this, if your mind is drifting toward things you could rank, you may be like me. You may be a Ranker. But when you can't attend a family gathering without trying to figure out where Aunt Penelope stands in the larger numerical context of Carr aunts, a chasm can open up between you and your loved ones. For there is often rancor when you are a Ranker. What happens when the most important person in your life turns your love of ranking against you?
 
-From <a href="https://septimuscarr.com" target="_blank">SeptimusCarr.com</a>, it’s *This Ranking Life.* I’m Septimus Carr. Stay with us.
-
 ## Act One. But Mom.
 
-It’s *This Ranking Life*; I'm Septimus Carr. We begin with Act One. But Mom.
+From <a href="https://septimuscarr.com" target="_blank">SeptimusCarr.com</a>, it’s *This Ranking Life.* I’m Septimus Carr. We begin with Act One. But Mom.
 
 From a very early age, I knew that ranking had a strong allure for me. My mom was aware of that burgeoning predilection when I was six, and she deployed it ruthlessly when she had to.
 
@@ -45,9 +43,9 @@ ME. *(Big smile.)* Yeah!
 
 MOM. Which cartoon is your favorite?
 
-ME. (He can’t believe she’s actually asking.) Well, there’s *Super Friends.* I love the way the mundane call-and-response ritualism of the Wonder Twins’ power ignitions—“Wonder Twin Powers Activate!”—is fecundly juxtaposed with their ceaselessly protean ingenuity: “Form of a bucket of water.” “Shape of a jellyfish!” The dramatic engine never alters its formulaic expression, yet the *execution* is different every time!
+ME. *(He can’t believe she’s actually asking.)* Well, there’s *Super Friends.* I love the way the mundane call-and-response ritualism of the Wonder Twins’ power ignitions—“Wonder Twin Powers Activate!”—is fecundly juxtaposed with their ceaselessly protean ingenuity: “Form of a bucket of water.” “Shape of a jellyfish!” The dramatic engine never alters its formulaic expression, yet the *execution* is different every time!
 
-MOM. So Super Friends is your favorite.
+MOM. So *Super Friends* is your favorite.
 
 ME. I would rank it a close second. I never tire of the Wonder Twins or the chucklesome antics of their simian companion, Gleek. But when Apache Chief changes from people-sized to giant-sized, I never understand his shouted trigger word. *“Elek-chok?”* *“Alek-choke?”* It’s indecipherable. And that kinda gives me the willies.
 
@@ -59,7 +57,8 @@ MOM. Fine then, no more *Smurfs* until you stop putting Adventure People in your
 
 ME. *(Stunned at the deception.)* No fair! I’m putting you in *Last Place!!!*
 
-Coming up. The loneliness of solo sports. The ache Olympians must feel in medal ceremonies. For what shall it profit a man, if he shall have countless solo events to rank and to be ranked in, and lose his soul? That story in a minute from *This Ranking Life* when our program continues.
+Coming up. The loneliness of solo sports. The ache Olympians must feel in medal ceremonies. For what shall it profit a man, if he shall have countless solo events to rank and to be ranked in, and lose his soul? That story in a minute from *This Ranking Life*. Stay with us.
+
 <style>
 .ranked{color:var(--ink);background:var(--page);font-size:19px;line-height:1.5;font-family:inherit;text-align:left;-webkit-text-size-adjust:100%}
 .ranked *{box-sizing:border-box;min-width:0}
@@ -109,7 +108,7 @@ Coming up. The loneliness of solo sports. The ache Olympians must feel in medal 
   <li style="--c:#8E2438;--n:#FCEBDF">
     <span class="no">1</span>
     <div><h3 class="ti">Selected Stories of Anton Chekhov</h3> <span class="au">Anton Chekhov</span></div>
-    <span class="prize">Top Classic Novel</span>
+    <span class="prize">Top Classic</span>
     <div class="say"><p>For sheer clarity of observation, Chekhov has no peer. The breadth of his thematic range is staggering when the collection is taken as a whole. I have never been a short story reader, but there is something novelistic about the emotional coherence these compact creations bear when united.</p></div>
   </li>
   <li style="--c:#2F4B8F;--n:#EEF1FA">
@@ -132,7 +131,7 @@ Coming up. The loneliness of solo sports. The ache Olympians must feel in medal 
     <span class="no">5</span>
     <div><h3 class="ti">Johannes Brahms</h3> <span class="au">Jan Swafford</span></div>
     <span class="prize">Top Nonfiction</span>
-    <div class="say"><p>Starts slow and builds to a profound apotheosis. Swafford&#39;s confidence as a biographer seems to mount in lockstep with the confidence of his subject, so that by the breakthroughs of the late 1860s and beyond, writer and composer achieve a harmony that will last.</p></div>
+    <div class="say"><p>Starts slow and builds to a profound apotheosis. Swafford&#39;s confidence as a biographer seems to mount in lockstep with the confidence of his subject, so that by Brahms’s breakthroughs of the late 1860s and beyond, writer and composer achieve a harmony that will last.</p></div>
   </li>
   <li style="--c:#5E3278;--n:#F5EAFB">
     <span class="no">6</span>
@@ -142,19 +141,19 @@ Coming up. The loneliness of solo sports. The ache Olympians must feel in medal 
   <li style="--c:#A5C9E0;--n:#10263A">
     <span class="no">7</span>
     <div><h3 class="ti">The Disappearers</h3> <span class="au">Marlon James</span></div>
-    <div class="say"><p>As extravagant as <i>John of John</i> is restrained, Marlon James has put his people&#39;s essence on the permanent record, and that trivializes the book&#39;s shortcomings.</p></div>
+    <div class="say"><p>As extravagant as Douglas Stuart is restrained, Marlon James has put his people&#39;s essence on the permanent record, and that trivializes the book&#39;s shortcomings.</p></div>
   </li>
   <li style="--c:#AD4A2A;--n:#FFF1E4">
     <span class="no">8</span>
     <div><h3 class="ti">The Poisonwood Bible</h3> <span class="au">Barbara Kingsolver</span></div>
     <span class="prize">Top Contemporary Novel</span>
-    <div class="say"><p>If it is a trifle overextended in its prolonged denouement, the narrative quintet have by then earned its author a place in the upper strata of modern fiction.</p></div>
+    <div class="say"><p>If it is a trifle overextended in its prolonged denouement, the narrative quintet have by then earned their author a place in the upper strata of modern fiction.</p></div>
   </li>
   <li style="--c:#2B6A73;--n:#EBF6F5">
     <span class="no">9</span>
     <div><h3 class="ti">Romola</h3> <span class="au">George Eliot</span></div>
     <span class="prize">Most Chronically Underrated</span>
-    <div class="say"><p>Overlook the travelogue quality of the early goings. Ignore the zealous admiration of a zealot by one of literature&#39;s most intellectually balanced minds. Trust Eliot&#39;s innate, compassionate comprehension of our common humanity, and her unfailing knack to propel a captivating story.</p></div>
+    <div class="say"><p>Overlook the travelogue quality of the early goings. Ignore the zealous admiration of a zealot by one of literature&#39;s most intellectually balanced minds. Trust Eliot&#39;s innate, compassionate comprehension of our common humanity, and her unfailing ability to propel a captivating story.</p></div>
   </li>
   <li style="--c:#D9C49A;--n:#33241A">
     <span class="no">10</span>
@@ -178,13 +177,13 @@ As those of you who read my October 5 review of Barbara Kingsolver’s *Partita*
   
 I would part with sleep at some absurdly sunless wee small hour and perform my eight-minute comic one-man-show three to five times over the course of a single Saturday tournament. Each performance was pitted against five other multi-character scenes of a similar nature, and one to three judges would scribble constructive feedback on letter-sized critique sheets before affixing our efforts with an indelible *rank.* 
 
-Awards followed finals, but that only gave you a trophy and a bottom line. The real ranker’s gold lay in those critique sheets. They were passed back seat by seat on the school bus just prior to our departure from far-flung suburbia to near-West suburbia, and as each missive reached its intended audience, the yellow bus would erupt with exclamations both rapturous and melancholic. 
+Awards followed finals, but that only gave you a trophy and a bottom line. The real ranker’s gold lay in those critique sheets—and a solitary copy of the tabulation sheet, the only way to see your opponent’s actual swings and misses. The latter was hard to get your hands on; The former were passed back seat by seat on the school bus just prior to our departure. Even as the bus lumbered and bounced from far-flung suburbia to near-West suburbia, the missives were still making their way to their intended audience. With each disclosure, the yellow bus would erupt with exclamations both rapturous and melancholic. 
 
 “I got a One in my second round! I finally beat George Axelrod!”
 
 “One, One, *Five?* In semifinals?! You just know it was the judge in the black turtleneck who ‘squirreled’ me. Too pretentious for Neil Simon, Jackass?”
 
-But though I bonded with my teammates over our assorted individual successes and failures, there was always a hollow solipsism to the enterprise. There was a certain secret ennui whenever you had to watch a teammate’s final round because you simply didn’t measure up in your own event. But even the triumphs were solitary. At the culmination of an unendurably handwringing wait in a crowded auditorium, if the hosting school’s head coach read your name (“In First Place, Septimus Carr from Haruki Murakami High!”), you had to walk that lonesome aisleway, you had to walk it for yourself. Nobody else could walk it for you, you had to walk it for yourself.
+But though I bonded with my teammates over our assorted individual successes and failures, there was always a hollow solipsism to the enterprise. There was a certain secret ennui whenever you had to watch a teammate’s final round because you simply didn’t measure up in your own event. And even the triumphs were solitary. At the culmination of an unendurably handwringing wait in a crowded auditorium, if the hosting school’s head coach read your name (“In First Place, Septimus Carr from Haruki Murakami High!”), you had to walk that lonesome aisleway, you had to walk it for yourself. Nobody else could walk it for you, you had to walk it for yourself.
 
 <style>
 .ranked{color:var(--ink);background:var(--page);font-size:19px;line-height:1.5;font-family:inherit;text-align:left;-webkit-text-size-adjust:100%}
@@ -239,7 +238,7 @@ But though I bonded with my teammates over our assorted individual successes and
   </li>
   <li style="--c:#2F4B8F;--n:#EEF1FA">
     <span class="no">2</span>
-    <div><h3 class="ti">Bella Vita Brutta Morte</h3> <span class="au">April 15</span></div>
+    <div><h3 class="ti">Bella Vita Brutta Morte</h3> <span class="au">June 19</span></div>
     <span class="prize">Least Likely to Wither or Fade</span>
     <div class="say"><p>“But of that day and that hour knoweth no man, no, not the angels which are in heaven, neither the Son.”</p><p>- Mark 13:32 (King James Version)</p></div>
   </li>
@@ -259,7 +258,7 @@ But though I bonded with my teammates over our assorted individual successes and
     <span class="no">5</span>
     <div><h3 class="ti">Not About Newton</h3> <span class="au">April 2</span></div>
     <span class="prize">Off the Beaten Path Award</span>
-    <div class="say"><p>“There’s a tendency in publishing today to affix grandiose subtitles to every nonfiction book that exists. The formula goes a little something like this: ‘Cool Phrase [colon] Promise that book will A.) Change Your Life, B.) Show How America Changed, or C.) Explain Everything.’ Subtitle grandiosity is a relatively new thing, meant to make books obvious so they can be easily pitched and marketed. ... Instead of having to skim an article or book jacket flap, all we have to do is read the subtitle. Supposedly, then, we’ll know what the book is about. However, these subtitles are ridiculously misleading.”</p><p>- Alex Kalamaroff, “Death by Subtitle: How Extravagantly Fallacious Subtitles Are Ruining Books” (2012)</p></div>
+    <div class="say"><p>“There’s a tendency in publishing today to affix grandiose subtitles to every nonfiction book that exists. The formula goes a little something like this: ‘Cool Phrase [colon] Promise that book will A.) Change Your Life, B.) Show How America Changed, or C.) Explain Everything.’ Subtitle grandiosity is a relatively new thing, meant to make books obvious so they can be easily pitched and marketed. ... Instead of having to skim an article or book jacket flap, all we have to do is read the subtitle.”</p><p>- Alex Kalamaroff, “Death by Subtitle: How Extravagantly Fallacious Subtitles Are Ruining Books” (2012)</p></div>
   </li>
 </ol>
 <p class="made"><a href="https://septimuscarr.com/shelf/yours/" target="_blank" rel="noopener">Made at septimuscarr.com/shelf/yours</a></p>
@@ -273,17 +272,21 @@ I’m Septimus Carr. We’re thinking about ranking today. Act Three. Hide It Un
 
 The viral onset of the dreaded “kissing disease” claimed me around New Year’s 1995. I spent the balance of my winter break slumbering like a tranquilized buffalo in the attic of my parents’ centenarian house, with Jeff Buckley’s “So Real” playing on repeat. *“And I couldn't awake from the nightmare, that sucked me in and pulled me under…”*  
 
-Money was tight that year, and my brother and I returned to find there was literally no place like home for the holidays. Our room was occupied by Tetsuya and Reiko, a newlywed Japanese couple who were perfectly lovely when mousey Reiko wasn’t barging in on you as you stepped into the shower. (“She. Did not. *See?* Anything,” Tetsuya haltingly reassured me at breakfast.) I thought I’d licked the pesky pestilence by the time I pantingly arrived at the gate ten minutes and a sheet of glass away from boarding my first-ever airplane at what is now Gerald R. Ford International Airport, my mono likely replicating right through my immune defenses in exact proportion to the weight of my overstuffed duffle bag. 
+Money was tight that year, and my brother and I returned to find there was literally no place like home for the holidays. Our room was occupied by Tetsuya and Reiko, a newlywed Japanese couple who were perfectly lovely when gentle Reiko wasn’t barging in on you as you stepped into the shower. (“She. Did not. *See?* Anything,” Tetsuya haltingly reassured me at breakfast.) I thought I’d licked the pesky pestilence by the time I pantingly arrived at the gate ten minutes and a sheet of glass away from boarding my first-ever airplane at what is now Gerald R. Ford International Airport, my mono likely replicating right through my immune defenses in exact proportion to the weight of my overstuffed duffle bag. 
 
-“You can’t be late to the *airport!*” scolded Korf, the chaperoning professor in one of two times in my life that exact sentence has been disdainfully hurled in my direction.
+“When you go to the *airport,*” scolded Korf, the chaperoning professor, “you go on time!” 
 
-I was reasonably healthy for about two weeks. It was a glorious run. Museums and shopping by day, the National or the West End by night. But the more theater I saw, the more my fingers itched to write up rankings. I had few close friends among my classmates, and every time I started to put pen to paper, a dread fear of Owen Justice’s resurrection sucked me in and pulled me under.
+It was one of two times in my life that exact sentence has been disdainfully hurled in my direction.
 
-The night we saw *Les Miserables,* a searing pain was starting to clasp my swelling throat glands. I could barely keep my head above my shoulders as my classmates skipped down Tottenham Court Road. I was barely paying attention to the happy chatter, but a sudden realization dawned on me. They were ranking play characters. Not the way I would—Top Five Symbols of the Waning American Dream, Top Five Performances by an Über-talented Nepo Baby—the guys were noisily ranking theatrical heroines as potential mates.
+I was reasonably healthy for about two weeks. It was a glorious run. Museums and shopping by day, the National, the Barbican, or the West End by night. But the more theater I saw, the more my fingers itched to write up rankings. I had few close friends among my classmates, and every time I started to put pen to paper, a dread fear of Owen Justice’s resurrection sucked me in and pulled me under.
+
+The night we saw *Les Miserables,* a searing pain was starting to clasp my swelling throat glands. I could barely keep my head above my shoulders as my classmates skipped down Tottenham Court Road. I was barely paying attention to the happy chatter, but a sudden realization dawned on me. They were ranking play characters. Not the way I would—Top Five Symbols of the Waning American Dream, Top Five Performances by an Über-talented Nepo Baby—but it was ranking, nonethless. The guys were noisily evaluating theatrical heroines as potential mates.
 
 “Thomasina is the kind of girl you bring home and show off to your parents.”
 
-“True, but *Éponine* would know how to show you a good time.”
+“*Éponine* would know how to show you a better time, and anyway, Thomasina is, what 13?”
+
+“But the actress, dude, how old is the *actress*?”
 
 My confidence buoyed by this bastardized form of my favorite pastime, I hazarded rejection over a reputedly healing Hot Toddy at the hotel pub. 
 
@@ -320,6 +323,8 @@ Newspaper critics in this country are an endangered species. How many widely dis
 <cite>Paul Taylor, <em>Independent</em>. May 6, 1994.</cite>
 
 I’d say Taylor first for the pinpoint vocabulary. Then Peter, whose reductive “bouzouki during the Oresetia” lodged permanently in my memory long before I had any idea what those things were. Wardle deserves better than third for the incomparable comparative critique.
+
+I ranked them, but I ranked them in silence, like the newspaper comic strips I compulsively and secretly scored each morning at breakfast. Chris was so right. What was the point?
 
 From *This Ranking Life,* I’m Septimus Carr. More from Stratford when our program continues.
 
@@ -378,7 +383,7 @@ From *This Ranking Life,* I’m Septimus Carr. More from Stratford when our prog
     <span class="no">2</span>
     <div><h3 class="ti">Opera Night</h3> <span class="au">Chicago Symphony Orchestra</span></div>
     <span class="prize">Best Impromptu Lecture</span>
-    <div class="say"><p>March 20 - When latecomers tried to claim my row D seats, I stepped into the far left aisle to whisper it out. Conductor Riccardo Muti was not amused.</p><p><b>&#34;You can&#39;t be late to the <i>airport!</i>&#34;</b></p><p>Where had I heard that before? The Puccini and Verdi pieces were superb that evening, but Muti&#39;s rage aria was a literal showstopper. &#34;Toscanini would have thrown them out!&#34; &#34;We do not &#39;<i>entertain!</i>&#39;&#34; he said, sounding as if the word had peed in his Cabernet. &#34;We are trying to nourish your soul!&#34; Bravo, and so they did.</p></div>
+    <div class="say"><p>March 20 - When latecomers tried to claim my row D seats, I stepped into the far left aisle to whisper it out. Conductor Riccardo Muti was not amused.</p><p><b>&#34;When you go to the <i>airport,</i> you go on time!&#34;</b></p><p>Where had I heard that before? The Puccini and Verdi pieces were superb that evening, but Muti&#39;s rage aria was a literal showstopper. &#34;Toscanini would have thrown them out!&#34; &#34;We do not &#39;<i>entertain!</i>&#39;&#34; he said, sounding as if the word had peed in his Cabernet. &#34;We are trying to nourish your soul!&#34; Bravo, and so they did.</p></div>
   </li>
   <li style="--c:#C4A055;--n:#2A1605">
     <span class="no">3</span>
@@ -438,7 +443,7 @@ A low whistle.
 
 “*Arcadia* is going to win everything,” he cautioned.
 
-5:28. I’m trying not to think about my sore glands as I double-time hustle over crunchy snow for our 5:30 meetup at Marlowe’s. 100 sheets in stapled packets in a plastic bag under my arm. *No more touristy hikes. You can’t be late to the* airport!
+5:28. I’m trying not to think about my sore glands as I double-time hustle over crunchy snow for our 5:30 meetup at Marlowe’s. 100 sheets in stapled packets in a plastic bag under my arm. *No more touristy hikes. When you go to the* airport, *you go on time!*
 
 The waiters are pouring wine at Marlowe’s. It’s a *prix fixe* menu, so at least I didn’t miss my chance to order. A five-sheet bundle drops onto the oak table. Chris looks up, wide-eyed. Looks down at the heading: *The Korfy Awards.* He flips through the pages with reverence. Grins and grabs a pencil.
 
