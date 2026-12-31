@@ -307,9 +307,7 @@ Later, in the waiting room of the Bridge House Medical Centre on Scholars Lane, 
 
 How do you respond to such a statement? Particularly when your squirt self is mired somewhere between mortified and grateful, your emerging adult is slightly affronted, and the mononucleosis proliferating your white blood cell count is sapping your capacity to run a cost-benefit analysis between them?
 
-That afternoon, I force my besieged immune system to walk all over Stratford, preparing my class presentation on Henrik Ibsen’s *Peer Gynt,* which we will see at the intimate Swan Theatre. At the Shakespeare Centre Library Reading Room on Henley Street, I xerox seven or eight reviews.
-
-I have never forgotten the perspicacious glow of critical thought in these reviews.
+That afternoon, I force my besieged immune system to walk all over Stratford, preparing my class presentation on Henrik Ibsen’s *Peer Gynt,* which we were to see the following evening at the intimate Swan Theatre. At the Shakespeare Centre Library Reading Room on Henley Street, I xeroxed seven or eight reviews. And I have never forgotten the perspicacious glow of critical thought within those column inches.
 
 >At first, Alex Jennings’s cocky, fast-talking Peer has a lot in common with Synge’s Playboy. … As in Synge, you are on his side while also waiting for him to be caught out. Then an amazing thing happens. Peer Gynt is the fable of a fantasist. Past productions have shown a dreamer overtaken by external events. On [director John] Barton’s stage, the distinction between the real and the imaginary disappears.<br>
 <cite>Irving Wardle, <em>Independent on Sunday.</em> May 8, 1994.</cite>
@@ -319,7 +317,7 @@ The critics are hardly unanimous in their assessments, but the dissenters are no
 >The on-stage band in period gear, playing cheering bits of Wagner and Zorba The Greek, gives the production the feel of a fancy-dress party, and the songs, with Adrian Mitchell’s jolly-jolly politically correct lyrics, have the effect of someone playing the bouzouki during the Oresetia.<br>
 <cite>John Peter, <em>Sunday Times</em>. April 8, 1994.</cite>
 
-Newspaper critics in this country are an endangered species. How many widely distributed writers today are capable of a passage like this?
+Newspaper critics in this country are an endangered species. How many widely distributed writers today would indulge in a passage like this?
 
 >Alex Jennings as the hero displays terrific chameleon powers. That outsize face of his has always struck me as coming straight off a playing card in Alice, but this places no limits on the range of masks his Peer can present to the world: blarneying Irish loon with the mischievous twinkle and the calculating curl to the upper lip; rangy mock-majestic pseudo-prophet; oldster agape with tearful horror at the dawning sense of waste.<br>
 <cite>Paul Taylor, <em>Independent</em>. May 6, 1994.</cite>
@@ -409,9 +407,9 @@ I’m Septimus Carr; you’re reading my year-end review of 2026. We are now at 
 
 ## Act Four. Someday My Prince Will Come.
 
-“You have glandular fever,” chirped Dr. Rudge over the communal phone in the crowded kitchen of the Hardwick House Bed and Breakfast on the morning of January 20. “You yanks call it *‘mono.’* Listen, love, the bottom line is this: Any appearance of recovery is an illusion. Keep resting until the disease is gone. No more—” I suspect she consulted her notes. “—all night essay writing sessions. No more drafty trains or touristy hikes across creation.”
+“You have glandular fever,” chirped Dr. Rudge over the communal phone in the crowded kitchen of the Hardwick House bed and breakfast on the morning of January 20. “You yanks call it *‘mono.’* Listen, love, the bottom line is this: Any appearance of recovery is an illusion. Keep resting until the disease is gone. No more—” I suspect she consulted her notes. “—all night essay writing sessions. No more drafty trains or touristy hikes across creation.”
 
-I don’t remember if it was I or Korf who ratted out my propensity for all-nighters, but if you read my July 1 <a href="https://septimuscarr.com/posts/2026-07-01-stoppard/" target="_blank">essay, “Commemorating the Commemoration of Sir Tom Stoppard,” which is also full of London Stories, you know whereof I speak.
+I don’t remember if it was I or Korf who ratted out my propensity for all-nighters, but if you read my July 1 <a href="https://septimuscarr.com/posts/2026-07-01-stoppard/" target="_blank">essay,</a> “Commemorating the Commemoration of Sir Tom Stoppard,” which is also full of London Stories, you know whereof I speak.
 
 “How do I know it’s gone if any recovery is an illusion?”
 
