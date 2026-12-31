@@ -411,7 +411,7 @@ I’m Septimus Carr; you’re reading my year-end review of 2026. We are now at 
 
 I don’t remember if it was I or Korf who ratted out my propensity for all-nighters, but if you read my July 1 <a href="https://septimuscarr.com/posts/2026-07-01-stoppard/" target="_blank">essay,</a> “Commemorating the Commemoration of Sir Tom Stoppard,” which is also full of London Stories, you know whereof I speak.
 
-“How do I know it’s gone if any recovery is an illusion?”
+“If any recovery is an illusion, how do I know if the virus is gone?”
 
 “You don’t. Keep resting.”
 
@@ -447,9 +447,9 @@ A low whistle.
 
 The waiters are pouring wine at Marlowe’s. It’s a *prix fixe* menu, so at least I didn’t miss my chance to order. A five-sheet bundle drops onto the oak table. Chris looks up, wide-eyed. Looks down at the heading: *The Korfy Awards.* He flips through the pages with reverence. Grins and grabs a pencil.
 
-“*Arcadia* is clever,” he soon says chattily to Brian as I drop ballots in front of happy faces all around the private dining room, “but it’s not going to last. Chaos theory is so 1995. Nobody will care in future generations.”
+“*Arcadia* is clever,” he soon says chattily to his neighbor as I drop ballots in front of happy faces all around the private dining room, “but it’s not going to last. Chaos theory is so 1995. Nobody will care in future generations.”
 
-“I’m still taking Thomasina home to meet my mom,” Brian says as he flips to page three.
+“I’m still taking Thomasina home to meet my mom.” They flip eagerly to page three.
 
 *“We shouldn’t even be able to vote for* Neville’s Island!” I hear one voice shout at another. *“There were, like, six of us that saw it!”*
 
@@ -465,7 +465,22 @@ Incidentally, honorable mention goes to Alastair Macaulay in the *Financial Time
 
 >Barton … has homed in on the beautiful choral lines near the end (“We are thoughts. You should have thought us…”), and he adds a prologue of Peer’s birth (chorus: “We are the thoughts you must think…”), and an epilogue (Peer: “I am the thoughts I made myself shun …”).
  
-I was the sole presenter at the Korfy Awards, which were hastily revealed to an engaged audience during a layover at Amsterdam Airport Schiphol. *Arcadia* won Best Play and led all shows with four awards and ten nominations in eleven categories.
+I was the sole presenter at the Korfy Awards, which were hastily revealed to an engaged audience during a layover at Amsterdam Airport Schiphol. *Arcadia* won Best Play and led all shows with four awards and ten nominations in eleven categories. I know this, because, not long after touchdown, Korf typed it all up on a primitive Mac and applied a set designer’s flair to the exuberant cover logo.
+
+“... and with 52 points," I announce at the KLM gate with every scrapbook viewiing, “Best Actress goes to Maggie Smith...“
+
+“Which one was Maggie Smith?" someone wonders aloud.
+
+“The old lady in *Three Tall Women,*” Brian explains, and I am glad I don’t have to.
+
+“Which one was *Three Tall Women*?”
+
+“The one about the old lady.”
+
+I like to think the ensuing eruption of laughter remains a permanent resident under the Amsterdam flourescents.
+
+Maggie Smith played old ladies for another 29 years.
+
 
 *fin*
 
