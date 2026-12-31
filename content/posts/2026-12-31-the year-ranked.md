@@ -169,11 +169,11 @@ Coming up. The loneliness of solo sports. The ache Olympians must feel in medal 
 
 Welcome back. It’s *This Ranking Life.* I’m Septimus Carr. Today’s program: “2026 Year-End Edition, in which Septimus learns that other people like to rank things, too.” We’re talking about the sorrows and joys of ranking things. We have arrived at Act Two of our program. Act Two. No I in Team.
 
-If you read my review of Marlon James’s *The Disappearers*, you remember that my brother convinced our fourth grade class to rank the 1982 Oscar nominees. Once you’re in that deep, you never stop ranking, no matter how rank the rank.
+If you read my <a href="https://septimuscarr.com/posts/2026-11-09-disappearers-marlon-james/" target="_blank">review</a> of Marlon James’s *The Disappearers*, you remember that my brother convinced our fourth grade class to rank the 1982 Oscar nominees. Once you’re in that deep, you never stop ranking, no matter how rank the rank.
 
 I entered adolescence bearing a certain degree of hidden shame at the inner fervor with which I greeted ranking opportunities. A tortured core that never forgot the day when Owen Justice snatched my line-ruled personal Oscar picks right out of my hands, studied them with a skeptical smirk, and rendered his verdict with devastating clarity: “The nominees in every category all come from the same seven films!” I snatched the papers back and whispered my defense. *“I’m not allowed to see R-rated films.”*
 
-As those of you who read my October 5 review of Barbara Kingsolver’s *Partita* and Hernan Diaz’s *Ply* will recall, my ranking instinct was reinforced in my teen years by high school speech team competitions. Oh, the ecstasies of its endless arithmetic orderings!
+As those of you who read my October 5 <a href="https://septimuscarr.com/posts/2026-10-06-ply-partita-review/" target="_blank">review</a> of Barbara Kingsolver’s *Partita* and Hernan Diaz’s *Ply* will recall, my ranking instinct was reinforced in my teen years by high school speech team competitions. Oh, the ecstasies of its endless arithmetic orderings!
   
 I would part with sleep at some absurdly sunless wee small hour and perform my eight-minute comic one-man-show three to five times over the course of a single Saturday tournament. Each performance was pitted against five other multi-character scenes of a similar nature, and one to three judges would scribble constructive feedback on letter-sized critique sheets before affixing our efforts with an indelible *rank.* 
 
@@ -299,13 +299,15 @@ Across the table, Chris blew dismissive cigarette smoke at the adjacent table.
 >After lunch, I slept, wrote, slept, read, slept, watched TV, and slept in my little hotel room. When I couldn’t put off dinner any longer, I finally walked across the street through spattering drizzle and very high winds, bought a vegetable pasty (too greasy to eat, it turned out), and made more tea. Then, skipping Neville’s Island, I read, packed, and slept some more. Oh yeah, I saw far too much of Far & Away, a cheesy drama from America set in Ireland with Tom Cruise and Nicole Kidman. All in all, an awful day, I’d say.<br>
 <cite>My London journal, January 17, 1995.</cite>
 
-The drafty train to Stratford-upon-Avon the morning of the 18th was torture to begin with. But somehow our entire class missed the planned connection, we were forced to backtrack across miles of English countryside, arrived too late for our bus, and ended up waiting sullenly in a one-room train station that quickly rocketed to the pinnacle of my Top Five Most Drafty Train Stations. And now, in the waiting room of the Bridge House Medical Centre on Scholars Lane, Professor Korf feels a compulsive need to fill every silence with avuncular advice.
+The drafty train to Stratford-upon-Avon the morning of the 18th was torture to begin with. But somehow our entire class missed the planned connection, we were forced to backtrack across miles of English countryside, arrived too late for our bus, and ended up waiting sullenly in a one-room train station that quickly rocketed to the pinnacle of my Top Five Most Excruciating Environs. 
+
+Later, in the waiting room of the Bridge House Medical Centre on Scholars Lane, Professor Korf compulsively filled the silence with avuncular advice.
 
 “I know you think of yourself as a squirt," he said, choosing his words carefully. "But it won't be long before necessity will change that." 
 
 How do you respond to such a statement? Particularly when your squirt self is mired somewhere between mortified and grateful, your emerging adult is slightly affronted, and the mononucleosis proliferating your white blood cell count is sapping your capacity to run a cost-benefit analysis between them?
 
-That afternoon, I force my besieged immune system to walk all over Stratford, preparing my class presentation on Henrik Ibsen’s Peer Gynt, which we will see at the intimate Swan Theatre. At the Shakespeare Centre Library Reading Room on Henley Street, I xerox seven or eight reviews.
+That afternoon, I force my besieged immune system to walk all over Stratford, preparing my class presentation on Henrik Ibsen’s *Peer Gynt,* which we will see at the intimate Swan Theatre. At the Shakespeare Centre Library Reading Room on Henley Street, I xerox seven or eight reviews.
 
 I have never forgotten the perspicacious glow of critical thought in these reviews.
 
@@ -409,7 +411,7 @@ I’m Septimus Carr; you’re reading my year-end review of 2026. We are now at 
 
 “You have glandular fever,” chirped Dr. Rudge over the communal phone in the crowded kitchen of the Hardwick House Bed and Breakfast on the morning of January 20. “You yanks call it *‘mono.’* Listen, love, the bottom line is this: Any appearance of recovery is an illusion. Keep resting until the disease is gone. No more—” I suspect she consulted her notes. “—all night essay writing sessions. No more drafty trains or touristy hikes across creation.”
 
-I don’t remember if it was I or Korf who ratted out my propensity for all-nighters, but if you read my July 1 essay, “Commemorating the Commemoration of Sir Tom Stoppard,” which is also full of London Stories, you know whereof I speak.
+I don’t remember if it was I or Korf who ratted out my propensity for all-nighters, but if you read my July 1 <a href="https://septimuscarr.com/posts/2026-07-01-stoppard/" target="_blank">essay, “Commemorating the Commemoration of Sir Tom Stoppard,” which is also full of London Stories, you know whereof I speak.
 
 “How do I know it’s gone if any recovery is an illusion?”
 
