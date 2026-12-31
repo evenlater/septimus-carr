@@ -3,7 +3,7 @@
 //                                 paste into a page or post that already exists: it takes that site's fonts, every rule
 //                                 in it starts with .ranked, and it has no blank lines, which would break it in Markdown.
 //                                 Neither has any scripts.
-//   scShelf.fonts(address, text)  the fonts, ready to go inside the page
+//   scShelf.fonts(address, page)  the fonts that page needs, ready to go inside it
 // Colors are here; words are in data/shelfyours.yaml.
 {
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}; // two lists on one page each need a switch of their own
@@ -14,7 +14,30 @@ const COLORS=[['lilac','#F0E8F5','#2A0E38','#7D2C66'],['white','#FFFFFF','#221A2
 const SQUARES=[['#8E2438','#FCEBDF'],['#2F4B8F','#EEF1FA'],['#C4A055','#2A1605'],['#1F5C4A','#EAF3EA'],['#E2A3AE','#3B0F22'],['#5E3278','#F5EAFB'],['#A5C9E0','#10263A'],['#AD4A2A','#FFF1E4'],['#2B6A73','#EBF6F5'],['#D9C49A','#33241A']];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),far=(a,b)=>Math.hypot(...rgb(a).map((v,i)=>v-rgb(b)[i]));
 const look=s=>{const C=COLORS.find(c=>c[0]==s.p?.c)||COLORS[0],Q=SQUARES.filter(q=>far(q[0],C[1])>70);return{C,sq:n=>Q[(n+(n/Q.length|0)*3)%Q.length]}};
-const say=(s,i)=>s.p?.w?.[i]||['',''],paras=m=>m.split('\n').filter(Boolean),left=s=>s.b.filter((_,i)=>!s.o.includes(i)).map(([t,a])=>t+(a?', '+a:''));
+const say=(s,i)=>s.p?.w?.[i]||['',''],left=s=>s.b.filter((_,i)=>!s.o.includes(i)).map(([t,a])=>t+(a?', '+a:''));
+// what a reader writes may use <b> <i> <em> <strong> <u> <br> and <a href="https://...">. A tag works once it is closed, so a half-typed
+// one can't run on down the page, or down the site it's pasted into. Anything else shows as typed. Gives back paragraphs, one to a line
+const TAG=/(<\/?(?:b|i|em|strong|u)>|<\/a>|<a href=["'“”]?https?:\/\/[^\s"'“”<>]+["'“”]?>|<br ?\/?>|\n)/i,isA=t=>/^<a /i.test(t);
+const rich=m=>{
+  const T=String(m??'').split(TAG),pair={},wait=[],open=[],P=['']; // every second piece is a tag or a new line
+  T.forEach((t,i)=>{
+    if(!(i%2)||t=='\n'||/^<br/i.test(t))return;
+    const n=/\w+/.exec(t)[0].toLowerCase();if(t[1]!='/'){wait.push([n,i]);return}
+    const k=wait.map(x=>x[0]).lastIndexOf(n);if(k<0)return;
+    const at=wait[k][1];wait.length=k;if(n=='a'&&T.some((x,j)=>j>at&&pair[j]&&isA(x)))return; // no links inside links
+    pair[at]=pair[i]=n;
+  });
+  const put=h=>P[P.length-1]+=h,ends=()=>open.map(x=>`</${x[0]}>`).reverse().join('');
+  T.forEach((t,i)=>{
+    if(!(i%2)||!pair[i]&&t!='\n'&&!/^<br/i.test(t))put(esc(t));
+    else if(t=='\n'){put(ends());P.push(open.map(x=>x[1]).join(''))}
+    else if(!pair[i])put('<br>');
+    else if(t[1]=='/')put(`</${open.pop()[0]}>`);
+    else{const h=isA(t)?`<a href="${esc(/https?:[^\s"'“”<>]+/i.exec(t)[0])}" target="_blank" rel="noopener">`:`<${pair[i]}>`;open.push([pair[i],h]);put(h)}
+  });
+  return P.filter(l=>l.replace(/<(?!br)[^>]*>/g,'').trim());
+};
+const line=m=>rich(m).join(' '),text=m=>rich(m).map(l=>`<p>${l}</p>`).join('');
 const byline=(s,w)=>s.p?.by?w.rankedby.replace('NAME',s.p.by):'';
 
 const HEAD="'Cormorant Garamond',Georgia,serif",TEXT="'EB Garamond',Georgia,serif";
@@ -56,12 +79,13 @@ const STYLE=`.ranked{color:var(--ink);background:var(--page);font:19px/1.5 ${TEX
 .ranked .tog:not(:checked)~ol .say{display:none}
 .ranked .rest{margin-top:24px}
 .ranked .made{margin-top:28px;font-size:16px}
+.ranked .by i,.ranked .by em,.ranked .prize i,.ranked .prize em{font-style:normal}
 .ranked a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-width:560px){.ranked li{grid-template-columns:42px minmax(0,1fr);column-gap:14px}.ranked .no{width:42px;height:42px;font-size:25px;grid-row:1/3}.ranked .ti{font-size:26px}.ranked .prize,.ranked .plain .prize{grid-column:2;text-align:left;max-width:none;padding-top:1px}.ranked .say{grid-column:1/3}.ranked .plain li,.ranked .tog:not(:checked)~ol li{grid-template-columns:32px minmax(0,1fr)}.ranked .plain .no,.ranked .tog:not(:checked)~ol .no{align-self:start;margin-top:2px}}
 @media print{.ranked,.ranked *{print-color-adjust:exact;-webkit-print-color-adjust:exact}.ranked{display:table;width:100%;font-size:12pt;line-height:1.42}.ranked .edge{display:table-header-group;break-inside:avoid}.ranked .edge.f{display:table-footer-group}.ranked .edge::before{content:"";display:block;height:.6in}.ranked .in{max-width:none;padding:0 .8in}.ranked .name{font-size:38pt}.ranked .bar label{display:none}.ranked .bar{height:8px}.ranked li{padding:12px 0}.ranked .no{width:38px;height:38px;font-size:22px}.ranked .ti{font-size:17pt}.ranked .au{font-size:12pt}.ranked .lead{font-size:13pt}}`;
-const FACES=[['Cormorant Garamond','normal',600,'cormorant-garamond-latin-600-normal'],['EB Garamond','normal',400,'eb-garamond-latin-400-normal'],['EB Garamond','italic',400,'eb-garamond-latin-400-italic'],['Cormorant Garamond','normal',600,'cormorant-garamond-latin-ext-600-normal',1],['EB Garamond','normal',400,'eb-garamond-latin-ext-400-normal',1]];
+const FACES=[['Cormorant Garamond','normal',600,'cormorant-garamond-latin-600-normal'],['EB Garamond','normal',400,'eb-garamond-latin-400-normal'],['EB Garamond','italic',400,'eb-garamond-latin-400-italic'],['Cormorant Garamond','normal',600,'cormorant-garamond-latin-ext-600-normal',1],['EB Garamond','normal',400,'eb-garamond-latin-ext-400-normal',1],['EB Garamond','normal',700,'eb-garamond-latin-700-normal',2]]; // 1: only for letters like č and ō. 2: only for bold
 const LATIN='U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',EXT='U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF';
-const faces=src=>FACES.filter(f=>src(f[3])).map(([n,s,w,f,x])=>`@font-face{font-family:'${n}';font-style:${s};font-weight:${w};font-display:swap;src:url(${src(f)}) format('woff2');unicode-range:${x?EXT:LATIN}}`).join('\n');
+const faces=src=>FACES.filter(f=>src(f[3])).map(([n,s,w,f,x])=>`@font-face{font-family:'${n}';font-style:${s};font-weight:${w};font-display:swap;src:url(${src(f)}) format('woff2');unicode-range:${x==1?EXT:LATIN}}`).join('\n');
 const needsExt=t=>/[\u0100-\u0130\u0132-\u0151\u0154-\u02ba\u1e00-\u1eff]/.test(t);
 
 // s: {n, b: [[title, author]], o: [places in b, best first], p: {by, x: opening, c: color, q: no credit line, w: {place: [prize, note]}}}
@@ -73,13 +97,13 @@ scShelf.page=(s,o)=>{
     const row=(i,n)=>{const[t,a]=s.b[i],[z,m]=say(s,i);return`  <li style="${c(n)}">
     <span class="no">${n+1}</span>
     <div><${H} class="ti">${esc(t)}</${H}>${a?` <span class="au">${esc(a)}</span>`:''}</div>${z?`
-    <span class="prize">${esc(z)}</span>`:''}${m?`
-    <div class="say">${paras(m).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`:''}
+    <span class="prize">${line(z)}</span>`:''}${m?`
+    <div class="say">${text(m)}</div>`:''}
   </li>`};
     return`<div class="ranked" style="${attr}"><div class="edge"></div><div class="in">
 <${H1} class="name">${esc(name)}</${H1}>${by?`
-<p class="by">${esc(by)}</p>`:''}${p.x?`
-<div class="lead">${paras(p.x).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`:''}
+<p class="by">${line(by)}</p>`:''}${p.x?`
+<div class="lead">${text(p.x)}</div>`:''}
 <div class="ribbon" aria-hidden="true">${s.o.map((_,n)=>`<i style="--c:${sq(n)[0]}"></i>`).join('')}</div>
 ${noted?`<input type="checkbox" class="tog" id="${id}" checked>
 <div class="bar"><label for="${id}">${esc(w.shownotes)}</label></div>
@@ -116,10 +140,10 @@ ${faces(o.src)}
 };
 
 const url=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result.replace(/^data:[^;,]*/,'data:font/woff2'));r.onerror=n;r.readAsDataURL(b)});
-// the fonts go inside the page, so it looks the same anywhere. The second set, for letters like č and ō, only goes in when it's needed
-scShelf.fonts=async(at,text)=>{
-  const got={};
-  await Promise.all(FACES.filter(f=>!f[4]||needsExt(text)).map(async f=>{try{const r=await fetch(at+f[3]+'.woff2');if(r.ok)got[f[3]]=await url(await r.blob())}catch{}}));
+// the fonts go inside the page, so it looks the same anywhere. The ones for letters like č and ō, and for bold, only go in when they're needed
+scShelf.fonts=async(at,page)=>{
+  const got={},need=[true,needsExt(page),/<(?:b|strong)>/.test(page)];
+  await Promise.all(FACES.filter(f=>need[f[4]||0]).map(async f=>{try{const r=await fetch(at+f[3]+'.woff2');if(r.ok)got[f[3]]=await url(await r.blob())}catch{}}));
   return f=>got[f];
 };
 }

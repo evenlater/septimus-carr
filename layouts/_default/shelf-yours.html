@@ -30,7 +30,8 @@
   <div class="act" id="act" hidden><button class="main" id="mine" hidden>Rank these myself</button><button class="main" id="page" hidden>Make it a page</button><button id="link">Copy the link</button><button id="copy">Copy the list</button><button id="new">Start another shelf</button><button id="back" hidden>Back to your shelves</button><button id="del">Delete this shelf</button><p id="msg" aria-live="polite"></p><input id="url" readonly aria-label="Link to this shelf" hidden></div>
   <div id="make" hidden>
    <form id="say">
-    <div><label for="by" data-w="byline">{{ $w.byline | plainify }}</label><input id="by" maxlength="60" autocomplete="off"></div>
+    <div class="row" id="tags" role="group" aria-label="Formatting"><button type="button" data-f="b" aria-label="Bold" title="Bold"><b>B</b></button><button type="button" data-f="i" aria-label="Italic" title="Italic"><i>I</i></button><button type="button" data-f="u" aria-label="Underline" title="Underline"><u>U</u></button><button type="button" data-f="a">Link</button></div>
+    <div><label for="by" data-w="byline">{{ $w.byline | plainify }}</label><input id="by" maxlength="160" autocomplete="off"></div>
     <div><label for="lead" data-w="opening">{{ $w.opening | plainify }}</label><textarea id="lead" rows="2" maxlength="1200"></textarea></div>
     <fieldset><legend data-w="color">{{ $w.color | plainify }}</legend><div id="colors"></div></fieldset>
     <div><p data-w="saysomething">{{ $w.saysomething | plainify }}</p><ol id="says"></ol></div>

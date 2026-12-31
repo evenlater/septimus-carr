@@ -2,7 +2,7 @@
 // in the reader's browser, and a shared link carries its whole list after the #. Words are in data/shelfyours.yaml.
 {
 const $=i=>document.getElementById(i),words=JSON.parse($('own-words').textContent),{TONES}=scShelf;
-const KEY='carr-own-shelves-1',GUEST='carr-guest-shelf',MAX=150,LONG=160,NOTE=1200;
+const KEY='carr-own-shelves-1',GUEST='carr-guest-shelf',MAX=150,LONG=160,NOTE=1200,SHORT=160;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const phone=()=>innerWidth<560;
@@ -13,13 +13,14 @@ document.querySelectorAll('[data-w]').forEach(e=>e.innerHTML=fmt(words[e.dataset
 scShelf.own={words,fmt}; // for the page where the words get written
 
 /* ---- shelves: {n: name, b: [[title, author], …], o: [places in b, best first], p: the page made from it, if there is one} ----
-   p: {by: who ranked it, x: opening, c: color, q: true for no credit line, w: {place in b: [prize, note]}} */
+   p: {by: who ranked it, x: opening, c: color, q: true for no credit line, w: {place in b: [prize, note]}}
+   by, x, prizes and notes are kept as typed, tags and all. shelf-page.js turns the tags into bold, italics and links */
 const clean=(s,n)=>String(s??'').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e\ufeff]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 const lines=s=>String(s??'').slice(0,NOTE*2).split(/\r\n?|\n/).map(l=>clean(l,NOTE)).filter(Boolean).join('\n').slice(0,NOTE);
 const paper=(p,at)=>{
   if(!p||typeof p!='object')return{};
-  const w={};for(const i in p.w||{}){const k=at.get(+i),v=p.w[i];if(k==null||!Array.isArray(v))continue;const z=clean(v[0],60),m=lines(v[1]);if(z||m)w[k]=[z,m]}
-  return{p:{by:clean(p.by,60),x:lines(p.x),q:!!p.q,c:scShelf.COLORS.some(c=>c[0]==p.c)?p.c:scShelf.COLORS[0][0],w}};
+  const w={};for(const i in p.w||{}){const k=at.get(+i),v=p.w[i];if(k==null||!Array.isArray(v))continue;const z=clean(v[0],SHORT),m=lines(v[1]);if(z||m)w[k]=[z,m]}
+  return{p:{by:clean(p.by,SHORT),x:lines(p.x),q:!!p.q,c:scShelf.COLORS.some(c=>c[0]==p.c)?p.c:scShelf.COLORS[0][0],w}};
 };
 const proper=x=>{ // whatever comes out of storage or a link is checked before it is used
   if(!x||!Array.isArray(x.b))return null;
@@ -124,21 +125,43 @@ $('sheet').onload=()=>{size();$('sheet').contentDocument?.fonts?.ready.then(size
 const drawForm=s=>{
   $('by').value=s.p.by;$('lead').value=s.p.x;$('credit').checked=!s.p.q;
   $('colors').innerHTML=scShelf.COLORS.map((c,i)=>{const n=esc(words.colors.split('\n')[i]?.trim()||c[0]);return`<label title="${n}" style="--c:${c[1]};--d:${c[3]}"><input type="radio" name="color" value="${c[0]}" aria-label="${n}"${c[0]==s.p.c?' checked':''}><span></span></label>`}).join('');
-  $('says').innerHTML=s.o.map((i,n)=>{const[z,m]=s.p.w[i]||['',''],t=esc(s.b[i][0]);return`<li><details${z||m||!n?' open':''}><summary>${n+1}. ${t}</summary><input data-of="${i}" data-at="0" maxlength="60" value="${esc(z)}" placeholder="${esc(words.prize)}" aria-label="Prize for ${t}"><textarea data-of="${i}" data-at="1" maxlength="${NOTE}" rows="2" placeholder="${esc(words.note)}" aria-label="Note about ${t}">${esc(m)}</textarea></details></li>`}).join('');
+  $('says').innerHTML=s.o.map((i,n)=>{const[z,m]=s.p.w[i]||['',''],t=esc(s.b[i][0]);return`<li><details${z||m||!n?' open':''}><summary>${n+1}. ${t}</summary><input data-of="${i}" data-at="0" maxlength="${SHORT}" value="${esc(z)}" placeholder="${esc(words.prize)}" aria-label="Prize for ${t}"><textarea data-of="${i}" data-at="1" maxlength="${NOTE}" rows="2" placeholder="${esc(words.note)}" aria-label="Note about ${t}">${esc(m)}</textarea></details></li>`}).join('');
 };
 const typed=()=>{clearTimeout(soon);soon=setTimeout(async()=>{if(view!='page')return;save();await relink();drawPage(true)},250)};
 $('say').onsubmit=e=>e.preventDefault();
 $('say').oninput=e=>{
   const p=sh().p,x=e.target,i=x.dataset.of;
-  if(x==$('by'))p.by=clean(x.value,60);
+  if(x==$('by'))p.by=clean(x.value,SHORT);
   else if(x==$('lead'))p.x=lines(x.value);
   else if(x==$('credit'))p.q=!x.checked;
   else if(x.name=='color')p.c=x.value;
-  else if(i!=null){const v=p.w[i]||['',''];v[x.dataset.at]=x.dataset.at=='1'?lines(x.value):clean(x.value,60);v[0]||v[1]?p.w[i]=v:delete p.w[i]}
+  else if(i!=null){const v=p.w[i]||['',''];v[x.dataset.at]=x.dataset.at=='1'?lines(x.value):clean(x.value,SHORT);v[0]||v[1]?p.w[i]=v:delete p.w[i]}
   typed();
 };
+/* the B, I, U and Link buttons put tags in whichever box was used last. Ctrl+B, Ctrl+I and Ctrl+U do the same */
+const box=e=>e.target.matches?.('#by,#lead,#says input,#says textarea')?e.target:null;
+let last=null;
+const type=(t,s,a,b)=>{ // typed in, so Ctrl+Z still works; then a to b is selected
+  if(t.value.length-(t.selectionEnd-t.selectionStart)+s.length>t.maxLength)return;
+  const was=t.selectionStart;t.focus();
+  if(!document.execCommand('insertText',false,s)){t.setRangeText(s,t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}))}
+  t.setSelectionRange(was+a,was+b);
+};
+const tag=(t,f)=>{
+  const s=t.value.slice(t.selectionStart,t.selectionEnd);
+  if(f=='a'){
+    const url=/^https?:\/\/\S+$/.test(s.trim())?s.trim():'';
+    url?type(t,`<a href="${url}">link words</a>`,url.length+11,url.length+21):type(t,`<a href="https://">${s||'link words'}</a>`,9,17);return;
+  }
+  const m=new RegExp(`^<${f}>([^]*)</${f}>$`).exec(s),out=m?m[1]:`<${f}>${s}</${f}>`;
+  s?type(t,out,0,out.length):type(t,out,f.length+2,f.length+2);
+};
+$('say').addEventListener('focusin',e=>{last=box(e)||last});
+$('tags').onmousedown=e=>e.preventDefault(); // the box keeps its selection
+$('tags').onclick=e=>{const f=e.target.closest('[data-f]')?.dataset.f;if(f)tag(last?.isConnected&&last.offsetParent?last:$('lead'),f)};
+$('say').addEventListener('keydown',e=>{const k=e.key.toLowerCase(),t=box(e);if(t&&(e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&'biu'.includes(k)&&k){e.preventDefault();tag(t,k)}});
 const give=(blob,ext)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=(title(sh()).normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'My-shelf')+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
-$('save').onclick=async()=>{const f=await scShelf.fonts(FONTS,JSON.stringify([sh(),words]));give(new Blob([page(f).html],{type:'text/html'}),'.html')};
+$('save').onclick=async()=>{const f=await scShelf.fonts(FONTS,page(near).html);give(new Blob([page(f).html],{type:'text/html'}),'.html')};
 $('block').onclick=async()=>{$('pmsg').innerHTML=await copy(page(near).block,'')?word('copiedblock'):"This browser wouldn't copy it."}; // to go inside a page or post that already exists
 $('print').onclick=()=>{$('sheet').contentWindow.focus();$('sheet').contentWindow.print()};
 $('plink').onclick=async()=>{$('pmsg').innerHTML=link&&await copy(link,'')?word(link.length>8e3?'longlink':'copiedpage'):"This browser wouldn't copy it."};
