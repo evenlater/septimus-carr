@@ -272,7 +272,7 @@ I’m Septimus Carr. We’re thinking about ranking today. Act Three. Hide It Un
 
 The viral onset of the dreaded “kissing disease” claimed me around New Year’s 1995. I spent the balance of my winter break slumbering like a tranquilized buffalo in the attic of my parents’ centenarian house, with Jeff Buckley’s “So Real” playing on repeat. *“And I couldn't awake from the nightmare, that sucked me in and pulled me under…”*  
 
-Money was tight that year, and my brother and I returned to find there was literally no place like home for the holidays. Our room was occupied by Tetsuya and Reiko, a newlywed Japanese couple who were perfectly lovely when gentle Reiko wasn’t barging in on you as you stepped into the shower. (“She. Did not. *See?* Anything,” Tetsuya haltingly reassured me at breakfast.) I thought I’d licked the pesky pestilence by the time I pantingly arrived at the gate ten minutes and a sheet of glass away from boarding my first-ever airplane at what is now Gerald R. Ford International Airport, my mono likely replicating right through my immune defenses in exact proportion to the weight of my overstuffed duffle bag. 
+Money was tight that year, and my brother and I returned to find there was literally no place like home for the holidays. Our room was occupied by Tetsuya and Reiko, a newlywed Japanese couple who were perfectly lovely when gentle Reiko wasn’t barging in on you as you stepped into the shower. (“She did not see anything,” Tetsuya calmly assured me at breakfast.) I thought I’d licked the pesky pestilence by the time I pantingly arrived at the gate ten minutes and a sheet of glass away from boarding my first-ever airplane at what is now Gerald R. Ford International Airport, my mono likely replicating right through my immune defenses in exact proportion to the weight of my overstuffed duffle bag. 
 
 “When you go to the *airport,*” scolded Korf, the chaperoning professor, “you go on time!” 
 
@@ -314,7 +314,7 @@ That afternoon, I force my besieged immune system to walk all over Stratford, pr
 
 The critics are hardly unanimous in their assessments, but the dissenters are no less memorable in their wordcraft.
 
->The on-stage band in period gear, playing cheering bits of Wagner and Zorba The Greek, gives the production the feel of a fancy-dress party, and the songs, with Adrian Mitchell’s jolly-jolly politically correct lyrics, have the effect of someone playing the bouzouki during the Oresetia.<br>
+>The on-stage band in period gear, playing cheering bits of Wagner and Zorba The Greek, gives the production the feel of a fancy-dress party, and the songs, with Adrian Mitchell’s jolly-jolly politically correct lyrics, have the effect of someone playing the bouzouki during the Oresteia.<br>
 <cite>John Peter, <em>Sunday Times</em>. April 8, 1994.</cite>
 
 Newspaper critics in this country are an endangered species. How many widely distributed writers today would indulge in a passage like this?
@@ -322,7 +322,7 @@ Newspaper critics in this country are an endangered species. How many widely dis
 >Alex Jennings as the hero displays terrific chameleon powers. That outsize face of his has always struck me as coming straight off a playing card in Alice, but this places no limits on the range of masks his Peer can present to the world: blarneying Irish loon with the mischievous twinkle and the calculating curl to the upper lip; rangy mock-majestic pseudo-prophet; oldster agape with tearful horror at the dawning sense of waste.<br>
 <cite>Paul Taylor, <em>Independent</em>. May 6, 1994.</cite>
 
-I’d say Taylor first for the pinpoint vocabulary. Then Peter, whose reductive “bouzouki during the Oresetia” lodged permanently in my memory long before I had any idea what those things were. Wardle deserves better than third for the incomparable comparative critique.
+I’d say Taylor first for the pinpoint vocabulary. Then Peter, whose reductive “bouzouki during the Oresteia” lodged permanently in my memory long before I had any idea what those things were. Wardle deserves better than third for the incomparable comparative critique.
 
 I ranked them, but I ranked them in silence, like the newspaper comic strips I compulsively and secretly scored each morning at breakfast. Chris was so right. What was the point?
 
@@ -479,7 +479,7 @@ I was the sole presenter at the Korfy Awards, which were hastily revealed to an 
 
 “The one about the old lady.”
 
-I like to think the ensuing eruption of laughter remains a permanent resident under the Amsterdam flourescents.
+I like to think the ensuing eruption of laughter remains a permanent resident under the Amsterdam fluorescents.
 
 Maggie Smith played old ladies for another 29 years.
 
