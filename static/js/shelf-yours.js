@@ -163,6 +163,22 @@ $('say').addEventListener('keydown',e=>{const k=e.key.toLowerCase(),t=box(e);if(
 const give=(blob,ext)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=(title(sh()).normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'My-shelf')+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
 $('save').onclick=async()=>{const f=await scShelf.fonts(FONTS,page(near).html);give(new Blob([page(f).html],{type:'text/html'}),'.html')};
 $('block').onclick=async()=>{$('pmsg').innerHTML=await copy(page(near).block,'')?word('copiedblock'):"This browser wouldn't copy it."}; // to go inside a page or post that already exists
+// what the reader sees is what they get: with the page's "Show notes" switched off, the notes stay out of the pictures and the text
+const shown=()=>{const s=sh(),off=$('sheet').contentDocument?.querySelector('.tog')?.checked===false;return off?{...s,p:{...s.p,w:Object.fromEntries(Object.entries(s.p.w).map(([i,[z]])=>[i,[z,'']]))}}:s};
+$('text').onclick=async()=>{
+  const t=scShelf.post(shown(),opts());let ok=true;
+  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([t.html],{type:'text/html'}),'text/plain':new Blob([t.text],{type:'text/plain'})})])}catch{ok=false}
+  $('pmsg').textContent=ok?'Copied. Paste it into your post.':"This browser wouldn't copy it.";
+};
+$('pics').onclick=async()=>{
+  const s=shown(),b=$('pics');b.disabled=true;$('pmsg').textContent='Making the pictures…';
+  try{
+    const L=await scShelf.pictures(s,opts(),await scShelf.fonts(FONTS,page(near).html));
+    for(const x of L){give(x.blob,(L.length>1?`-${x.from}-${x.to}`:'')+'.png');await new Promise(y=>setTimeout(y,250))}
+    $('pmsg').textContent=L.length>1?`${L.length} pictures saved. If only one arrived, your browser may be asking whether this site can download several files.`:'Picture saved.';
+  }catch{$('pmsg').textContent="This browser couldn't make the pictures."}
+  b.disabled=false;
+};
 $('print').onclick=()=>{$('sheet').contentWindow.focus();$('sheet').contentWindow.print()};
 $('plink').onclick=async()=>{$('pmsg').innerHTML=link&&await copy(link,'')?word(link.length>8e3?'longlink':'copiedpage'):"This browser wouldn't copy it."};
 $('done').onclick=()=>show('shelf');
