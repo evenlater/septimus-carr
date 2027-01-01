@@ -300,7 +300,7 @@ Across the table, Chris blew dismissive cigarette smoke at the adjacent table.
 
 The drafty train to Stratford-upon-Avon the morning of the 18th was torture to begin with. But somehow our entire class missed the planned connection, we were forced to backtrack across miles of English countryside, arrived too late for our bus, and ended up waiting sullenly in a one-room train station that quickly rocketed to the pinnacle of my Top Five Most Excruciating Environs. 
 
-Later, in the waiting room of the Bridge House Medical Centre on Scholars Lane, Professor Korf compulsively filled the silence with avuncular advice.
+Later, in the waiting room of the Bridge House Medical Centre on Scholars Lane, Professor Korf filled the silence with avuncular advice.
 
 “I know you think of yourself as a squirt," he said, choosing his words carefully. "But it won't be long before necessity will change that." 
 
