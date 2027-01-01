@@ -124,42 +124,41 @@ Coming up. The loneliness of solo sports. The ache Olympians must feel in medal 
   </li>
   <li style="--c:#1F5C4A;--n:#EAF3EA">
     <span class="no">4</span>
-    <div><h3 class="ti">Yevgeny Onegin</h3> <span class="au">Alexander Pushkin</span></div>
-    <div class="say"><p>The shine of Pushkin&#39;s wit is not shine for shine&#39;s sake. It is consistently matched by his wisdom and honesty.</p></div>
+    <div><h3 class="ti">What We Can Know</h3> <span class="au">Ian McEwan</span></div>
+    <div class="say"><p>A finely calibrated indictment of the present from the perspective of a compromised future. I had a hard time deciding between this and *John of John*. McEwan’s novel lacks the confessional depth of Stuart’s, but it is a substantive and captivating read that layers historical, literary, and psychological insight into an era-straddling semi-sci-fi thriller.</p></div>
   </li>
   <li style="--c:#E2A3AE;--n:#3B0F22">
     <span class="no">5</span>
+    <div><h3 class="ti">Yevgeny Onegin</h3> <span class="au">Alexander Pushkin</span></div>
+    <div class="say"><p>The shine of Pushkin&#39;s wit is not shine for shine&#39;s sake. It is consistently matched by his wisdom and honesty.</p></div>
+  </li>
+  <li style="--c:#5E3278;--n:#F5EAFB">
+    <span class="no">6</span>
     <div><h3 class="ti">Johannes Brahms</h3> <span class="au">Jan Swafford</span></div>
     <span class="prize">Top Nonfiction</span>
     <div class="say"><p>Starts slow and builds to a profound apotheosis. Swafford&#39;s confidence as a biographer seems to mount in lockstep with the confidence of his subject, so that by Brahms’s breakthroughs of the late 1860s and beyond, writer and composer achieve a harmony that will last.</p></div>
   </li>
-  <li style="--c:#5E3278;--n:#F5EAFB">
-    <span class="no">6</span>
+  <li style="--c:#A5C9E0;--n:#10263A">
+    <span class="no">7</span>
     <div><h3 class="ti">Fathers and Sons</h3> <span class="au">Ivan Turgenev</span></div>
     <div class="say"><p>A compact character study with timeless political dimensions, and it&#39;s not always clear which character is at the story&#39;s heart. The book&#39;s most heartbreaking moment, to me, was also its funniest: an adult son confiscates his earnest father&#39;s copy of Pushkin in affectionate remonstration. The nation&#39;s most revered genius is embarrassingly bourgeois.</p></div>
   </li>
-  <li style="--c:#A5C9E0;--n:#10263A">
-    <span class="no">7</span>
+  <li style="--c:#AD4A2A;--n:#FFF1E4">
+    <span class="no">8</span>
     <div><h3 class="ti">The Disappearers</h3> <span class="au">Marlon James</span></div>
     <div class="say"><p>As extravagant as Douglas Stuart is restrained, Marlon James has put his people&#39;s essence on the permanent record, and that trivializes the book&#39;s shortcomings.</p></div>
   </li>
-  <li style="--c:#AD4A2A;--n:#FFF1E4">
-    <span class="no">8</span>
+  <li style="--c:#2B6A73;--n:#EBF6F5">
+    <span class="no">9</span>
     <div><h3 class="ti">The Poisonwood Bible</h3> <span class="au">Barbara Kingsolver</span></div>
     <span class="prize">Top Contemporary Novel</span>
     <div class="say"><p>If it is a trifle overextended in its prolonged denouement, the narrative quintet have by then earned their author a place in the upper strata of modern fiction.</p></div>
   </li>
-  <li style="--c:#2B6A73;--n:#EBF6F5">
-    <span class="no">9</span>
+  <li style="--c:#D9C49A;--n:#33241A">
+    <span class="no">10</span>
     <div><h3 class="ti">Romola</h3> <span class="au">George Eliot</span></div>
     <span class="prize">Most Chronically Underrated</span>
     <div class="say"><p>Overlook the travelogue quality of the early goings. Ignore the zealous admiration of a zealot by one of literature&#39;s most intellectually balanced minds. Trust Eliot&#39;s innate, compassionate comprehension of our common humanity, and her unfailing ability to propel a captivating story.</p></div>
-  </li>
-  <li style="--c:#D9C49A;--n:#33241A">
-    <span class="no">10</span>
-    <div><h3 class="ti">The Biographer&#39;s Tale</h3> <span class="au">A.S. Byatt</span></div>
-    <span class="prize">Most Chronically Misunderstood</span>
-    <div class="say"><p>The refusal to conform was confounding to many critics and readers, but if you resolve to find Ibsen, Galton, and Linnaeus — and protagonist Nanson — as fascinating as Byatt does, the unconventionality is the point, and the rewards are capacious.</p></div>
   </li>
 </ol>
 <p class="made"><a href="https://septimuscarr.com/shelf/yours/" target="_blank" rel="noopener">Made at septimuscarr.com/shelf/yours</a></p>
