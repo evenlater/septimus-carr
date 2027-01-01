@@ -177,7 +177,7 @@ As those of you who read my October 5 <a href="https://septimuscarr.com/posts/20
   
 I would part with sleep at some absurdly sunless wee small hour and perform my eight-minute comic one-man-show three to five times over the course of a single Saturday tournament. Each performance was pitted against five other multi-character scenes of a similar nature, and one to three judges would scribble constructive feedback on letter-sized critique sheets before affixing our efforts with an indelible *rank.* 
 
-Awards followed finals, but that only gave you a trophy and a bottom line. The real ranker’s gold lay in those critique sheets—and a solitary copy of the tabulation sheet, the only way to see your opponent’s actual swings and misses. The latter was hard to get your hands on; The former were passed back seat by seat on the school bus just prior to our departure. Even as the bus lumbered and bounced from far-flung suburbia to near-West suburbia, the missives were still making their way to their intended audience. With each disclosure, the yellow bus would erupt with exclamations both rapturous and melancholic. 
+Awards followed finals, but that only gave you a trophy and a bottom line. The real ranker’s gold lay in those critique sheets—and a solitary copy of the tabulation sheet, the only way to see your opponent’s actual swings and misses. The latter was hard to get your hands on; the former were passed back seat by seat on the school bus just prior to our departure. Even as the bus lumbered and bounced from far-flung suburbia to near-West suburbia, the missives were still making their way to their intended audience. With each disclosure, the yellow bus would erupt with exclamations both rapturous and melancholic. 
 
 “I got a One in my second round! I finally beat George Axelrod!”
 
@@ -284,7 +284,7 @@ The night we saw *Les Miserables,* a searing pain was starting to clasp my swell
 
 “Thomasina is the kind of girl you bring home and show off to your parents.”
 
-“*Éponine* would know how to show you a better time, and anyway, Thomasina is, what 13?”
+“*Éponine* would know how to show you a better time, and anyway, Thomasina is, what, 13?”
 
 “But the actress, dude, how old is the *actress*?”
 
@@ -377,7 +377,7 @@ From *This Ranking Life,* I’m Septimus Carr. More from Stratford when our prog
     <span class="no">1</span>
     <div><h3 class="ti">Brahms X Radiohead</h3> <span class="au">Steve Hackman &#38; CSO</span></div>
     <span class="prize">Shouldn&#39;t Work But Boy Did It Prize</span>
-    <div class="say"><p>August 14 - Brahms First Symphony, his breakthrough masterpiece, hits it off on an improbable first date with <i>OK Computer,</i> the alt-rock classic. By the end of the evening, I was ready to bless the union and walk one of them down the aisle.</p></div>
+    <div class="say"><p>August 14 - Brahms’sFirst Symphony, his breakthrough masterpiece, hits it off on an improbable first date with <i>OK Computer,</i> the alt-rock classic. By the end of the evening, I was ready to bless the union and walk one of them down the aisle.</p></div>
   </li>
   <li style="--c:#2F4B8F;--n:#EEF1FA">
     <span class="no">2</span>
@@ -389,7 +389,7 @@ From *This Ranking Life,* I’m Septimus Carr. More from Stratford when our prog
     <span class="no">3</span>
     <div><h3 class="ti">Ein Deutsches Requiem</h3> <span class="au">CSO &#38; Chicago Symphony Chorus</span></div>
     <span class="prize">When We Dead Awaken Prize</span>
-    <div class="say"><p>October 31 - Writing in 1889 as music critic Corno di Bassetto, playwright Bernard Shaw found Brahms Requiem &#34;a solid piece of music manufacture&#34; by &#34;a first-class undertaker,&#34; but objected to requiems on principle: &#34;A requiem overdoes it, even when there is an actual bereavement to be sympathized with; but in a concert-room when there is nobody dead, it is the very wantonness of make-believe.&#34;</p><p>Due respect, Corno, but on this All Hallows Eve, the reverberant Symphony Chorus produced a consonance so exquisite I felt the dead sneaking invisibly into the sixth-floor Flynn Gallery to revisit the good old days. Those of us who still had breath to hold in exhilaration were doing the same, among us my 95-year-old father, whose bass graced the Chicago Symphony Chorus in its earliest years.</p></div>
+    <div class="say"><p>October 31 - Writing in 1889 as music critic Corno di Bassetto, playwright Bernard Shaw found Brahms’sRequiem &#34;a solid piece of music manufacture&#34; by &#34;a first-class undertaker,&#34; but objected to requiems on principle: &#34;A requiem overdoes it, even when there is an actual bereavement to be sympathized with; but in a concert-room when there is nobody dead, it is the very wantonness of make-believe.&#34;</p><p>Due respect, Corno, but on this All Hallows Eve, the reverberant Symphony Chorus produced a consonance so exquisite I felt the dead sneaking invisibly into the sixth-floor Flynn Gallery to revisit the good old days. Those of us who still had breath to hold in exhilaration were doing the same, among us my 95-year-old father, whose bass graced the Chicago Symphony Chorus in its earliest years.</p></div>
   </li>
   <li style="--c:#1F5C4A;--n:#EAF3EA">
     <span class="no">4</span>
