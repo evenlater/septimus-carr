@@ -1,5 +1,5 @@
 /* Homepage strip for the shelf */
-.shelf-strip{background:#331546;color:#EAE4F4;padding:26px 48px 30px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:44px;align-items:center}
+.shelf-strip{background:#331546;color:#EAE4F4;padding:26px 48px 30px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:52px;align-items:center}
 .shelf-row{display:flex;align-items:flex-end;gap:2px;min-height:224px;border-bottom:12px solid #7A5230;text-decoration:none;box-shadow:0 3px 0 #4E3119}
 .shelf-row:focus-visible{outline:3px solid #C4A055;outline-offset:4px}
 .shelf-spine{min-width:0;display:flex;align-items:center;justify-content:center;border-radius:3px 3px 0 0;writing-mode:vertical-rl;text-orientation:sideways;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.05;text-align:center;padding:24px 0;overflow:hidden;box-shadow:inset 5px 0 0 rgba(255,255,255,.1),inset -6px 0 0 rgba(0,0,0,.2);position:relative}
@@ -7,8 +7,8 @@
 .shelf-spine::before{top:12px}
 .shelf-spine::after{bottom:12px}
 .shelf-spine em{font-style:normal}
-.shelf-strip h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:38px;line-height:1.08;color:#EAE4F4;margin-bottom:10px}
-.shelf-strip p{font-size:16px;line-height:1.5;color:#B0A8CC}
-.shelf-strip .rl{margin-right:26px}
+.shelf-strip h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.08;color:#EAE4F4;margin-bottom:14px}
+.shelf-strip .rl{display:flex;width:fit-content;margin:0;padding:9px 0;font-size:clamp(11px,1vw,13.5px);line-height:1.3}
+.shelf-strip .rl:last-child{padding-bottom:0}
 .shelf-strip+.home-pair{padding-top:26px}
-@media(max-width:760px){.shelf-strip{grid-template-columns:minmax(0,1fr);padding:22px 20px 26px;gap:20px}}
+@media(max-width:760px){.shelf-strip{grid-template-columns:minmax(0,1fr);padding:22px 20px 26px;gap:20px}.shelf-strip h2{font-size:38px}.shelf-strip .rl{font-size:12.5px}}
