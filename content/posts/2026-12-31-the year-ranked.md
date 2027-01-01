@@ -125,7 +125,7 @@ Coming up. The loneliness of solo sports. The ache Olympians must feel in medal 
   <li style="--c:#1F5C4A;--n:#EAF3EA">
     <span class="no">4</span>
     <div><h3 class="ti">What We Can Know</h3> <span class="au">Ian McEwan</span></div>
-    <div class="say"><p>A finely calibrated indictment of the present from the perspective of a compromised future. I had a hard time deciding between this and *John of John*. McEwan’s novel lacks the confessional depth of Stuart’s, but it is a substantive and captivating read that layers historical, literary, and psychological insight into an era-straddling semi-sci-fi thriller.</p></div>
+    <div class="say"><p>A finely calibrated indictment of the present from the perspective of a compromised future. I had a hard time deciding between this and <em>John of John</em>. McEwan’s novel lacks the confessional depth of Stuart’s, but it is a substantive and captivating read that layers historical, literary, and psychological insight into an era-straddling semi-sci-fi thriller.</p></div>
   </li>
   <li style="--c:#E2A3AE;--n:#3B0F22">
     <span class="no">5</span>
