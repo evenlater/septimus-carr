@@ -280,7 +280,7 @@ It was one of two times in my life that exact sentence has been disdainfully hur
 
 I was reasonably healthy for about two weeks. It was a glorious run. Museums and shopping by day, the National, the Barbican, or the West End by night. But the more theater I saw, the more my fingers itched to write up rankings. I had few close friends among my classmates, and every time I started to put pen to paper, a dread fear of Owen Justice’s resurrection sucked me in and pulled me under.
 
-The night we saw *Les Miserables,* a searing pain was starting to clasp my swelling throat glands. I could barely keep my head above my shoulders as my classmates skipped down Tottenham Court Road. I was barely paying attention to the happy chatter, but a sudden realization dawned on me. They were ranking play characters. Not the way I would—Top Five Symbols of the Waning American Dream, Top Five Performances by an Über-talented Nepo Baby—but it was ranking, nonethless. The guys were noisily evaluating theatrical heroines as potential mates.
+The night we saw *Les Miserables,* a searing pain was starting to clasp my swelling throat glands. I could barely keep my head above my shoulders as my classmates skipped down Tottenham Court Road. I was barely paying attention to the happy chatter, but a sudden realization dawned on me. They were ranking play characters. Not the way I would—Top Five Symbols of the Waning American Dream, Top Five Performances by an Über-talented Nepo Baby—but it was ranking, nonetheless. The guys were noisily evaluating theatrical heroines as potential mates.
 
 “Thomasina is the kind of girl you bring home and show off to your parents.”
 
