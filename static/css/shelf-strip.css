@@ -8,6 +8,8 @@
 .shelf-spine::after{bottom:12px}
 .shelf-spine em{font-style:normal}
 .shelf-strip h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.08;color:#EAE4F4;margin-bottom:14px}
+.shelf-strip h2 a{color:inherit;text-decoration:none}
+.shelf-strip h2 a:hover{color:#C4A055}
 .shelf-strip .rl{display:flex;width:fit-content;margin:0;padding:9px 0;font-size:clamp(11px,1vw,13.5px);line-height:1.3}
 .shelf-strip .rl:last-child{padding-bottom:0}
 .shelf-strip+.home-pair{padding-top:26px}

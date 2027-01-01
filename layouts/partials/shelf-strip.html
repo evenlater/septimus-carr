@@ -8,11 +8,11 @@
 {{ end }}
 <link rel="stylesheet" href="{{ "css/shelf-strip.css" | relURL }}">
 <div class="shelf-strip">
-  <a class="shelf-row" id="shelf-row" href="{{ "/shelf/" | relURL }}#play" aria-label="Compare today's eight books"></a>
+  <a class="shelf-row" id="shelf-row" href="{{ "/shelf/" | relURL }}" aria-label="Visit Septimus's Shelf"></a>
   <div>
-    <h2>Visit Septimus's Shelf!</h2>
+    <h2><a href="{{ "/shelf/" | relURL }}">Visit Septimus's Shelf!</a></h2>
     <a class="rl" href="{{ "/shelf/" | relURL }}">Let Septimus show you around</a>
-    <a class="rl" href="{{ "/shelf/" | relURL }}#play">Play a book themed game</a>
+    <a class="rl" href="{{ "/shelf/" | relURL }}#play">Play a book-themed game</a>
     <a class="rl" href="{{ "/shelf/" | relURL }}#overall">Septimus ranks his books</a>
     <a class="rl" href="{{ "/shelf/yours/" | relURL }}">Build a shelf of your own</a>
   </div>
