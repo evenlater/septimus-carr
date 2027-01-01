@@ -1,0 +1,24 @@
+{{/* The menu on every Shelf page. Call it with "shelf" or "yours", whichever page it is on.
+     On /shelf/ itself, js/shelf.js switches views without a reload and keeps the cart count; everywhere else these are plain links. */}}
+{{ $shelf := "/shelf/" | relURL }}
+<div class="head" role="navigation" aria-label="Septimus's Shelf"><div class="row">
+<a class="tab" id="tab-home" data-go="home" href="{{ $shelf }}"{{ if eq . "shelf" }} aria-current="page"{{ end }}>My Shelf</a>
+<a class="tab" id="tab-play" data-go="play" href="{{ $shelf }}#play">Games</a>
+<a class="tab" id="tab-lists" data-go="lists" href="{{ $shelf }}#overall">Ranked Lists</a>
+<a class="tab" id="tab-yours" href="{{ $shelf }}yours/"{{ if eq . "yours" }} aria-current="page"{{ end }}>Your Shelf</a>
+<a class="tab" id="tab-cart" data-go="cart" href="{{ $shelf }}#cart">Cart: 0</a>
+</div></div>
+{{ if ne . "shelf" }}
+<script>
+(function () {
+  function count() {
+    try {
+      var c = JSON.parse(localStorage.getItem('carr-shelf-1') || '{}').cart;
+      document.getElementById('tab-cart').textContent = 'Cart: ' + (Array.isArray(c) ? c.length : 0);
+    } catch (e) {}
+  }
+  count();
+  addEventListener('pageshow', count);
+})();
+</script>
+{{ end }}

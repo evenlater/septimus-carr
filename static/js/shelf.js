@@ -1,4 +1,5 @@
-// The shelf page (/shelf/). Books live in data/shelf.yaml, rankings in data/shelfranks.yaml.
+// The shelf page (/shelf/): the front page with every book on it, the games and the ranked lists.
+// Books live in data/shelf.yaml, rankings in data/shelfranks.yaml, the front page's words in data/shelfhome.yaml.
 {
 const ALL=JSON.parse(document.getElementById('shelf-data').textContent),words=JSON.parse(document.getElementById('shelf-notes').textContent)||{};
 const $=i=>document.getElementById(i),by=Object.fromEntries(ALL.map(b=>[b.id,b]));
@@ -15,8 +16,8 @@ const fmt=s=>esc(s).replace(/&#60;(\/?(?:b|i|em|strong|u))&#62;/gi,'<$1>');
 const shop=b=>b.i&&!b.ns?'https://bookshop.org/book/'+b.i:'https://bookshop.org/search?keywords='+encodeURIComponent(b.t+' '+b.a.replace(/^on /,''));
 const press=(box,at,v)=>box.querySelectorAll(`[${at}]`).forEach(x=>x.setAttribute('aria-pressed',x.getAttribute(at)==v));
 const phone=()=>innerWidth<560;
-const KEY='carr-shelf-1',HAND=8,HANDS=5;
-let view='play',cat='overall',yr='',show='read',when='',ord='rank',ranking=false,pin=null,hov=null,g=null,read=new Set,cart=[],tsort=null;
+const KEY='carr-shelf-1',HAND=8,HANDS=5,HELLO=$('title').textContent,LEVELS=[...document.querySelectorAll('.lvl')];
+let view='home',cat='overall',yr='',show='read',when='',ord='rank',ranking=false,pin=null,hov=null,g=null,read=new Set,cart=[],tsort=null;
 // ranked order for each list, from data/shelfranks.yaml
 const ranks={};
 for(const[c]of CATS)ranks[c]=ALL.filter(b=>b.r?.[c]).sort((a,b)=>a.r[c]-b.r[c]).map(b=>b.id);
@@ -50,6 +51,17 @@ const clue=b=>{
 };
 const wrapped=()=>g.step%2==1,hand=()=>g.hands[g.step>>1].map(i=>by[i]),pair=()=>g.pairs[g.step>>1].map(i=>by[i]),last=()=>g.step==2*(HANDS-1);
 const tally=()=>{const H=hand();return{you:H.filter(b=>b.s=='tbr'&&read.has(b.id)).length,him:H.filter(b=>b.s=='read'&&!read.has(b.id)).length,both:H.filter(b=>b.s=='read'&&read.has(b.id)).length}};
+
+/* ---- the front page: every book he owns, shelved by author like a library ---- */
+const surname=b=>b.az||b.a.split(/ and | & /)[0].split(' ').pop();
+const library=()=>[...BOOKS].sort((a,b)=>surname(a).localeCompare(surname(b),'en')||a.a.localeCompare(b.a,'en')||a.y-b.y);
+// Games goes under the first row, Ranked Lists under the second, Your Shelf under the third. How many books make a row depends
+// on the screen, so let them fall into rows first, then slip each level in where a row starts.
+const levels=()=>{
+  LEVELS.forEach(x=>x.remove());
+  const foot=x=>x.offsetTop+x.offsetHeight,starts=[...$('shelf').querySelectorAll('.w')].filter((x,i,W)=>!i||foot(x)>foot(W[i-1])+9);
+  LEVELS.forEach((x,i)=>starts[i+1]?starts[i+1].before(x):$('shelf').append(x));
+};
 
 /* ---- the lists ---- */
 const any=s=>BOOKS.some(b=>b.s==s&&(cat=='overall'||b.k?.includes(cat))); // does this list have any books of that kind?
@@ -100,7 +112,7 @@ const look=async b=>{
   try{if(b.i)u=await tryImg(OL+'isbn/'+b.i+'-L.jpg?default=false');if(!u)u=await byTitle(b)}catch{}
   if(!u)return;b.c=u;
   document.querySelectorAll(`[data-board="${b.id}"]`).forEach(x=>x.outerHTML=`<img class="cv" src="${u}" alt="">`);
-  if((hov||pin)==b.id)drawDock();if(hov==b.id)drawPeek();if(cart.includes(b.id))drawCart();
+  if(docked()==b.id)drawDock();if(hov==b.id)drawPeek();if(cart.includes(b.id))drawCart();
 };
 const spine=(b,big,n,rib,k)=>{
   const essay=b.s=='essay',h=big?(phone()?196:276):essay?212:196,len=b.t.length,lines=len>52?3:len>25?2:1;
@@ -122,8 +134,9 @@ const rankRows=()=>{
 };
 const place=(i,to)=>{const R=myOrder().filter(x=>x!=i);if(to!=null)R.splice(Math.max(0,Math.min(R.length,to)),0,i);mine[cat]=R;if(OWNER)ranks[cat]=R;drawShelf();saveRank()};
 const drawShelf=()=>{
-  const el=$('shelf'),lists=view=='lists';
-  el.className='shelf'+(lists?' all':wrapped()?' wrap':'');
+  const el=$('shelf'),lists=view=='lists',home=view=='home';
+  el.className='shelf'+(lists||home?' all':wrapped()?' wrap':'');
+  if(home){let k=-1;el.innerHTML=library().map(b=>spine(b,false,0,false,k=b.tone==k?(k+3)%TONES.length:b.tone)).join('')+'<div class="w fill"></div>';fit();levels();return}
   if(lists&&ranking){el.className='rk';el.innerHTML=rankRows();return}
   if(lists){
     const{L,no,q}=list(),byRank=ord=='rank',mixed=show=='both'&&!byRank&&cat!='essays';let out='',was='',k=-1;
@@ -148,14 +161,15 @@ const fit=()=>{ // shrink a title until it sits inside its spine, then widen the
     if(over()&&e.offsetWidth>s.clientWidth-8&&(!big||!phone()))s.parentNode.style.setProperty('--b',e.offsetWidth+12+'px');
   }
 };
-document.fonts?.ready.then(()=>fit());
+document.fonts?.ready.then(()=>{fit();if(view=='home')levels()});
 
 /* ---- words around the shelf ---- */
 const text=()=>{
-  const lists=view=='lists',es=cat=='essays';
-  $('tab-play').setAttribute('aria-pressed',!lists);$('tab-lists').setAttribute('aria-pressed',lists);
-  $('score').hidden=lists||wrapped();$('step').hidden=lists;$('tools').hidden=$('filters').hidden=!lists;$('act').hidden=lists;
+  const lists=view=='lists',home=view=='home',es=cat=='essays';
+  for(const v of['home','play','lists'])view==v?$('tab-'+v).setAttribute('aria-current','page'):$('tab-'+v).removeAttribute('aria-current');
+  $('home').hidden=!home;$('sub').hidden=home;$('score').hidden=view!='play'||wrapped();$('step').hidden=$('act').hidden=view!='play';$('tools').hidden=$('filters').hidden=!lists;
   $('which').hidden=!lists;$('title').classList.toggle('unseen',lists); // on the lists, the list picker is the heading; the words stay for screen readers
+  if(home){$('title').textContent=HELLO;return}
   if(lists){
     $('title').textContent=NAME[cat]+(cat=='new'&&yr?' in '+yr:'')+(when?', read in '+when:'');
     $('years').hidden=cat!='new'||ranking;$('shows').hidden=es||cat=='booker'||ranking;$('ord').hidden=$('q').hidden=$('as-table').hidden=ranking;
@@ -200,11 +214,12 @@ const status=b=>{
 };
 const long=b=>b.np?'':b.p.toLocaleString()+(b.s=='essay'?' words':' pages');
 const placed=b=>(byYear()&&list().no(b)?`Number ${list().no(b)} in ${$('title').textContent}. `:'')+CATS.filter(([c])=>ranks[c].includes(b.id)).map(([c,n])=>`Number ${ranks[c].indexOf(b.id)+1} in ${n}`).join('. ');
-// Game 1, before the reveal: point at a spine to see its cover and author. It must not hint at whether Septimus has read the
-// book, so no essay picture and no dates. After the reveal the panel under the shelf takes over.
+// Point at a spine to see its cover and author, on the front page and in Game 1 before the reveal. The game must not hint at
+// whether Septimus has read the book, so no essay, no picture and no dates there. After the reveal the panel under the shelf
+// takes over. On the ranked lists, pointing at a book does nothing; a click opens the panel.
 const drawPeek=()=>{
-  const b=by[hov],P=$('peek'),s=b&&$('shelf').querySelector(`[data-id="${b.id}"]`);P.hidden=!s||view!='play'||wrapped()||g.shown;if(P.hidden)return;
-  P.innerHTML=(b.c?`<img class="cv" src="${b.c}" alt="">`:`<span class="blank" data-board="${b.id}" style="${css(b)}">${esc(b.t)}</span>`)+`<span><b>${esc(b.t)}</b>${esc(b.a)}</span>`;look(b);
+  const b=by[hov],P=$('peek'),s=b&&$('shelf').querySelector(`[data-id="${b.id}"]`);P.hidden=!s||!(view=='home'||view=='play'&&!wrapped()&&!g.shown);if(P.hidden)return;
+  P.innerHTML=(b.c?`<img class="cv" src="${b.c}" alt="">`:`<span class="blank" data-board="${b.id}" style="${css(b)}">${esc(b.t)}</span>`)+`<span><b>${esc(b.t)}</b>${esc(b.a)}${view=='home'&&b.u&&b.s!='tbr'?`<small>Essay: ${esc(b.e)}</small>`:''}</span>`;look(b);
   putPeek(s);const i=P.querySelector('img');if(i&&!i.complete)i.onload=()=>{if(hov==b.id&&s.isConnected)putPeek(s)}; // a cover that arrives late makes the card wider
 };
 const putPeek=s=>{
@@ -212,9 +227,11 @@ const putPeek=s=>{
   P.style.left=Math.max(edge,Math.min(o.width-w-edge,r.left-o.left+r.width/2-w/2))+'px';
   P.style.top=(r.top-h-10>60?r.top-h-10:r.bottom+22)-o.top+'px'; // above the spine, or below it when the menu bar is in the way
 };
+// The panel. In the games it follows the pointer after a reveal; on the front page and the lists it opens only when a book is clicked.
+const docked=()=>view=='play'?hov||pin:pin;
 const drawDock=()=>{
-  const b=by[hov||pin],ok=b&&(view=='lists'||(wrapped()?g.pick:g.shown)),D=$('dock');D.hidden=!ok||ranking;if(!ok)return;
-  D.classList.toggle('fix',view=='lists');$('d-x').hidden=view!='lists';
+  const b=by[docked()],game=view=='play',ok=b&&(!game||(wrapped()?g.pick:g.shown)),D=$('dock');D.hidden=!ok||ranking;if(!ok)return;
+  D.classList.toggle('fix',!game);$('d-x').hidden=game;
   look(b);const alt=esc(b.t),es=b.s=='essay',pl=placed(b);
   $('d-pics').innerHTML=(b.h?`<img class="hero" src="${b.h}" alt="Essay image for ${alt}">`:'')+(b.c?`<img class="cov" src="${b.c}" alt="Cover of ${alt}">`:'')||`<div class="blank" style="${css(b)}">${alt}</div>`;
   $('d-text').innerHTML=`<h2>${alt}</h2><p>${esc(b.a)}${es?'':', '+b.y+(b.tr?'. Translated by '+esc(b.tr):'')}. ${long(b)}</p>`.replace(/([?!.])\. /,'$1 ')+`<p class="st">${esc(status(b)+(pl?'. '+pl:''))}</p>`+(b.cap?`<p class="cap${es?' mine':''}"${es?' tabindex="0"':''}>${es?fmt(b.cap):esc(b.cap)}</p>`:'')+(b.u&&!es?`<p><a href="${b.u}" target="_blank" rel="noopener">${b.s=='tbr'?'Same author':'Essay'}: ${esc(b.e)}</a></p>`:'');
@@ -234,10 +251,10 @@ const drawTable=()=>{
 };
 const all=()=>{tidy();text();drawNote();drawShelf();drawDock();drawPeek();drawCart();if(view=='play'&&!wrapped())hand().forEach(look)};
 const best=()=>{const H=hand();return(H.find(b=>b.h&&b.c)||H.find(b=>b.h||b.c)||H[0]).id};
-const firstPin=()=>{tidy();pin=view=='lists'?(innerWidth>820&&!ranking?list().L[0]?.id||null:null):wrapped()?g.pick:g.shown?best():null;hov=null};
+const firstPin=()=>{tidy();pin=view!='play'?null:wrapped()?g.pick:g.shown?best():null;hov=null};
 
 /* ---- notes above each list and at the foot of the page, from data/shelfnotes.yaml; blank ones stay hidden ---- */
-const slotNow=()=>view=='play'?'play':show=='ref'?'needed':show=='tbr'&&cat!='essays'&&cat!='booker'?'tbr':cat;
+const slotNow=()=>view!='lists'?view:show=='ref'?'needed':show=='tbr'&&cat!='essays'&&cat!='booker'?'tbr':cat;
 // "ranked" shows on every ranked list, but only while the books really do run best first from the left
 const rankedNote=()=>words.ranked&&!words[cat]&&view=='lists'&&cat!='essays'&&(show=='read'||show=='both')&&ord=='rank'&&ranks[cat].length?`<p>${fmt(words.ranked)}</p>`:'';
 const drawNote=()=>{const put=(el,k)=>{el.innerHTML=k!='about'&&ranking?'':(el.id=='note'?rankedNote():'')+(words[k]?`<p>${fmt(words[k])}</p>`:'');el.hidden=!el.innerHTML};put($('note'),slotNow());put($('about'),'about');$('foot').hidden=!words.about};
@@ -251,11 +268,11 @@ $('shelf').addEventListener('click',e=>{
   if(view=='play'&&!wrapped()&&!g.shown){read.has(id)?read.delete(id):read.add(id);s.setAttribute('aria-pressed',read.has(id));save();if(!mouse){hov=read.has(id)?id:null;drawPeek()}return}
   pin=id;hov=null;$('shelf').querySelectorAll('.pin').forEach(x=>x.classList.remove('pin'));s.classList.add('pin');drawDock();
 });
-const over=(e,ok)=>{const s=e.target.closest('[data-id]');if(s&&ok(s)&&s.dataset.id!=hov){hov=s.dataset.id;drawDock();drawPeek()}};
+const over=(e,ok)=>{const s=e.target.closest('[data-id]');if(view!='lists'&&s&&ok(s)&&s.dataset.id!=hov){hov=s.dataset.id;if(view=='play')drawDock();drawPeek()}};
 let mouse=true;addEventListener('pointerdown',e=>{mouse=e.pointerType=='mouse';if(!mouse&&!e.target.closest('#shelf')&&!$('peek').hidden){hov=null;drawPeek()}},true); // no hover on a phone: a tap shows the card, a tap elsewhere puts it away
-$('shelf').addEventListener('pointerover',e=>over(e,()=>e.pointerType=='mouse'));
+$('shelf').addEventListener('pointerover',e=>{if(hov&&e.target.closest('.lvl')){hov=null;drawPeek()}over(e,()=>e.pointerType=='mouse')});
 $('shelf').addEventListener('focusin',e=>over(e,s=>s.matches(':focus-visible')));
-$('shelf').addEventListener('pointerleave',e=>{if(hov&&e.pointerType=='mouse'){pin??=hov;hov=null;drawDock();drawPeek()}});
+$('shelf').addEventListener('pointerleave',e=>{if(hov&&e.pointerType=='mouse'){if(view=='play'){pin??=hov;hov=null;drawDock()}hov=null;drawPeek()}});
 $('shelf').addEventListener('focusout',()=>{if(!$('peek').hidden){hov=null;drawPeek()}});
 addEventListener('keydown',e=>{if(e.key=='Escape')$('peek').hidden=true});
 $('go').onclick=()=>{
@@ -265,13 +282,20 @@ $('go').onclick=()=>{
   firstPin();all();
   if(next&&$('step').getBoundingClientRect().top<60)$('step').scrollIntoView({block:'start'});
 };
-const go=(v,c)=>{view=v;ranking=ranking&&v=='lists'&&!!c;if(ranking)yr='';if(c)cat=c;firstPin();all();mark()};
-const mark=()=>{const h='#'+(view=='play'?'play':cat+(when?'-'+when:''));if(location.hash!=h)try{history.replaceState(null,'',h)}catch{}}; // #contemporary-2026 opens that list on that year
-const land=h=>{try{h=decodeURIComponent(h)}catch{}const m=/^([a-z]+)-(\d{4})$/.exec(h);when='';if(m&&NAME[m[1]]){h=m[1];when=m[2];show='read';yr=''}if(NAME[h]){view='lists';cat=h}const b=by[h],hit=b&&b.s!='essay';if(hit){view='lists';cat=b.k[0];show=b.s;yr=''}firstPin();if(hit)pin=h;return!!hit||!!NAME[h]};
-const route=()=>{const h=location.hash.slice(1);if(NAME[h]){if(view!='lists'||cat!=h||when){when='';go('lists',h)}}else if(h=='play'){if(view!='play')go('play')}else if(land(h))all()};
+const go=(v,c)=>{const was=view;view=v;ranking=ranking&&v=='lists'&&!!c;if(ranking)yr='';if(c)cat=c;firstPin();all();mark(v!=was)};
+// The address says what is showing: nothing after /shelf/ for the front page, #play, or a list (#contemporary-2026 opens that list on that year).
+// Going from one part of the shelf to another is a step the browser's Back button can undo; changing lists isn't.
+const mark=step=>{const h=view=='home'?'':view=='play'?'#play':'#'+cat+(when?'-'+when:'');if(location.hash!=h)try{history[step?'pushState':'replaceState'](null,'',h||location.pathname+location.search)}catch{}};
+const land=h=>{try{h=decodeURIComponent(h)}catch{}const m=/^([a-z]+)-(\d{4})$/.exec(h);when='';if(m&&NAME[m[1]]){h=m[1];when=m[2];show='read';yr=''}if(h=='play')view='play';if(NAME[h]){view='lists';cat=h}const b=by[h],hit=b&&b.s!='essay';if(hit){view='lists';cat=b.k[0];show=b.s;yr=''}firstPin();if(hit)pin=h;return!!hit||!!NAME[h]};
+const route=()=>{const h=location.hash.slice(1);if(!h){if(view!='home')go('home')}else if(h=='cart')toCart();else if(NAME[h]){if(view!='lists'||cat!=h||when){when='';go('lists',h)}}else if(h=='play'){if(view!='play')go('play')}else if(land(h))all()};
 addEventListener('hashchange',route);
-$('tab-play').onclick=()=>go('play');$('tab-lists').onclick=()=>go('lists');
-$('tab-cart').onclick=()=>$('cart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const toCart=how=>$('cart').scrollIntoView({behavior:how||(matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')});
+// the menu and the links in the welcome: no reload, so the game, the list and ?publish stay as they were
+$('sc-shelf').addEventListener('click',e=>{
+  const a=e.target.closest('a[data-go]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();if(a.dataset.go=='cart')return toCart();
+  go(a.dataset.go);const top=$('tab-home').closest('.head');if(top.getBoundingClientRect().top<0)top.scrollIntoView();
+});
 const refresh=()=>{firstPin();all()};
 $('cats').onchange=()=>{const c=$('cats').value;$('q').value='';if(c=='booker'||c=='essays'||ranking){show='read';when=''}go('lists',c)};
 $('years').onchange=()=>{yr=$('years').value;if(yr=='2027'&&show=='read'&&!when)show='both';refresh()};
@@ -279,7 +303,7 @@ $('shows').onchange=()=>{const v=$('shows').value;when=/^r\d/.test(v)?v.slice(1)
 $('ord').onchange=()=>{ord=$('ord').value;refresh()};
 $('q').oninput=()=>{hov=null;text();drawShelf()};
 $('rank').onclick=()=>{ranking=!ranking;if(ranking){show='read';yr=when='';$('q').value=''}firstPin();all();mark()};
-$('publish').onclick=()=>{sessionStorage.setItem('carr-picks',JSON.stringify(picks()));location.href=document.querySelector('a.tab').href};
+$('publish').onclick=()=>{sessionStorage.setItem('carr-picks',JSON.stringify(picks()));location.href=$('tab-yours').href};
 $('d-x').onclick=()=>{pin=hov=null;drawShelf();drawDock()};
 $('as-table').onclick=()=>{tsort=null;drawTable();$('dlg').showModal()};
 $('t-x').onclick=()=>$('dlg').close();
@@ -297,4 +321,5 @@ let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!=ww){ww=innerWidt
 deal(true);
 land(location.hash.slice(1));
 all();
+if(location.hash=='#cart'){toCart('auto');document.fonts?.ready.then(()=>toCart('auto'))} // from the menu on Your Shelf
 }

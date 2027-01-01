@@ -6,7 +6,8 @@
     data/shelfranks.yaml     rankings
     data/shelfessaynotes.yaml  Septimus's notes on his essays
   Used by the shelf page, the homepage strip and the Authors pages. Short field names keep the page small:
-  t title, a author, y year, p pages (np: unknown), s read/ref/tbr/essay (ref: read what he needed), d date, m when read, k lists, r ranks, e/u essay, c cover, h picture, i isbn, ns no page at Bookshop
+  t title, a author, y year, p pages (np: unknown), s read/ref/tbr/essay (ref: read what he needed), d date, m when read, k lists, r ranks, e/u essay, c cover, h picture, i isbn, ns no page at Bookshop,
+  az surname, only when it isn't the last word of the name (from data/authorSort.yaml)
 */ -}}
 {{- $fm := newScratch -}}{{- $order := slice -}}{{- $url := newScratch -}}
 {{- $posts := where site.RegularPages "Section" "posts" -}}
@@ -92,6 +93,7 @@
   {{- $have := cond (eq $b.status "read") "read" (cond (eq $b.status "needed") "ref" "tbr") -}}
   {{- $e := dict "id" (trim (replaceRE `[^\p{L}\p{N}]+` "-" (lower $name)) "-") "t" $b.title "a" $b.author "y" $y "p" (int (default 300 $b.pages)) "s" $have "k" $lists -}}
   {{- if not $b.pages -}}{{- $e = merge $e (dict "np" 1) -}}{{- end -}}
+  {{- with index hugo.Data.authorSort $b.author -}}{{- if in . " " -}}{{- $e = merge $e (dict "az" .) -}}{{- end -}}{{- end -}}
   {{- if and $b.finished (ne $have "tbr") -}}
     {{- $d := time.AsTime $b.finished -}}
     {{- $when := string $d.Year -}}
