@@ -240,17 +240,17 @@ body {
              line-height: 1.06; color: #1C1410; margin-bottom: 16px; }
 .art-sub   { font-style: italic; font-size: 20px; color: #5A4E44; line-height: 1.4; margin-bottom: 22px; }
 .art-byline { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #C4A055; margin-bottom: 22px; }
-.art-photocredit { font-size: 0.8rem; font-style: italic; color: #C4A055; margin-top: -0.5rem; margin-bottom: 14px; letter-spacing: 0.01em; }
+.art-photocredit { font-size: 0.8rem; font-style: italic; color: #6F5B2F; margin-top: -0.5rem; margin-bottom: 14px; letter-spacing: 0.01em; }
 
 .art-photocredit a {
-  color: #A09488;
+  color: #4B4540;
   text-decoration: none;
-  border-bottom: 1px solid #D0C8BC;
+  border-bottom: 1px solid #B5A98F;
 }
 
 .art-photocredit a:hover {
-  color: #C4A055;
-  border-bottom-color: #C4A055;
+  color: #6F5B2F;
+  border-bottom-color: #6F5B2F;
 }
 .art-rule  { border: none; border-top: 1px solid #C4A055; margin-bottom: 40px; opacity: .5; }
 

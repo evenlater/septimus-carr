@@ -11,7 +11,7 @@
 <div id="sc-shelf" class="own">
 <div class="top">
  <div class="in">
-  <div class="head"><div class="row"><a class="tab" href="{{ "/shelf/" | relURL }}#play">Games</a><a class="tab" href="{{ "/shelf/" | relURL }}#overall">Ranked Lists</a><a class="tab" href="{{ "/shelf/yours/" | relURL }}" aria-current="page">Your Shelf</a></div></div>
+  {{ partial "shelf-menu.html" "yours" }}
   <div class="bar">
    <div><h1 id="title">{{ $w.heading | plainify }}</h1><p id="sub">{{ $w.intro | plainify }}</p></div>
    <div class="row" id="tools" hidden><select id="pick" aria-label="Your shelves" hidden></select><button id="edit">Edit titles</button><button id="rank">Rank this list</button></div>

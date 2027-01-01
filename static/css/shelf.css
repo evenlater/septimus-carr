@@ -43,6 +43,15 @@
 #sc-shelf .filters input::placeholder{color:#C8C0DC}
 #sc-shelf .note{max-width:760px;padding-block:2px 12px;font-size:18px}
 #sc-shelf .note p{margin:0 0 .6em;white-space:pre-line}
+/* The welcome on the front page. Words: data/shelfhome.yaml */
+#sc-shelf .hello{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 56px;padding-block:4px 14px;font-size:19px;line-height:1.48}
+#sc-shelf .hello p{margin:0 0 .8em}
+#sc-shelf .hello ul{list-style:disc;margin:0 0 .8em;padding:0 0 0 1.15em}
+#sc-shelf .hello li{margin:0 0 .55em}
+#sc-shelf .hello li::marker, #sc-shelf .hello a{color:var(--gold)}
+@media(max-width:900px){
+  #sc-shelf .hello{grid-template-columns:minmax(0,1fr);font-size:18px}
+}
 #sc-shelf .seg{display:flex}
 #sc-shelf .seg button{border-radius:0;margin-left:-1px}
 #sc-shelf .seg button:first-child{border-radius:3px 0 0 3px;margin:0}
@@ -53,6 +62,7 @@
 #sc-shelf .peek img, #sc-shelf .peek .blank{flex:none;height:150px;width:auto;max-width:130px;object-fit:contain;display:block}
 #sc-shelf .peek .blank{width:100px;padding:10px;background:var(--c);color:var(--t);display:grid;place-items:center;text-align:center;font:500 17px/1.05 var(--head);overflow:hidden}
 #sc-shelf .peek b{display:block;margin-bottom:4px;font:500 25px/1.05 var(--head)}
+#sc-shelf .peek small{display:block;margin-top:8px;font-size:16px;line-height:1.2;color:#6F5B2F}
 #sc-shelf .shelf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;min-height:306px}
 #sc-shelf .shelf.all{justify-content:flex-start;min-height:0;padding-bottom:10px}
 #sc-shelf .w{position:relative;display:flex;align-items:flex-end;padding:22px 1px 14px;flex:var(--g) 1 var(--b);max-width:calc(var(--b)*1.75)}
@@ -206,9 +216,11 @@
 #sc-shelf .foot{background:var(--plum);color:var(--pale);padding-block:26px 34px}
 #sc-shelf .foot .note{padding:0}
 
-/* Your Shelf (/shelf/yours/): a reader's own list */
+/* The menu on every Shelf page: layouts/partials/shelf-menu.html */
 #sc-shelf a.tab{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid currentColor;border-radius:3px;text-decoration:none}
 #sc-shelf a.tab[aria-current]{background:var(--pale);color:var(--plum);border-color:var(--pale)}
+
+/* Your Shelf (/shelf/yours/): a reader's own list */
 #sc-shelf.own .bar>div:first-child{flex:1 1 420px;max-width:760px}
 #sc-shelf.own select, #sc-shelf.own #add input, #sc-shelf.own textarea, #sc-shelf.own #url{min-height:44px;padding:8px 12px;border:1px solid #8E7BA3;border-radius:3px;background:var(--plum2);color:inherit;font:inherit}
 #sc-shelf.own select{max-width:260px}

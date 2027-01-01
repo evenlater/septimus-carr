@@ -1,0 +1,23 @@
+# The words on the front page of Septimus's Shelf (/shelf/).
+# Change any of them. Keep the text on the indented lines under its name: written that way,
+# apostrophes and quotation marks can't break the build. A blank line starts a new paragraph.
+# Tags such as <b>, <i> and <a href="https://..."> work.
+
+heading: |-
+  Welcome to Septimus's Shelf!
+
+welcome: |-
+  Oh, it's you! So glad you came to my library. Let me just gulp down the rest of this single malt and descend from the upper shelves to the ground floor. There are four levels here:
+
+# The list. The name of each one is a link, and comes before the words here.
+games: |-
+  Compare your shelves to mine? Which of us is better read? Also, read my summaries of my favorite tomes and decide which you'd rather read.
+lists: |-
+  My books are sorted by preference, so you see my favorite new books, contemporary books, and classics. Filter and sort as you please! You can ever rank them yourself.
+yours: |-
+  I had to sell a lot of books to pay off a certain gambling debt (I went all in on Pete Rose's Reds, but it turns out he's no longer with us), so there's lots of room for you! Import your Goodreads list and rank it. We'll supply gorgeous reports for free and won't store your data anywhere but your browser and some encrypted links. Not on Goodreads? Provide lists of anything you feel like ranking! It's your shelf, so have fun, and I'll play my vinyl collection of vintage opera.
+
+after: |-
+  While you're here, feel free to crack open a dusty volume, and, if you don't mind, dust it. There's Pledge in the corner. We just ask that you wear an apron.
+
+  Once everything shines like the top of the Empire State Building, you'll probably be so steamed you want to steal a few things. Ha ha, love it. Put anything you like in your cart. We'll keep track of the page count. When you're ready to make a break for it, click the link to Bookshop.org (they support independent booksellers!) and start sprinting — we have very large dogs.
