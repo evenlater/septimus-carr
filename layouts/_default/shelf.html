@@ -12,14 +12,12 @@
    <div class="score" id="score" hidden><span><b id="s-you">0</b>You</span><span><b id="s-him">0</b>Septimus</span><span><b id="s-draw">0</b>Draws</span></div>
    <div class="row" id="tools" hidden><button id="publish" data-home="{{ absURL "" }}" hidden>Make it a page</button><button id="as-table">See it as a table</button><button id="rank">Rank this list</button></div>
   </div>
+  {{/* js/shelf.js moves each .lvl in among the books, above a row of its own */}}
   <div id="home" class="hello">
-   <div>{{ range split (trim $w.welcome "\n ") "\n\n" }}<p>{{ . | safeHTML }}</p>{{ end }}
-    <ul>
-     <li><a data-go="play" href="{{ $shelf }}#play"><b>Games</b></a> - {{ $w.games | safeHTML }}</li>
-     <li><a data-go="lists" href="{{ $shelf }}#overall"><b>Ranked Lists</b></a> - {{ $w.lists | safeHTML }}</li>
-     <li><a href="{{ $shelf }}yours/"><b>Your Shelf</b></a> - {{ $w.yours | safeHTML }}</li>
-    </ul></div>
-   <div>{{ range split (trim $w.after "\n ") "\n\n" }}<p>{{ . | safeHTML }}</p>{{ end }}</div>
+   {{ range split (trim $w.welcome "\n ") "\n\n" }}<p>{{ . | safeHTML }}</p>{{ end }}
+   <div class="lvl"><h2><a data-go="play" href="{{ $shelf }}#play">Games</a></h2><p>{{ $w.games | safeHTML }}</p></div>
+   <div class="lvl"><h2><a data-go="lists" href="{{ $shelf }}#overall">Ranked Lists</a></h2><p>{{ $w.lists | safeHTML }}</p></div>
+   <div class="lvl"><h2><a href="{{ $shelf }}yours/">Your Shelf</a></h2><p>{{ $w.yours | safeHTML }}</p></div>
   </div>
   <div id="note" class="note" hidden></div>
   <div class="filters" id="filters" hidden>

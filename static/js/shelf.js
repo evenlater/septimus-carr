@@ -16,7 +16,7 @@ const fmt=s=>esc(s).replace(/&#60;(\/?(?:b|i|em|strong|u))&#62;/gi,'<$1>');
 const shop=b=>b.i&&!b.ns?'https://bookshop.org/book/'+b.i:'https://bookshop.org/search?keywords='+encodeURIComponent(b.t+' '+b.a.replace(/^on /,''));
 const press=(box,at,v)=>box.querySelectorAll(`[${at}]`).forEach(x=>x.setAttribute('aria-pressed',x.getAttribute(at)==v));
 const phone=()=>innerWidth<560;
-const KEY='carr-shelf-1',HAND=8,HANDS=5,HELLO=$('title').textContent;
+const KEY='carr-shelf-1',HAND=8,HANDS=5,HELLO=$('title').textContent,LEVELS=[...document.querySelectorAll('.lvl')];
 let view='home',cat='overall',yr='',show='read',when='',ord='rank',ranking=false,pin=null,hov=null,g=null,read=new Set,cart=[],tsort=null;
 // ranked order for each list, from data/shelfranks.yaml
 const ranks={};
@@ -55,6 +55,13 @@ const tally=()=>{const H=hand();return{you:H.filter(b=>b.s=='tbr'&&read.has(b.id
 /* ---- the front page: every book he owns, shelved by author like a library ---- */
 const surname=b=>b.az||b.a.split(/ and | & /)[0].split(' ').pop();
 const library=()=>[...BOOKS].sort((a,b)=>surname(a).localeCompare(surname(b),'en')||a.a.localeCompare(b.a,'en')||a.y-b.y);
+// Games goes above the first row, Ranked Lists above the second, Your Shelf above the rest. How many books make a row depends
+// on the screen, so let them fall into rows first, then slip each level in where a row starts.
+const levels=()=>{
+  LEVELS.forEach(x=>x.remove());
+  const foot=x=>x.offsetTop+x.offsetHeight,starts=[...$('shelf').querySelectorAll('.w')].filter((x,i,W)=>!i||foot(x)>foot(W[i-1])+9);
+  LEVELS.forEach((x,i)=>starts[i]?starts[i].before(x):$('shelf').append(x));
+};
 
 /* ---- the lists ---- */
 const any=s=>BOOKS.some(b=>b.s==s&&(cat=='overall'||b.k?.includes(cat))); // does this list have any books of that kind?
@@ -129,7 +136,7 @@ const place=(i,to)=>{const R=myOrder().filter(x=>x!=i);if(to!=null)R.splice(Math
 const drawShelf=()=>{
   const el=$('shelf'),lists=view=='lists',home=view=='home';
   el.className='shelf'+(lists||home?' all':wrapped()?' wrap':'');
-  if(home){let k=-1;el.innerHTML=library().map(b=>spine(b,false,0,false,k=b.tone==k?(k+3)%TONES.length:b.tone)).join('')+'<div class="w fill"></div>';fit();return}
+  if(home){let k=-1;el.innerHTML=library().map(b=>spine(b,false,0,false,k=b.tone==k?(k+3)%TONES.length:b.tone)).join('')+'<div class="w fill"></div>';fit();levels();return}
   if(lists&&ranking){el.className='rk';el.innerHTML=rankRows();return}
   if(lists){
     const{L,no,q}=list(),byRank=ord=='rank',mixed=show=='both'&&!byRank&&cat!='essays';let out='',was='',k=-1;
@@ -154,7 +161,7 @@ const fit=()=>{ // shrink a title until it sits inside its spine, then widen the
     if(over()&&e.offsetWidth>s.clientWidth-8&&(!big||!phone()))s.parentNode.style.setProperty('--b',e.offsetWidth+12+'px');
   }
 };
-document.fonts?.ready.then(()=>fit());
+document.fonts?.ready.then(()=>{fit();if(view=='home')levels()});
 
 /* ---- words around the shelf ---- */
 const text=()=>{
@@ -263,7 +270,7 @@ $('shelf').addEventListener('click',e=>{
 });
 const over=(e,ok)=>{const s=e.target.closest('[data-id]');if(view!='lists'&&s&&ok(s)&&s.dataset.id!=hov){hov=s.dataset.id;if(view=='play')drawDock();drawPeek()}};
 let mouse=true;addEventListener('pointerdown',e=>{mouse=e.pointerType=='mouse';if(!mouse&&!e.target.closest('#shelf')&&!$('peek').hidden){hov=null;drawPeek()}},true); // no hover on a phone: a tap shows the card, a tap elsewhere puts it away
-$('shelf').addEventListener('pointerover',e=>over(e,()=>e.pointerType=='mouse'));
+$('shelf').addEventListener('pointerover',e=>{if(hov&&e.target.closest('.lvl')){hov=null;drawPeek()}over(e,()=>e.pointerType=='mouse')});
 $('shelf').addEventListener('focusin',e=>over(e,s=>s.matches(':focus-visible')));
 $('shelf').addEventListener('pointerleave',e=>{if(hov&&e.pointerType=='mouse'){if(view=='play'){pin??=hov;hov=null;drawDock()}hov=null;drawPeek()}});
 $('shelf').addEventListener('focusout',()=>{if(!$('peek').hidden){hov=null;drawPeek()}});

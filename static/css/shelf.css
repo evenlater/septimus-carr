@@ -43,14 +43,17 @@
 #sc-shelf .filters input::placeholder{color:#C8C0DC}
 #sc-shelf .note{max-width:760px;padding-block:2px 12px;font-size:18px}
 #sc-shelf .note p{margin:0 0 .6em;white-space:pre-line}
-/* The welcome on the front page. Words: data/shelfhome.yaml */
-#sc-shelf .hello{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 56px;padding-block:4px 14px;font-size:19px;line-height:1.48}
-#sc-shelf .hello p{margin:0 0 .8em}
-#sc-shelf .hello ul{list-style:disc;margin:0 0 .8em;padding:0 0 0 1.15em}
-#sc-shelf .hello li{margin:0 0 .55em}
-#sc-shelf .hello li::marker, #sc-shelf .hello a{color:var(--gold)}
-@media(max-width:900px){
-  #sc-shelf .hello{grid-template-columns:minmax(0,1fr);font-size:18px}
+/* The front page: a welcome, then a few words above each level of books. Words: data/shelfhome.yaml */
+#sc-shelf .hello{padding-block:2px 6px;font-size:20px;line-height:1.42}
+#sc-shelf .hello p{margin:0 0 .6em}
+#sc-shelf .lvl{flex:0 0 100%;display:grid;grid-template-columns:158px minmax(0,1fr);gap:0 22px;align-items:baseline;padding-bottom:6px;font-size:19px;line-height:1.42}
+#sc-shelf .lvl h2{font-size:29px}
+#sc-shelf .lvl h2 a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:5px}
+#sc-shelf .lvl p{margin:0}
+@media(max-width:700px){
+  #sc-shelf .hello, #sc-shelf .lvl{font-size:18px;line-height:1.38}
+  #sc-shelf .lvl{display:block}
+  #sc-shelf .lvl h2{margin-bottom:5px}
 }
 #sc-shelf .seg{display:flex}
 #sc-shelf .seg button{border-radius:0;margin-left:-1px}
@@ -219,6 +222,11 @@
 /* The menu on every Shelf page: layouts/partials/shelf-menu.html */
 #sc-shelf a.tab{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid currentColor;border-radius:3px;text-decoration:none}
 #sc-shelf a.tab[aria-current]{background:var(--pale);color:var(--plum);border-color:var(--pale)}
+@media(max-width:560px){ /* one line on a phone, so the books aren't pushed off the screen */
+  #sc-shelf .head .row{width:100%;gap:5px}
+  #sc-shelf a.tab{flex:1 1 auto;justify-content:center;padding:8px 4px;font-size:clamp(14px,4vw,17px);white-space:nowrap}
+  #sc-shelf .bar:has(+.hello:not([hidden])) h1{font-size:clamp(25px,7.5vw,40px)}
+}
 
 /* Your Shelf (/shelf/yours/): a reader's own list */
 #sc-shelf.own .bar>div:first-child{flex:1 1 420px;max-width:760px}
