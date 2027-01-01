@@ -55,12 +55,12 @@ const tally=()=>{const H=hand();return{you:H.filter(b=>b.s=='tbr'&&read.has(b.id
 /* ---- the front page: every book he owns, shelved by author like a library ---- */
 const surname=b=>b.az||b.a.split(/ and | & /)[0].split(' ').pop();
 const library=()=>[...BOOKS].sort((a,b)=>surname(a).localeCompare(surname(b),'en')||a.a.localeCompare(b.a,'en')||a.y-b.y);
-// Games goes above the first row, Ranked Lists above the second, Your Shelf above the rest. How many books make a row depends
+// Games goes under the first row, Ranked Lists under the second, Your Shelf under the third. How many books make a row depends
 // on the screen, so let them fall into rows first, then slip each level in where a row starts.
 const levels=()=>{
   LEVELS.forEach(x=>x.remove());
   const foot=x=>x.offsetTop+x.offsetHeight,starts=[...$('shelf').querySelectorAll('.w')].filter((x,i,W)=>!i||foot(x)>foot(W[i-1])+9);
-  LEVELS.forEach((x,i)=>starts[i]?starts[i].before(x):$('shelf').append(x));
+  LEVELS.forEach((x,i)=>starts[i+1]?starts[i+1].before(x):$('shelf').append(x));
 };
 
 /* ---- the lists ---- */

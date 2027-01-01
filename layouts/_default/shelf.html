@@ -12,7 +12,7 @@
    <div class="score" id="score" hidden><span><b id="s-you">0</b>You</span><span><b id="s-him">0</b>Septimus</span><span><b id="s-draw">0</b>Draws</span></div>
    <div class="row" id="tools" hidden><button id="publish" data-home="{{ absURL "" }}" hidden>Make it a page</button><button id="as-table">See it as a table</button><button id="rank">Rank this list</button></div>
   </div>
-  {{/* js/shelf.js moves each .lvl in among the books, above a row of its own */}}
+  {{/* js/shelf.js moves each .lvl in among the books: one under each of the first three rows */}}
   <div id="home" class="hello">
    {{ range split (trim $w.welcome "\n ") "\n\n" }}<p>{{ . | safeHTML }}</p>{{ end }}
    <div class="lvl"><h2><a data-go="play" href="{{ $shelf }}#play">Games</a></h2><p>{{ $w.games | safeHTML }}</p></div>
