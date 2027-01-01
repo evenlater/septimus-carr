@@ -157,7 +157,7 @@ Coming up. The loneliness of solo sports. The ache Olympians must feel in medal 
   </li>
   <li style="--c:#D9C49A;--n:#33241A">
     <span class="no">10</span>
-    <div><h3 class="ti">The Biogapher&#39;s Tale</h3> <span class="au">A.S. Byatt</span></div>
+    <div><h3 class="ti">The Biographer&#39;s Tale</h3> <span class="au">A.S. Byatt</span></div>
     <span class="prize">Most Chronically Misunderstood</span>
     <div class="say"><p>The refusal to conform was confounding to many critics and readers, but if you resolve to find Ibsen, Galton, and Linnaeus — and protagonist Nanson — as fascinating as Byatt does, the unconventionality is the point, and the rewards are capacious.</p></div>
   </li>
