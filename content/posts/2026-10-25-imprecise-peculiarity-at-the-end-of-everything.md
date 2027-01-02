@@ -4,6 +4,7 @@ title: "Imprecise Peculiarity and Painstaking Banality at \"The End of Everythin
 subtitle: "Plus: Why M. John Harrison’s shortlisted novel reminded me of Douglas Adams"
 date: 2026-10-25
 draft: false
+rankedArticle: true
 categories: ["Fiction","Booker"]
 authors: ["M. John Harrison","Douglas Adams"]
 image: "/img/end-of-everything-kent-6.png"

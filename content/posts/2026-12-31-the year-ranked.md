@@ -3,6 +3,7 @@ title: "\"This Ranking Life,\" 2026 Year-End Edition"
 subtitle: "In which Septimus learns that other people like to rank things, too."
 date: 2026-12-31
 draft: false
+rankedArticle: true
 feature: true
 categories: ["Notes"]
 authors: ["Septimus Carr"]

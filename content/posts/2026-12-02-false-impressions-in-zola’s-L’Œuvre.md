@@ -3,6 +3,7 @@ title: "False Impressions in Émile Zola’s \"L’Œuvre\""
 subtitle: "Zola’s fictionalized treatment of boyhood pal Paul Cézanne is too much Zola and not enough Cézanne"
 date: 2026-12-02
 draft: false
+rankedArticle: true
 categories: ["Classics","Fiction"]
 authors: ["Émile Zola"]
 image: "/img/cezanne-zola.png"

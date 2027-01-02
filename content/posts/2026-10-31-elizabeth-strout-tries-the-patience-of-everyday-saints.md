@@ -4,6 +4,7 @@ title: "Elizabeth Strout Tries the Patience of Everyday Saints"
 subtitle: "To many in Gen Z, \"The Things We Never Say\" is unforgivably centrist. I found it politically audacious, but as art it’s not exactly \"Middlemarch\"."
 date: 2026-10-31
 draft: false
+rankedArticle: true
 categories: ["Fiction","Booker","Multi","Classics"]
 authors: ["Elizabeth Strout","George Eliot"]
 image: "/img/things-we-never-say-booker-5.png"

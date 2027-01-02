@@ -3,6 +3,7 @@ title: "Hornby’s \"Cash Out\" Captures the Grandiose Ephemerality of Champions
 subtitle: "In 2016, the Leicester City Football Club was unbeatable. Except by the Chicago Cubs. I review Nick Hornby’s memorable new sports novel."
 date: 2026-12-19
 draft: false
+rankedArticle: true
 categories: ["Fiction"]
 authors: ["Nick Hornby"]
 image: "/img/leicester-cubs-parades.png"

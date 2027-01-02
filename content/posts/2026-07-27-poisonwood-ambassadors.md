@@ -2,6 +2,7 @@
 title: "The Poisonwood Ambassadors"
 date: "2026-07-27"
 draft: false
+rankedArticle: true
 categories: ["Classics","Fiction","Multi","Pulitzer"]
 authors: ["Henry James", "Barbara Kingsolver"]
 subtitle: "Confidence as America’s Chief Export in Henry James and Barbara Kingsolver"

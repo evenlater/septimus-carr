@@ -2,6 +2,7 @@
 title: "Six Chekhovs"
 date: 2026-03-18
 draft: false
+rankedArticle: true
 categories: ["Classics","Drama"]
 authors: ["Anton Chekhov"]
 subtitle: "Self-Revelation in the \"Selected Stories of Anton Chekhov\""

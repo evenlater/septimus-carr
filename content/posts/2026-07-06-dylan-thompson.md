@@ -2,6 +2,7 @@
 title: "Bob Dylan, Richard Thompson, and the Marital Therapy of Memoir"
 date: 2026-07-08
 draft: false
+rankedArticle: true
 categories: ["Nonfiction","Multi"]
 authors: ["Bob Dylan", "Richard Thompson"]
 subtitle: "The Memoirs of Two Folk Rock Giants Recast Their Public Façades"

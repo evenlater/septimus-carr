@@ -3,6 +3,7 @@ title: "Haruki Murakami Reveals the Reality Behind His Magic"
 subtitle: "What I have in common with Haruki Murakami, or Lessons from \"Abandoning a Cat\""
 date: 2026-09-21
 draft: false
+rankedArticle: true
 categories: ["Nonfiction","Essays"]
 authors: ["Haruki Murakami"]
 image: "/img/abandoning-a-cat.jpg"

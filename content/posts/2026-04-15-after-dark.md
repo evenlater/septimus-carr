@@ -2,6 +2,7 @@
 title: "Defying the Caveman Brain \"After Dark\""
 date: 2026-04-15
 draft: false
+rankedArticle: true
 categories: ["Fiction"]
 authors: ["Haruki Murakami"]
 subtitle: "Haruki Murakami at the Height of His Powers"

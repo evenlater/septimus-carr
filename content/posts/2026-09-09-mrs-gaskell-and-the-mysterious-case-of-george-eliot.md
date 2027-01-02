@@ -2,6 +2,7 @@
 title: "Mrs. Gaskell and the Mysterious Case of George Eliot’s Sudden Genius"
 date: "2026-09-09"
 draft: false
+rankedArticle: true
 categories: ["Classics", "Fiction", "Multi"]
 authors: ["Elizabeth Gaskell", "George Eliot"]
 subtitle: "A concurrent reading of \"Cranford\" and \"Scenes of Clerical Life\""

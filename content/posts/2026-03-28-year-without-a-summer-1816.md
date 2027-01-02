@@ -2,6 +2,7 @@
 title: Laying Blame for 'The Year Without Summer'
 date: 2026-03-28
 draft: false
+rankedArticle: true
 categories:
   - Nonfiction
 authors:

@@ -3,6 +3,7 @@
     data/shelf.yaml          books (instructions are at the top of that file)
     essays' front matter     any book listed there goes on as read
     data/books/*.yaml        only files with a line  shelf: read,  shelf: unread  or  shelf: needed
+    posts marked rankedArticle: true   the essays list
     data/shelfranks.yaml     rankings
     data/shelfessaynotes.yaml  Septimus's notes on his essays
   Used by the shelf page, the homepage strip and the Authors pages. Short field names keep the page small:
@@ -115,15 +116,10 @@
   {{- $out = $out | append $e -}}
 {{- end -}}
 
-{{- /* essays: the ones listed in shelfessays.yaml, then anything newer that isn't a Note */ -}}
-{{- $newest := "" -}}{{- $essays := slice -}}
-{{- range hugo.Data.shelfessays -}}
-  {{- $p := $url.Get (lower .url) -}}
-  {{- if $p -}}{{- $essays = $essays | append (dict "p" $p "h" .image) -}}{{- $d := $p.Date.Format "2006-01-02" -}}{{- if gt $d $newest -}}{{- $newest = $d -}}{{- end -}}
-  {{- else -}}{{- warnf "data/shelfessays.yaml: no essay at %s" .url -}}{{- end -}}
-{{- end -}}
+{{- /* essays: every published post whose front matter says  rankedArticle: true  (Notes too; a post without that line stays off) */ -}}
+{{- $essays := slice -}}
 {{- range $posts.ByDate -}}
-  {{- if and (gt (.Date.Format "2006-01-02") $newest) (not (in (.Params.categories | default slice) "Notes")) -}}{{- $essays = $essays | append (dict "p" . "h" .Params.image) -}}{{- end -}}
+  {{- if and (ge .Date.Year 2000) (eq (lower (string .Params.rankedArticle)) "true") -}}{{- $essays = $essays | append . -}}{{- end -}}
 {{- end -}}
 {{- $said := newScratch -}}
 {{- range $u, $n := hugo.Data.shelfessaynotes -}}
@@ -133,9 +129,9 @@
   {{- end -}}
 {{- end -}}
 {{- range $essays -}}
-  {{- $p := .p -}}
+  {{- $p := . -}}
   {{- $e := dict "id" (printf "e-%s" (path.Base $p.RelPermalink)) "t" (replace $p.Title "`" "’") "a" (default "" $p.Params.subtitle) "p" $p.WordCount "y" $p.Date.Year "s" "essay" "d" ($p.Date.Format "2006-01-02") "k" (slice "essays") "u" $p.RelPermalink -}}
-  {{- with partial "shelf-img.html" (dict "pre" "h" "path" .h) -}}{{- $e = merge $e (dict "h" .) -}}{{- end -}}
+  {{- with partial "shelf-img.html" (dict "pre" "h" "path" $p.Params.image) -}}{{- $e = merge $e (dict "h" .) -}}{{- end -}}
   {{- with $said.Get $p.RelPermalink -}}{{- $e = merge $e (dict "cap" .) -}}{{- end -}}
   {{- with $ranks.Get (printf "essay|%s" (partial "shelf-key.html" $p.Title)) -}}{{- $e = merge $e (dict "r" .) -}}{{- end -}}
   {{- $out = $out | append $e -}}

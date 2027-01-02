@@ -4,6 +4,7 @@ title: "The Poet as Novelist and Historian in \"May We Feed the King\""
 subtitle: "Rebecca Perry and John Updike share memories of reviled administrations"
 date: 2026-11-07
 draft: false
+rankedArticle: true
 categories: ["Fiction","Booker","Multi"]
 authors: ["Rebecca Perry","John Updike"]
 image: "/img/may-we-feed-3.png"

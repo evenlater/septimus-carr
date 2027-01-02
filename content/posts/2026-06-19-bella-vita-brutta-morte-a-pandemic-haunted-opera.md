@@ -2,6 +2,7 @@
 title: "Bella Vita, Brutta Morte—A Pandemic-Haunted Opera"
 date: "2026-06-19"
 draft: false
+rankedArticle: true
 categories: ["Drama","Opera"]
 authors: ["Terrence McNally"]
 subtitle: "What I Learned from the Trifurcated Tragic Ending of Vincenzo Bellini, Gioachino Rossini, and playwright Terrence McNally"

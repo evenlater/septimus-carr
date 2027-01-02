@@ -2,6 +2,7 @@
 title: "Ishiguro & Murakami Float Ideas on the River of Metaphor"
 date: "2026-08-07"
 draft: false
+rankedArticle: true
 categories: ["Fiction","Multi","Booker"]
 authors: ["Haruki Murakami", "Kazuo Ishiguro"]
 subtitle: "Analyzing \"An Artist of the Floating of the Floating World\" on Haruki Murakami's Terms and \"Killing Commendatore\" on Kazuo Ishiguro's Terms"
