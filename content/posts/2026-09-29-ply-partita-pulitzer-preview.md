@@ -3,6 +3,7 @@ title: "Preview for a Potential \"Ply\" / \"Partita\" Pulitzer Rematch"
 subtitle: "Hernan Diaz and Barbara Kingsolver, who shared the 2023 Pulitzer Prize, are back in the ring this week with new novels. NEXT WEEK, Septimus Carr will provide the play-by-play."
 date: 2026-09-29
 draft: false
+rankedArticle: true
 categories: ["Notes","Fiction","Multi"]
 authors: ["Hernan Diaz","Barbara Kingsolver"]
 image: "/img/diaz-kingsolver-rematch.png"

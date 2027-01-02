@@ -67,6 +67,13 @@ collections:
 
       - { label: Draft, name: draft, widget: boolean, default: true }
 
+      - label: Ranked Article
+        name: rankedArticle
+        widget: boolean
+        default: true
+        required: false
+        hint: "On: this post appears in the Septimus essays list on the Shelf. Turn it off for posts that shouldn't be ranked, such as a Note with no cover image."
+
       - label: Categories
         name: categories
         widget: select

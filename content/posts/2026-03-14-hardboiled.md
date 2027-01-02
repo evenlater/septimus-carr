@@ -2,6 +2,7 @@
 title: "Splitting the Baby"
 date: 2026-03-14
 draft: false
+rankedArticle: true
 categories: ["Fiction","Multi"]
 authors: ["Haruki Murakami"]
 subtitle: "Edition Anxiety and Haruki Murakami's \"Hard-Boiled Wonderland and the End of the World\""

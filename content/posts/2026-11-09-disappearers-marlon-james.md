@@ -4,6 +4,7 @@ title: "Is \"The Disappearers\" the \"Beloved\" of the Gay Experience?"
 subtitle: "To love Marlon James’s exuberantly queer voice is the start of a lifelong romance"
 date: 2026-11-09
 draft: false
+rankedArticle: true
 categories: ["Fiction","Booker","Multi"]
 authors: ["Marlon James","Toni Morrison"]
 image: "/img/disappearers-2.png"

@@ -2,6 +2,7 @@
 title: "A Tale Told by an \"Idiot\", Full of \"Theory & Practice\"—What Does it Signify?" 
 date: "2026-08-15"
 draft: false
+rankedArticle: true
 categories: ["Fiction","Multi","Pulitzer"]
 authors: ["Michelle de Kretser", "Elif Batuman"]
 subtitle: "Michelle de Kretser Looks for New Forms But Elif Batuman Has Already Been There"

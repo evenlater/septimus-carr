@@ -3,6 +3,7 @@ title: "Incompetent Encapsulations"
 subtitle: "The origin story of Septimus Carr, an introduction for an emerging essay collection"
 date: 2026-10-13
 draft: false
+rankedArticle: true
 feature: false
 categories: ["Notes"]
 authors: ["Septimus Carr"]

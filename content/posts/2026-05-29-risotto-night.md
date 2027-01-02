@@ -2,6 +2,7 @@
 title: "Queen of the Risotto Night at Verdi’s"
 date: 2026-05-29
 draft: false
+rankedArticle: true
 categories: ["Fiction","Opera"]
 authors: ["Alexander Chee"]
 subtitle: 'Alexander Chee’s "The Queen of the Night" Channels the Grand Silliness of Opera'

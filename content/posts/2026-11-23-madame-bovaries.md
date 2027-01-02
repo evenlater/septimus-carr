@@ -3,6 +3,7 @@ title: "Three Madames Bovary Who Failed to Read the Source Material"
 subtitle: "Gustave Flaubert wanted to forget his canonical assault on stupidity. We shouldn’t."
 date: 2026-11-23
 draft: false
+rankedArticle: true
 categories: ["Classics","Fiction"]
 authors: ["Gustave Flaubert"]
 image: "/img/three-bovaries-and-a-flaubert.png"

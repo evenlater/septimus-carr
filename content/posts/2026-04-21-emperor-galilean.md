@@ -2,6 +2,7 @@
 title: "Henrik Ibsen and the Two Christianities"
 date: 2026-04-21
 draft: false
+rankedArticle: true
 categories: ["Drama","Classics"]
 authors: ["Henrik Ibsen"]
 subtitle: "Grappling with irreconcilable tensions between \"Emperor and Galilean\""

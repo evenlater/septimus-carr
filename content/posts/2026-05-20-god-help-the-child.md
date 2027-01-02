@@ -2,6 +2,7 @@
 title: "In Defense of Latter Morrison"
 date: 2026-05-20
 draft: false
+rankedArticle: true
 categories: ["Fiction","Multi"]
 authors: ["Toni Morrison"]
 subtitle: "\"God Help the Child\" as Unofficial Sequel to \"The Bluest Eye\""

@@ -2,6 +2,7 @@
 title: '"The Biographer''s Tale" Is Not Your "Possession"'
 date: 2026-02-22
 draft: false
+rankedArticle: true
 categories:
   - Fiction
 authors:

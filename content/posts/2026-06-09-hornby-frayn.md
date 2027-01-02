@@ -2,6 +2,7 @@
 title: "Shallow Lads and Narcissistic Dons"
 date: 2026-06-09
 draft: false
+rankedArticle: true
 categories: ["Essays","Fiction","Drama","Multi","Booker"]
 authors: ["Nick Hornby", "Michael Frayn"]
 subtitle: "What Nick Hornby and Michael Frayn Taught Me About the Artistic Life"

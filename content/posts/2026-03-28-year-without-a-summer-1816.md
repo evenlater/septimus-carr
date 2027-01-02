@@ -2,6 +2,7 @@
 title: Laying Blame for 'The Year Without Summer'
 date: 2026-03-28
 draft: false
+rankedArticle: true
 categories:
   - Nonfiction
 authors:
@@ -36,7 +37,6 @@ links:
   medium: ''
   goodreads: https://www.goodreads.com/review/show/8303799455
   reddit: https://www.reddit.com/r/bookreviewers/comments/1s8lusv/mastering_the_socioecological_zoom_slider_in_the/
-readDates: null
 readDates2: null
 readDates3: null
 historicalEvents:
